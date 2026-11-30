@@ -612,6 +612,7 @@
                         <pre id="cmd-editorial-gitbash">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 source .venv/Scripts/activate
 python reports/weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
@@ -631,6 +632,7 @@ deactivate</pre>
                         <pre id="cmd-editorial-ps">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 .\.venv\Scripts\Activate.ps1
 python reports\weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports\weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
@@ -650,6 +652,7 @@ deactivate</pre>
                         <pre id="cmd-editorial-cmd">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 .venv\Scripts\activate.bat
 python reports\weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports\weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
@@ -681,6 +684,11 @@ deactivate</pre>
                             <td><code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-distribution.html</code></td>
                             <td>Clean, standalone HTML dashboard for editors and stakeholders.</td>
                             <td><span class="badge bg-success"><i class="bi bi-paperclip me-1"></i> Attach to Email</span></td>
+                        </tr>
+                        <tr class="table-info">
+                            <td><code>weekly-search-type-performance-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>.html</code></td>
+                            <td>Interactive multi-week trend report breaking down Web, Discover, News, and Google News.</td>
+                            <td><span class="badge bg-info text-dark"><i class="bi bi-graph-up me-1"></i> Trend Review</span></td>
                         </tr>
                         <tr class="table-light text-muted">
                             <td><code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-internal.html</code></td>
@@ -1195,6 +1203,13 @@ python reports/page_level_report.py [SITE_URL] --search-type discover --last-7-d
                             <td>Top news stories, click volume, Discover reach for editorial leads.</td>
                         </tr>
                         <tr class="table-primary">
+                            <td><code>weekly_search_type_performance_report.py</code></td>
+                            <td><span class="badge badge-gsc">GSC</span></td>
+                            <td>Every Monday (10:05 AM)</td>
+                            <td>Interactive HTML, CSV</td>
+                            <td>Multi-week trend breakdown across Web, Discover, News, and Google News for Accountancy Daily.</td>
+                        </tr>
+                        <tr class="table-primary">
                             <td><code>monitoring/canary_report.py</code></td>
                             <td><span class="badge badge-gsc">GSC</span></td>
                             <td>Every Monday (10:15 AM)</td>
@@ -1291,6 +1306,7 @@ python reports/page_level_report.py [SITE_URL] --search-type discover --last-7-d
 cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 source .venv/Scripts/activate
 python reports/weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 
 # === 2. GSC CANARY REPORT ===
 python reports/monitoring/canary_report.py --config config/properties.json

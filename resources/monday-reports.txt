@@ -21,6 +21,7 @@ In bash shell run:
 source .venv/Scripts/activate
 
 python reports/weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 
 Send email, title it: GSC Weekly Report for sc-domain:accountancydaily.co Period: YYYY-MM-DD to YYYY-MM-DD 
 

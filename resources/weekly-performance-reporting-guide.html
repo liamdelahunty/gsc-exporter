@@ -57,6 +57,13 @@
             <pre><code>python reports/queries_pages_analysis.py sc-domain:accountancydaily.co --last-7-days</code></pre>
         </section>
 
+        <section class="mb-4 border-start border-4 border-info ps-3">
+            <h5>4. Weekly Search Type Performance (Multi-Week Trend Breakdown)</h5>
+            <p>Provides a comprehensive week-by-week trend breakdown across all search channels (Web, Discover, News, and Google News) with stacked area charts, total clicks vs impressions, and overall CTR.</p>
+            <pre><code>python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co</code></pre>
+            <p class="text-muted small"><strong>Options:</strong> Defaults to the last 12 complete weeks. Use <code>--weeks 16</code> to look back 16 weeks, <code>--last-month</code> for calendar month weeks, or <code>--start-date YYYY-MM-DD --end-date YYYY-MM-DD</code> for a custom date range.</p>
+        </section>
+
         <hr class="my-5">
 
         <h2 class="h4 mb-3 text-primary">Smart Date Detection</h2>
