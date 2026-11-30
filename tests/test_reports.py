@@ -591,6 +591,87 @@ def test_key_performance_metrics_weekly_8_weeks(mock_service, mocker):
     assert df_out.iloc[-1]['Week Commencing'] == '2026-09-21'
 
 
+def test_weekly_search_type_performance_report(mock_service, mocker):
+    dates = pd.date_range(start='2026-10-19', end='2026-11-15', freq='D').strftime('%Y-%m-%d').tolist()
+
+    def mock_fetch(service, site_url, start_date, end_date, dimensions, search_type):
+        if search_type == 'web':
+            return pd.DataFrame({
+                'date': dates,
+                'clicks': [10] * len(dates),
+                'impressions': [100] * len(dates)
+            })
+        elif search_type == 'discover':
+            return pd.DataFrame({
+                'date': dates,
+                'clicks': [5] * len(dates),
+                'impressions': [50] * len(dates)
+            })
+        elif search_type == 'news':
+            return pd.DataFrame({
+                'date': dates,
+                'clicks': [2] * len(dates),
+                'impressions': [20] * len(dates)
+            })
+        return pd.DataFrame()
+
+    mocker.patch('reports.weekly_search_type_performance_report.fetch_with_cache', side_effect=mock_fetch)
+    from reports.weekly_search_type_performance_report import run_report
+
+    site = 'https://www.example.co.uk/'
+    start_date = '2026-10-19'
+    end_date = '2026-11-15'
+
+    html_path = run_report(mock_service, site, start_date, end_date)
+
+    assert html_path is not None
+    assert os.path.exists(html_path)
+
+    output_dir = get_output_dir(site)
+    slug = get_filename_slug(site)
+    expected_csv = os.path.join(output_dir, f"weekly-search-type-performance-{slug}-{start_date}-to-{end_date}.csv")
+    expected_html = os.path.join(output_dir, f"weekly-search-type-performance-{slug}-{start_date}-to-{end_date}.html")
+
+    assert os.path.exists(expected_csv)
+    assert os.path.exists(expected_html)
+
+    df_out = pd.read_csv(expected_csv)
+    assert 'week' in df_out.columns
+    assert 'web_clicks' in df_out.columns
+    assert 'web_impressions' in df_out.columns
+    assert 'web_ctr' in df_out.columns
+    assert 'discover_clicks' in df_out.columns
+    assert 'discover_impressions' in df_out.columns
+    assert 'news_clicks' in df_out.columns
+    assert 'total_clicks' in df_out.columns
+    assert 'total_impressions' in df_out.columns
+    assert 'total_ctr' in df_out.columns
+
+    # 4 weeks of data
+    assert len(df_out) == 4
+    # Expected weeks descending
+    expected_weeks = ['2026-11-09', '2026-11-02', '2026-10-26', '2026-10-19']
+    assert list(df_out['week']) == expected_weeks
+
+    # Total clicks per week: (10 web + 5 discover + 2 news) * 7 days = 119
+    assert all(df_out['total_clicks'] == 119)
+    assert all(df_out['web_clicks'] == 70)
+    assert all(df_out['discover_clicks'] == 35)
+    assert all(df_out['news_clicks'] == 14)
+
+    with open(html_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    assert 'Weekly Search Type Performance for https://www.example.co.uk/' in content
+    assert 'Performance Overview' in content
+    assert 'Weekly Data Table' in content
+    assert 'Week Commencing' in content
+    assert '2026-11-09' in content
+    assert 'performanceChart' in content
+    assert 'clicksStackedChart' in content
+    assert 'impressionsStackedChart' in content
+
+
+
 
 
 

@@ -38,6 +38,8 @@ All reports in the `reports/` directory support a standardised set of arguments:
 | `snapshot_report.py` | Detailed single-period overview including device and country breakdowns. |
 | `keyword_cannibalisation_report.py` | Identifies queries where multiple pages are competing in search results. |
 | `search_appearance_report.py` | Shows clicks, impressions, CTR, and average position segmented by Search Appearance (rich results). |
+| `monthly_search_type_performance_report.py` | Monthly performance breakdown across Web, Image, Video, News, Discover, and Google News with stacked trend charts. |
+| `weekly_search_type_performance_report.py` | **NEW:** Weekly performance breakdown across Web, Image, Video, News, Discover, and Google News with stacked trend charts and data tables. |
 | `consolidated_performance_overview_report.py` | Account-wide overview of search types and search appearances across all properties (generates both section-grouped and property-grouped HTML reports). |
 
 ## Dynamic Runners

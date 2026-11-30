@@ -47,6 +47,7 @@ def main():
         "reports/query_segmentation_report.py",
         "reports/snapshot_report.py",
         "reports/monthly_search_type_performance_report.py",
+        "reports/weekly_search_type_performance_report.py",
     ]
 
     print(f"\n--- Running all reports for site: {site_url} ---")

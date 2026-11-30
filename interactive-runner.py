@@ -158,6 +158,7 @@ def select_report():
         "image_performance_report.py": "Specialized Traffic & Search Type Dashboards",
         "search_type_performance.py": "Specialized Traffic & Search Type Dashboards",
         "monthly_search_type_performance_report.py": "Specialized Traffic & Search Type Dashboards",
+        "weekly_search_type_performance_report.py": "Specialized Traffic & Search Type Dashboards",
         "search_appearance_report.py": "Specialized Traffic & Search Type Dashboards",
         
         "seasonal_performance_report.py": "Seasonality & Spike Detection",

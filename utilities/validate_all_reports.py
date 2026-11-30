@@ -46,6 +46,7 @@ def main():
         ["reports/consolidated_traffic_report.py", site_url, "--last-month"],
         ["reports/image_performance_report.py", site_url, "--last-month"],
         ["reports/monthly_search_type_performance_report.py", site_url, "--last-month"],
+        ["reports/weekly_search_type_performance_report.py", site_url, "--last-month"],
         ["reports/search_type_performance.py", site_url, "--last-month"],
         ["reports/gsc_pages_exporter.py", site_url, "--last-month"],
         ["reports/generate_gsc_wrapped.py", site_url, "--last-month"],
