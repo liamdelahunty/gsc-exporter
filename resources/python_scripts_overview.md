@@ -51,4 +51,5 @@ These scripts provide helper functions, automation, or alternative ways to run r
 *   **`run-monthly-reports.py`**: Runs a suite of reports for the last calendar month for multiple sites defined in a text file.
 *   **`run_wrapped_for_all_properties.py`**: Automates running the "Wrapped" report for every site in your account.
 *   **`generate_index.py`**: Creates an `index.html` file linking to all reports generated for a specific site.
+*   **`export_dato_routes.py`**: Exports DatoCMS route list JSON files into full CSV metadata, a full-width clean HTML report, and plain `.txt` URL lists.
 *   **`show_help.py`**: Displays a quick help menu with script descriptions.

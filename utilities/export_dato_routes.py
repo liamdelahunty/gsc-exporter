@@ -1,0 +1,217 @@
+"""
+Utility to export DatoCMS route lists (JSON) into CSV, HTML, and plain TXT formats.
+"""
+import os
+import sys
+import json
+import argparse
+from datetime import datetime
+import pandas as pd
+from jinja2 import Environment
+
+# Add parent directory to sys.path to allow importing core
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from core.naming import get_output_dir, get_filename_slug
+
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-size: 0.9rem; }
+        .table th { background-color: #f8f9fa; position: sticky; top: 0; z-index: 10; }
+        .text-break-all { word-break: break-all; }
+        .table-responsive { max-height: calc(100vh - 120px); }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container-fluid py-3">
+        <header class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <div>
+                <h1 class="h4 mb-0">{{ page_title }}</h1>
+                <div class="text-muted small mt-1">Domain: <strong>{{ domain }}</strong> &bull; Total Routes: <strong>{{ routes|length }}</strong> &bull; Source: <code>{{ source_file }}</code></div>
+            </div>
+            <div class="text-muted small">Generated on {{ generation_date }}</div>
+        </header>
+
+        <div class="table-responsive bg-white rounded border">
+            <table class="table table-sm table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">URL</th>
+                        <th style="width: 20%;">SEO Title</th>
+                        <th style="width: 25%;">SEO Description</th>
+                        <th style="width: 15%;">Canonical URL</th>
+                        <th style="width: 5%;">Index</th>
+                        <th style="width: 5%;">Status</th>
+                        <th style="width: 5%;">Published</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in routes %}
+                    <tr>
+                        <td class="text-break-all">
+                            <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.url }}</a>
+                            {% if row.route != row.url %}
+                            <div class="text-muted small">{{ row.route }}</div>
+                            {% endif %}
+                        </td>
+                        <td>{{ row.seo_title or '-' }}</td>
+                        <td class="small">{{ row.seo_description or '-' }}</td>
+                        <td class="text-break-all small">
+                            {% if row.canonical_url %}
+                            <a href="{{ row.canonical_url }}" target="_blank" rel="noopener noreferrer">{{ row.canonical_url }}</a>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if row.index %}
+                            <span class="badge bg-success">index</span>
+                            {% else %}
+                            <span class="badge bg-warning text-dark">noindex</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge bg-secondary">{{ row.status }}</span></td>
+                        <td class="small text-nowrap">{{ row.published_at_formatted or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+"""
+
+def normalise_domain(domain: str) -> str:
+    """Ensures domain has a protocol and no trailing slash."""
+    clean = domain.strip().rstrip('/')
+    if not (clean.startswith('http://') or clean.startswith('https://')):
+        clean = 'https://' + clean
+    return clean
+
+def build_fqdn(domain: str, route: str) -> str:
+    """Builds a full qualified URL from a domain and route."""
+    clean_domain = normalise_domain(domain)
+    clean_route = route.strip()
+    if clean_route == '/' or not clean_route:
+        return f"{clean_domain}/"
+    if clean_route.startswith('/'):
+        return f"{clean_domain}{clean_route}"
+    return f"{clean_domain}/{clean_route}"
+
+def parse_dato_route_json(json_path: str, domain: str):
+    """Parses a Dato route list JSON and returns a list of dictionaries."""
+    with open(json_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    if not isinstance(data, list):
+        raise ValueError(f"Expected a list of route objects in {json_path}, got {type(data)}")
+
+    rows = []
+    for item in data:
+        route = item.get('route', '')
+        metadata = item.get('metadata') or {}
+        
+        url = build_fqdn(domain, route)
+        published_at = item.get('_publishedAt', '')
+        published_at_formatted = published_at[:10] if published_at else ''
+
+        rows.append({
+            'url': url,
+            'route': route,
+            'seo_title': metadata.get('seoTitle') or '',
+            'seo_description': metadata.get('seoDescription') or '',
+            'canonical_url': metadata.get('canonicalUrl') or '',
+            'google_bot_follow': metadata.get('googleBotFollow', True),
+            'google_bot_index': metadata.get('googleBotIndex', True),
+            'index': metadata.get('index', True),
+            'follow': metadata.get('follow', True),
+            'status': item.get('_status', ''),
+            'published_at': published_at,
+            'published_at_formatted': published_at_formatted
+        })
+
+    return rows
+
+def export_dato_routes(json_path: str, domain: str, output_dir: str = None, output_prefix: str = None):
+    """
+    Exports a DatoCMS route list JSON into CSV, HTML, and plain TXT files.
+    """
+    norm_domain = normalise_domain(domain)
+    routes = parse_dato_route_json(json_path, norm_domain)
+
+    if not output_dir:
+        output_dir = get_output_dir(norm_domain)
+    os.makedirs(output_dir, exist_ok=True)
+
+    if not output_prefix:
+        json_basename = os.path.splitext(os.path.basename(json_path))[0]
+        # Clean up common naming patterns
+        clean_name = json_basename.replace('_', '-')
+        output_prefix = f"dato-routes-{clean_name}"
+
+    csv_path = os.path.join(output_dir, f"{output_prefix}.csv")
+    html_path = os.path.join(output_dir, f"{output_prefix}.html")
+    txt_path = os.path.join(output_dir, f"{output_prefix}.txt")
+
+    # 1. Export CSV
+    df = pd.DataFrame(routes)
+    df_csv = df.drop(columns=['published_at_formatted'], errors='ignore')
+    df_csv.to_csv(csv_path, index=False, encoding='utf-8')
+
+    # 2. Export TXT (URL per line)
+    with open(txt_path, 'w', encoding='utf-8') as f:
+        for r in routes:
+            f.write(r['url'] + '\n')
+
+    # 3. Export HTML (Full width simple Bootstrap table)
+    template = Environment().from_string(HTML_TEMPLATE)
+    html_content = template.render(
+        page_title="DatoCMS Route List",
+        domain=norm_domain,
+        routes=routes,
+        source_file=os.path.basename(json_path),
+        generation_date=datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    )
+    with open(html_path, 'w', encoding='utf-8') as f:
+        f.write(html_content)
+
+    print(f"Exported {len(routes)} routes:")
+    print(f"CSV saved to: {csv_path}")
+    print(f"HTML saved to: {html_path}")
+    print(f"TXT saved to: {txt_path}")
+
+    return {
+        'csv': csv_path,
+        'html': html_path,
+        'txt': txt_path,
+        'count': len(routes)
+    }
+
+def main():
+    parser = argparse.ArgumentParser(description="Export DatoCMS route list JSON to CSV, HTML, and TXT.")
+    parser.add_argument("json_file", help="Path to the Dato route list JSON file (e.g. config/hr-inform-route-list.json).")
+    parser.add_argument("--domain", "-d", required=True, help="Domain to prepend for FQDN (e.g. https://www.hr-inform.co.uk).")
+    parser.add_argument("--output-dir", "-o", default=None, help="Directory to save output files (defaults to property output directory).")
+    parser.add_argument("--output-prefix", "-p", default=None, help="Prefix for output filenames.")
+
+    args = parser.parse_args()
+
+    if not os.path.exists(args.json_file):
+        print(f"Error: JSON file '{args.json_file}' not found.")
+        sys.exit(1)
+
+    export_dato_routes(
+        json_path=args.json_file,
+        domain=args.domain,
+        output_dir=args.output_dir,
+        output_prefix=args.output_prefix
+    )
+
+if __name__ == '__main__':
+    main()
