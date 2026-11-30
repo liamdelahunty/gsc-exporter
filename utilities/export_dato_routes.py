@@ -171,26 +171,55 @@ def build_fqdn(domain: str, route: str) -> str:
         return f"{clean_domain}{clean_route}"
     return f"{clean_domain}/{clean_route}"
 
+def extract_route_items(data, json_path: str):
+    """
+    Normalises input JSON data to a list of route objects.
+    Automatically handles files wrapped in an object/dict (e.g. {'routeList': [...]}, {'routes': [...]}).
+    """
+    if isinstance(data, list):
+        return data
+
+    if isinstance(data, dict):
+        # 1. Check for common route list keys
+        for key in ['routeList', 'routes', 'data', 'items']:
+            if key in data and isinstance(data[key], list):
+                return data[key]
+        
+        # 2. Check for any list in dict values that contains route objects
+        for val in data.values():
+            if isinstance(val, list) and val and isinstance(val[0], dict) and 'route' in val[0]:
+                return val
+        
+        # 3. Check if the dictionary itself is a single route object
+        if 'route' in data:
+            return [data]
+
+    raise ValueError(f"Expected a list of route objects or a dictionary containing 'routeList' in {json_path}, got {type(data)}")
+
 def parse_dato_route_json(json_path: str, domain: str):
     """Parses a Dato route list JSON and computes SEO audit flags."""
     with open(json_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
-    if not isinstance(data, list):
-        raise ValueError(f"Expected a list of route objects in {json_path}, got {type(data)}")
+    route_items = extract_route_items(data, json_path)
 
     rows = []
-    for item in data:
+    for item in route_items:
+        if not isinstance(item, dict):
+            continue
         route = item.get('route', '')
+        if not route and route != '/':
+            continue
+
         metadata = item.get('metadata') or {}
         
         url = build_fqdn(domain, route)
         published_at = item.get('_publishedAt', '')
         published_at_formatted = published_at[:10] if published_at else ''
 
-        seo_title = (metadata.get('seoTitle') or '').strip()
-        seo_description = (metadata.get('seoDescription') or '').strip()
-        canonical_url = (metadata.get('canonicalUrl') or '').strip()
+        seo_title = (metadata.get('seoTitle') or metadata.get('title') or metadata.get('pageTitle') or '').strip()
+        seo_description = (metadata.get('seoDescription') or metadata.get('description') or metadata.get('metaDescription') or '').strip()
+        canonical_url = (metadata.get('canonicalUrl') or metadata.get('canonical') or '').strip()
 
         rows.append({
             'url': url,
@@ -198,10 +227,10 @@ def parse_dato_route_json(json_path: str, domain: str):
             'seo_title': seo_title,
             'seo_description': seo_description,
             'canonical_url': canonical_url,
-            'google_bot_follow': metadata.get('googleBotFollow', True),
-            'google_bot_index': metadata.get('googleBotIndex', True),
-            'index': metadata.get('index', True),
-            'follow': metadata.get('follow', True),
+            'google_bot_follow': metadata.get('googleBotFollow', metadata.get('follow', True)),
+            'google_bot_index': metadata.get('googleBotIndex', metadata.get('index', True)),
+            'index': metadata.get('index', metadata.get('googleBotIndex', True)),
+            'follow': metadata.get('follow', metadata.get('googleBotFollow', True)),
             'status': item.get('_status', ''),
             'published_at': published_at,
             'published_at_formatted': published_at_formatted

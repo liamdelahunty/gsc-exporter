@@ -120,3 +120,41 @@ def test_export_dato_routes_execution():
         assert 'data-filter="duplicate_meta_description"' in html
         assert 'data-filter="missing_canonical"' in html
         assert 'data-filter="differing_canonical"' in html
+
+
+def test_export_dato_routes_dict_wrapper():
+    sample_dict_data = {
+        "routeList": [
+            {
+                "route": "/",
+                "metadata": {
+                    "title": "Wrapped Title",
+                    "description": "Wrapped Description",
+                    "canonicalUrl": "https://www.example.co.uk",
+                    "index": True,
+                    "follow": True
+                },
+                "_status": "published",
+                "_publishedAt": "2026-06-12T09:51:33+01:00"
+            }
+        ],
+        "episodeRouteList": [
+            {"title": "Podcast Episode 1", "episodeId": "123"}
+        ]
+    }
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        json_file = os.path.join(tmpdir, "croneri-routes.json")
+        with open(json_file, 'w', encoding='utf-8') as f:
+            json.dump(sample_dict_data, f)
+
+        out_dir = os.path.join(tmpdir, "out")
+        res = export_dato_routes(json_file, "https://www.example.co.uk", output_dir=out_dir)
+
+        assert res['count'] == 1
+        df = pd.read_csv(res['csv'])
+        assert len(df) == 1
+        assert df.iloc[0]['url'] == "https://www.example.co.uk/"
+        assert df.iloc[0]['seo_title'] == "Wrapped Title"
+        assert df.iloc[0]['seo_description'] == "Wrapped Description"
+
