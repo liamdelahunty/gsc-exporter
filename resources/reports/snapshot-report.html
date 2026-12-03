@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapshot Report - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Snapshot Report</span>
+            </div>
+            <div class="collapse navbar-collapse show">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+
+        <h1 class="report-title">Snapshot Report</h1>
+        <p class="script-path mb-3">reports/snapshot_report.py</p>
+
+        <h2>Report Objectives</h2>
+        <p>Produces a complete single-period executive briefing for a property, combining headline metrics, top pages, low-CTR snippet opportunities, and audience splits by device and country.</p>
+        <ul>
+            <li>Identify top traffic-driving pages and highest-visibility pages in a target week or month.</li>
+            <li>Surface pages with high impressions (&gt;= 1,000) and low CTR (&lt; 1%) for title and meta-description improvements.</li>
+            <li>Assess mobile vs desktop performance and geographic demand distribution.</li>
+        </ul>
+
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label>
+                    <select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="sc-domain:accountancydaily.co"></select>
+                </div>
+                <div class="col-md-6">
+                    <label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label>
+                    <input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com or https://www.example.com/">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 26%;">Variation / Mode</th>
+                        <th style="width: 50%;">Command</th>
+                        <th style="width: 24%;">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Last Complete Month</td>
+                        <td><div class="cmd-row"><code data-cmd-template="python reports/snapshot_report.py {SITE} --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td>
+                        <td>Standard monthly executive snapshot.</td>
+                    </tr>
+                    <tr>
+                        <td>Last 7 Available Days</td>
+                        <td><div class="cmd-row"><code data-cmd-template="python reports/snapshot_report.py {SITE} --last-7-days"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td>
+                        <td>Useful for weekly performance checks.</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Date Range</td>
+                        <td><div class="cmd-row"><code data-cmd-template="python reports/snapshot_report.py {SITE} --start-date 2026-11-01 --end-date 2026-11-30"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td>
+                        <td>Explicit start and end dates.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-minor">Minor variance.</span> Uses <code>snapshot-</code> prefix and appends <code>-report.html</code> at the end of the HTML filename, alongside three dimension CSVs.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 30%;">Variation</th>
+                        <th>Example Output Files (for <code id="activePropertyLabel"></code>)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Standard Run (1 HTML + 3 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code data-path-template="output/{DIR}/snapshot-{SLUG}-2026-11-01-to-2026-11-30-report.html"></code></li>
+                                <li><code data-path-template="output/{DIR}/snapshot-{SLUG}-2026-11-01-to-2026-11-30-pages.csv"></code></li>
+                                <li><code data-path-template="output/{DIR}/snapshot-{SLUG}-2026-11-01-to-2026-11-30-devices.csv"></code></li>
+                                <li><code data-path-template="output/{DIR}/snapshot-{SLUG}-2026-11-01-to-2026-11-30-countries.csv"></code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>How to Read This Report</h2>
+        <p>The Snapshot Report breaks a single reporting period into five analytical tables:</p>
+        <ul>
+            <li><strong>Top Pages by Clicks:</strong> Your strongest traffic-driving content for the period.</li>
+            <li><strong>Top Pages by Impressions:</strong> Your most visible URLs in Google Search results, even where click volume is still developing.</li>
+            <li><strong>High Impressions, Low CTR Opportunities:</strong> Pages receiving high visibility (<code>&gt;= 1,000</code> impressions) with low click-through rate (<code>&lt; 1%</code>). Prime candidates for title-tag, meta-description, and structured-snippet improvements.</li>
+            <li><strong>Performance by Device:</strong> Compares desktop, mobile, and tablet metrics to uncover mobile usability or page-speed discrepancies.</li>
+            <li><strong>Performance by Country:</strong> Shows primary geographic audiences to guide regional content or international SEO.</li>
+        </ul>
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light"><tr><th style="width: 26%;">Column</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><code>page</code> / <code>device</code> / <code>country</code></td><td>The dimension being analysed (URL, device category, or country code).</td></tr>
+                    <tr><td><code>clicks</code></td><td>Total clicks received for that dimension during the period.</td></tr>
+                    <tr><td><code>impressions</code></td><td>Total search result appearances during the period.</td></tr>
+                    <tr><td><code>ctr</code></td><td>Click-Through Rate (<code>clicks / impressions</code>).</td></tr>
+                    <tr><td><code>position</code></td><td>Average ranking position in Google Search. Lower numbers indicate higher rankings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Example Report Output</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">Snapshot Report Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#snapshot-report" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#snapshot-report" title="Snapshot Report Example" loading="lazy"></iframe>
+        </div>
+
+        <h2>Related Resources</h2>
+        <ul>
+            <li><a href="snapshot-report.md">Snapshot Report Markdown Documentation</a></li>
+        </ul>
+    </main>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p>
+        </div>
+    </footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>

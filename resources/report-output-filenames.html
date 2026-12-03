@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Output Filenames - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html { height: 100%; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; }
+        table { font-size: 0.9rem; }
+        th { white-space: nowrap; }
+        td code { font-size: 0.84rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        .file-list { list-style: none; padding-left: 0; margin-bottom: 0; }
+        .file-list li { margin-bottom: 0.2rem; }
+        .file-list li:last-child { margin-bottom: 0; }
+        .align-misaligned { color: #b02a37; font-weight: 600; }
+        .align-minor { color: #856404; }
+        .align-ok { color: #146c43; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Report Output Filenames</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reports/index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+
+        <h1 class="h2 mb-2">Report Output Filenames Reference</h1>
+        <p class="text-muted mb-3">
+            Reference listing all 47 report scripts under <code>reports/</code>, every distinct variation or output mode, the exact example output filenames they produce, and whether the output filenames align with the script names.
+        </p>
+
+        <p class="small mb-4">
+            <strong>Example values used below:</strong>
+            Property <code>sc-domain:example.com</code> maps via <code>core/naming.py</code> to directory <code>output/sc-domain.example.com/</code> and slug <code>sc-domain-example-com</code> (a URL-prefix property like <code>https://www.example.com/</code> maps to <code>output/www.example.com/</code> and slug <code>www-example-com</code>).
+            Example dates: <code>2026-11-01</code> to <code>2026-11-30</code> (weekly example: <code>2026-11-02</code> to <code>2026-11-29</code>; execution date: <code>2026-12-03</code>).
+            Migration reports default to <code>https://www.hr-inform.co.uk</code> (<code>www.hr-inform.co.uk</code> / <code>www-hr-inform-co-uk</code>) or <code>https://library.croneri.co.uk/</code> (<code>library.croneri.co.uk</code> / <code>library-croneri-co-uk</code>).
+        </p>
+
+        <h2>1. Executive, Summary and Multi-Property Reports</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2"><code>reports/key_performance_metrics.py</code></td>
+                        <td>Monthly (default, <code>--months 16</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/key-metrics-sc-domain-example-com-2026-11.html</code></li>
+                                <li><code>output/sc-domain.example.com/key-metrics-sc-domain-example-com-2026-11.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-misaligned">Misaligned.</span> Shortens prefix to <code>key-metrics-</code>. Monthly uses <code>YYYY-MM</code> only; weekly omits <code>-to-</code> between dates.</td>
+                    </tr>
+                    <tr>
+                        <td>Weekly (<code>--weekly</code> or <code>--weeks 4</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/key-metrics-weekly-sc-domain-example-com-2026-11-02-2026-11-29.html</code></li>
+                                <li><code>output/sc-domain.example.com/key-metrics-weekly-sc-domain-example-com-2026-11-02-2026-11-29.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="3"><code>reports/monthly_summary_report.py</code></td>
+                        <td>Single site</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/monthly-summary-report-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/monthly-summary-report-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="3"><span class="align-ok">Aligned.</span> Prefix matches script name and uses standard <code>-to-</code> date range.</td>
+                    </tr>
+                    <tr>
+                        <td>Account-wide or <code>--sites-file</code> (<code>--account-wide</code> / <code>--all-sites</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/account/monthly-summary-report-account-wide-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/account/monthly-summary-report-account-wide-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Custom label via Python API (<code>report_label='core'</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/account/monthly-summary-report-core-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/account/monthly-summary-report-core-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/historical_summary_report.py</code></td>
+                        <td>Standard (aggregates existing monthly summary CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/historical-summary-sc-domain-example-com.html</code></li>
+                                <li><code>output/sc-domain.example.com/historical-summary-sc-domain-example-com.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code> and has no date suffix.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/snapshot_report.py</code></td>
+                        <td>Standard (1 HTML + 3 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/snapshot-sc-domain-example-com-2026-11-01-to-2026-11-30-report.html</code></li>
+                                <li><code>output/sc-domain.example.com/snapshot-sc-domain-example-com-2026-11-01-to-2026-11-30-pages.csv</code></li>
+                                <li><code>output/sc-domain.example.com/snapshot-sc-domain-example-com-2026-11-01-to-2026-11-30-devices.csv</code></li>
+                                <li><code>output/sc-domain.example.com/snapshot-sc-domain-example-com-2026-11-01-to-2026-11-30-countries.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Places <code>-report</code> at the end of the HTML filename rather than in the prefix.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/consolidated_performance_overview_report.py</code></td>
+                        <td>Account-wide (2 HTML layouts + 2 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/account/consolidated-performance-overview-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/account/consolidated-performance-overview-by-property-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/account/consolidated-performance-overview-2026-11-01-to-2026-11-30-search-types.csv</code></li>
+                                <li><code>output/account/consolidated-performance-overview-2026-11-01-to-2026-11-30-search-appearances.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>; second HTML inserts <code>-by-property-</code> before dates whereas CSVs append suffixes after dates.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/generate_gsc_wrapped.py</code></td>
+                        <td>Standard (1 HTML + 2 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/gsc-wrapped-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/gsc-wrapped-sc-domain-example-com-pages-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/sc-domain.example.com/gsc-wrapped-sc-domain-example-com-queries-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>generate-</code> and puts <code>-pages-</code> / <code>-queries-</code> before the date range instead of after it.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/monitoring/canary_report.py</code></td>
+                        <td>Default (<code>--output-dir output/account</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/account/gsc-monitoring-2026-12-03.html</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-misaligned">Misaligned.</span> Prefix is <code>gsc-monitoring-</code> (not <code>canary-report-</code>), uses run date, and generates HTML only (no CSV).</td>
+                    </tr>
+                    <tr>
+                        <td>Custom directory (<code>--output-dir output/custom</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/custom/gsc-monitoring-2026-12-03.html</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Search Channels, Editorial and Discover Reports</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>reports/weekly_search_type_performance_report.py</code></td>
+                        <td>Standard (default 12 weeks, or <code>--weeks</code> / <code>--last-month</code> / custom range)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/weekly-search-type-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/weekly-search-type-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>. Uses full <code>YYYY-MM-DD</code> dates (monthly sibling uses <code>YYYY-MM</code>).</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/monthly_search_type_performance_report.py</code></td>
+                        <td>Standard (16-month lookback by default)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/monthly-search-type-performance-sc-domain-example-com-2025-08-to-2026-11.html</code></li>
+                                <li><code>output/sc-domain.example.com/monthly-search-type-performance-sc-domain-example-com-2025-08-to-2026-11.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code> and truncates dates to <code>YYYY-MM-to-YYYY-MM</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/search_type_performance.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/search-type-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/search-type-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/consolidated_traffic_report.py</code></td>
+                        <td>Standard (<code>--months 16</code> default)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/consolidated-traffic-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/consolidated-traffic-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/discover_key_performance_metrics.py</code></td>
+                        <td>Standard (<code>--months 16</code> default)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/discover-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/discover-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>key</code> and <code>metrics</code> (<code>discover-performance-</code>), inconsistent with sibling <code>key_performance_metrics.py</code> (<code>key-metrics-</code>).</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="3"><code>reports/daily_performance_matrix.py</code></td>
+                        <td>Discover (default: <code>--search-type discover</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-discover-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-discover-2026-11-01-to-2026-11-30-clicks.csv</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-discover-2026-11-01-to-2026-11-30-impressions.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="3"><span class="align-ok">Aligned.</span> Prefix matches script name and embeds <code>--search-type</code> cleanly.</td>
+                    </tr>
+                    <tr>
+                        <td>Web (<code>--search-type web</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-web-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-web-2026-11-01-to-2026-11-30-clicks.csv</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-web-2026-11-01-to-2026-11-30-impressions.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Other search types (<code>news</code>, <code>googleNews</code>, <code>image</code>, <code>video</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-news-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-news-2026-11-01-to-2026-11-30-clicks.csv</code></li>
+                                <li><code>output/sc-domain.example.com/daily-performance-matrix-sc-domain-example-com-news-2026-11-01-to-2026-11-30-impressions.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/weekly_editorial_summary_report.py</code></td>
+                        <td>Standard (2 HTML editions + 1 CSV)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/weekly-editorial-summary-sc-domain-example-com-2026-11-01-to-2026-11-30-internal.html</code></li>
+                                <li><code>output/sc-domain.example.com/weekly-editorial-summary-sc-domain-example-com-2026-11-01-to-2026-11-30-distribution.html</code></li>
+                                <li><code>output/sc-domain.example.com/weekly-editorial-summary-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/image_performance_report.py</code></td>
+                        <td>Standard (1 HTML + 3 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/image-performance-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/image-performance-sc-domain-example-com-2026-11-01-to-2026-11-30-queries.csv</code></li>
+                                <li><code>output/sc-domain.example.com/image-performance-sc-domain-example-com-2026-11-01-to-2026-11-30-pages.csv</code></li>
+                                <li><code>output/sc-domain.example.com/image-performance-sc-domain-example-com-2026-11-01-to-2026-11-30-matrix.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>3. Queries, Rankings and Search Appearance Reports</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>reports/head_mid_long_tail_report.py</code></td>
+                        <td>Standard (1 HTML + 2 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/head-mid-long-tail-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/head-mid-long-tail-sc-domain-example-com-2026-11-01-to-2026-11-30-summary.csv</code></li>
+                                <li><code>output/sc-domain.example.com/head-mid-long-tail-sc-domain-example-com-2026-11-01-to-2026-11-30-queries.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/query_position_analysis.py</code></td>
+                        <td>Standard (<code>--months 16</code> default)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/query-position-analysis-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/query-position-analysis-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/query_segmentation_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/query-segmentation-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/query-segmentation-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/keyword_cannibalisation_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/cannibalisation-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/cannibalisation-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops both <code>keyword-</code> and <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/queries_pages_analysis.py</code></td>
+                        <td>Single period or <code>--months N</code> (same filename pattern)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/queries-pages-analysis-sc-domain-example-com-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/queries-pages-analysis-sc-domain-example-com-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Uses only the end date (<code>-2026-11-30</code>), so single-period and multi-month runs ending on the same day overwrite each other.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/gsc_pages_queries.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/gsc-pages-queries-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/gsc-pages-queries-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/search_appearance_report.py</code></td>
+                        <td>Single property</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/search-appearance-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/search-appearance-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> Drops <code>-report</code>. Uses <code>all-properties</code> in <code>output/account/</code> (compare with <code>account-wide</code> in <code>monthly_summary_report.py</code>).</td>
+                    </tr>
+                    <tr>
+                        <td>All properties (<code>--all-properties</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/account/search-appearance-all-properties-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/account/search-appearance-all-properties-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Pages, Comparisons and Seasonality Reports</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4"><code>reports/page_level_report.py</code></td>
+                        <td>Default web search (<code>--search-type web</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="4"><span class="align-ok">Aligned.</span> Prefix matches script name directly and cleanly separates search type and <code>-no-query</code> variations.</td>
+                    </tr>
+                    <tr>
+                        <td>Non-web search type (<code>--search-type discover|news|image|video|googleNews</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-discover-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-discover-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Web search + <code>--strip-query-strings</code></td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-2026-11-01-to-2026-11-30-no-query.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-2026-11-01-to-2026-11-30-no-query.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Non-web search type + <code>--strip-query-strings</code></td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-news-2026-11-01-to-2026-11-30-no-query.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-level-report-sc-domain-example-com-news-2026-11-01-to-2026-11-30-no-query.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/page_performance_over_time.py</code></td>
+                        <td>Standard (<code>--months 16</code> default)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-performance-over-time-sc-domain-example-com-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-performance-over-time-sc-domain-example-com-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Prefix matches script name, but uses only the single end date rather than a start-to-end range.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/page_performance_single_page.py</code></td>
+                        <td>Standard page URL (e.g. <code>/articles/tax-guide/</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-performance-single-articles-tax-guide-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-performance-single-articles-tax-guide-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-misaligned">Misaligned.</span> Drops trailing <code>-page</code> from prefix, omits the property slug in favour of <code>&lt;page_slug&gt;</code>, and uses only the single end date.</td>
+                    </tr>
+                    <tr>
+                        <td>Root / homepage URL (<code>/</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/page-performance-single-index-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/page-performance-single-index-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/performance_analysis.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/performance-analysis-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/performance-analysis-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/period_comparison_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/period-comparison-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/period-comparison-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/seasonal_performance_report.py</code></td>
+                        <td>Default 3-year lookback (<code>--years 3</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/seasonal-performance-sc-domain-example-com-2026-11-over-3y.html</code></li>
+                                <li><code>output/sc-domain.example.com/seasonal-performance-sc-domain-example-com-2026-11-over-3y.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> Drops <code>-report</code> and uses custom <code>YYYY-MM-over-Ny</code> date suffix.</td>
+                    </tr>
+                    <tr>
+                        <td>Custom years (e.g. <code>--years 2</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/seasonal-performance-sc-domain-example-com-2026-11-over-2y.html</code></li>
+                                <li><code>output/sc-domain.example.com/seasonal-performance-sc-domain-example-com-2026-11-over-2y.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/seasonal_page_spike_report.py</code></td>
+                        <td>Standard (note: <code>--search-type</code> is not reflected in filename)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/seasonal-page-spike-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/seasonal-page-spike-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code>; uses singular <code>spike</code> whereas sibling query spike report uses plural <code>spikes</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/seasonal_query_spike_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/seasonal-query-spikes-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/seasonal-query-spikes-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Pluralises <code>spike</code> to <code>spikes</code>, diverging from both its own script name and <code>seasonal_page_spike_report.py</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>5. Technical SEO, Indexation and Export Reports</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>reports/url_inspection_report.py</code></td>
+                        <td>Single URL or batch (<code>--url</code> / <code>--sites-file</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/url-inspection-sc-domain-example-com-2026-12-03.html</code></li>
+                                <li><code>output/sc-domain.example.com/url-inspection-sc-domain-example-com-2026-12-03.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-minor">Minor variance.</span> Drops <code>-report</code> and uses run date (live inspection data).</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/http_status_checker.py</code></td>
+                        <td>Single URL or batch (<code>--url</code> / <code>--sites-file</code>)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/http-status-check-sc-domain-example-com-2026-12-03.html</code></li>
+                                <li><code>output/sc-domain.example.com/http-status-check-sc-domain-example-com-2026-12-03.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Shortens <code>checker</code> to <code>check</code> and uses run date.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/sitemap_generator.py</code></td>
+                        <td>Standard (1 XML + 1 CSV + 1 HTML)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/sitemap-sc-domain-example-com-2026-11-01-to-2026-11-30.xml</code></li>
+                                <li><code>output/sc-domain.example.com/sitemap-urls-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/sc-domain.example.com/sitemap-summary-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>-generator</code> and splits into three different prefixes (<code>sitemap-</code>, <code>sitemap-urls-</code>, <code>sitemap-summary-</code>).</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/gsc_pages_exporter.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/sc-domain.example.com/gsc-pages-sc-domain-example-com-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/sc-domain.example.com/gsc-pages-sc-domain-example-com-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>-exporter</code> from script name.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>6. Migration Reports (<code>reports/migrations/</code>)</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-top">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 22%;">Report Script</th>
+                        <th style="width: 18%;">Variation / Mode</th>
+                        <th style="width: 38%;">Example Output Files</th>
+                        <th style="width: 22%;">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>reports/migrations/drupal_dato_top_1000_migration_report.py</code></td>
+                        <td>Standard (1 HTML + 4 CSVs)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/top-1000-migration-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/top-1000-migration-candidates-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/www.hr-inform.co.uk/cannibalised-redirects-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/www.hr-inform.co.uk/already-migrated-dato-pages-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/www.hr-inform.co.uk/download-documents-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>drupal-dato-</code> across all 5 files, uses 5 separate prefixes, and its <code>download-documents-...csv</code> collides with <code>download_documents_report.py</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/migrations/download_documents_report.py</code></td>
+                        <td>Standard (HTML and CSV prefixes differ)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/download-documents-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/download-documents-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> HTML includes <code>-report</code> while CSV omits it, causing a direct CSV filename collision with <code>drupal_dato_top_1000_migration_report.py</code>.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/migrations/drupal_dato_migration_analysis.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/migrations/drupal_dato_migration_page_level_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-page-level-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-page-level-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/drupal_dato_migration_prioritisation_report.py</code></td>
+                        <td>Primary output (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-prioritisation-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> HTML filename matches script name, but produces no CSV of its own (reads or generates the base analysis files instead).</td>
+                    </tr>
+                    <tr>
+                        <td>Side-effect if base CSV is missing</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/migrations/drupal_dato_gsc_comparison_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/gsc-data-comparison-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/gsc-data-comparison-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-misaligned">Misaligned.</span> Drops <code>drupal-dato-</code> and outputs <code>gsc-data-comparison-</code> instead.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>reports/migrations/dato_pages_performance_report.py</code></td>
+                        <td>Standard</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/dato-pages-performance-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/www.hr-inform.co.uk/dato-pages-performance-report-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td><span class="align-ok">Aligned.</span> Exact match.</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/dato_suggested_urls_alphabetical_report.py</code></td>
+                        <td>Primary output (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/dato-suggested-urls-alphabetical-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> Drops <code>-report</code> and produces HTML only (reads or generates the base analysis files if missing).</td>
+                    </tr>
+                    <tr>
+                        <td>Side-effect if base CSV is missing</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                                <li><code>output/www.hr-inform.co.uk/drupal-dato-migration-analysis-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/generate_migration_index.py</code></td>
+                        <td>Dated copy (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/dato-drupal-index-www-hr-inform-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-misaligned">Misaligned.</span> Reverses Drupal/Dato order to <code>dato-drupal-index</code> and drops <code>migration</code>. HTML only.</td>
+                    </tr>
+                    <tr>
+                        <td>Generic overwrite copy (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/www.hr-inform.co.uk/dato-drupal-index.html</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/library_marketing_migration_analysis.py</code></td>
+                        <td>Built-in 1: Standard keyword-level</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-analysis-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-analysis-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-ok">Aligned.</span> Both built-in outputs match script name cleanly.</td>
+                    </tr>
+                    <tr>
+                        <td>Built-in 2: Page-only unfiltered (same run)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-analysis-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-analysis-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/library_marketing_migration_prioritisation_report.py</code></td>
+                        <td>Built-in 1: Standard keyword-level</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-prioritisation-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-prioritisation-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> Keyword-level keeps <code>-report</code>; page-only drops <code>-report</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Built-in 2: Page-only unfiltered (same run)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-prioritisation-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-marketing-migration-prioritisation-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="4"><code>reports/migrations/library_quick_links_performance_report.py</code></td>
+                        <td>Built-in 1: Highlighted quick links (keywords)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-quick-links-highlighted-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-quick-links-highlighted-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="4"><span class="align-misaligned">Misaligned.</span> Drops <code>performance</code> across all 8 files; keeps <code>-report</code> on keyword outputs but drops it on <code>-page-only</code> outputs.</td>
+                    </tr>
+                    <tr>
+                        <td>Built-in 2: Highlighted quick links (page-only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-quick-links-highlighted-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-quick-links-highlighted-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Built-in 3: All quick links (keywords)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-quick-links-all-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-quick-links-all-report-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Built-in 4: All quick links (page-only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-quick-links-all-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                                <li><code>output/library.croneri.co.uk/library-quick-links-all-page-only-library-croneri-co-uk-2026-11-01-to-2026-11-30.csv</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2"><code>reports/migrations/generate_library_migration_index.py</code></td>
+                        <td>Dated copy (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-migration-index-library-croneri-co-uk-2026-11-01-to-2026-11-30.html</code></li>
+                            </ul>
+                        </td>
+                        <td rowspan="2"><span class="align-minor">Minor variance.</span> Drops <code>generate-</code> and produces HTML only.</td>
+                    </tr>
+                    <tr>
+                        <td>Generic overwrite copy (HTML only)</td>
+                        <td>
+                            <ul class="file-list">
+                                <li><code>output/library.croneri.co.uk/library-migration-index.html</code></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Summary of Alignment Discrepancies</h2>
+        <ul>
+            <li><strong>Prefix mismatches (15 scripts):</strong> <code>canary_report.py</code> (<code>gsc-monitoring-</code>), <code>drupal_dato_gsc_comparison_report.py</code> (<code>gsc-data-comparison-</code>), <code>generate_migration_index.py</code> (<code>dato-drupal-index-</code>), <code>drupal_dato_top_1000_migration_report.py</code> (5 prefixes, none starting with <code>drupal-dato-</code>), <code>download_documents_report.py</code> (HTML keeps <code>-report</code>, CSV drops it), <code>key_performance_metrics.py</code> (<code>key-metrics-</code>), <code>discover_key_performance_metrics.py</code> (<code>discover-performance-</code>), <code>keyword_cannibalisation_report.py</code> (<code>cannibalisation-</code>), <code>gsc_pages_exporter.py</code> (<code>gsc-pages-</code>), <code>generate_gsc_wrapped.py</code> (<code>gsc-wrapped-</code> and role suffix before dates), <code>http_status_checker.py</code> (<code>http-status-check-</code>), <code>sitemap_generator.py</code> (3 prefixes without <code>-generator</code>), <code>page_performance_single_page.py</code> (omits site slug and trailing <code>-page</code>), <code>seasonal_query_spike_report.py</code> (plural <code>spikes</code> vs singular <code>spike</code>), and <code>library_quick_links_performance_report.py</code> (drops <code>performance</code> and drops <code>-report</code> on page-only variants).</li>
+            <li><strong>Filename collision risk:</strong> Both <code>drupal_dato_top_1000_migration_report.py</code> and <code>download_documents_report.py</code> write <code>download-documents-&lt;slug&gt;-&lt;start&gt;-to-&lt;end&gt;.csv</code>.</li>
+            <li><strong>Inconsistent <code>-report</code> suffix:</strong> Most <code>*_report.py</code> scripts drop <code>-report</code>, several keep it in the prefix, <code>snapshot_report.py</code> puts it at the end of the HTML filename, and <code>download_documents_report.py</code> keeps it on HTML only.</li>
+            <li><strong>Inconsistent date formats:</strong> Standard is <code>YYYY-MM-DD-to-YYYY-MM-DD</code>. Exceptions include missing <code>-to-</code> (weekly <code>key_performance_metrics.py</code>), <code>YYYY-MM</code> only (monthly <code>key_performance_metrics.py</code>), <code>YYYY-MM-to-YYYY-MM</code> (<code>monthly_search_type_performance_report.py</code>), single end date only (<code>queries_pages_analysis.py</code>, <code>page_performance_over_time.py</code>, <code>page_performance_single_page.py</code>), run date (<code>url_inspection_report.py</code>, <code>http_status_checker.py</code>, <code>canary_report.py</code>), <code>YYYY-MM-over-Ny</code> (<code>seasonal_performance_report.py</code>), and undated (<code>historical_summary_report.py</code> and generic index copies).</li>
+            <li><strong>HTML-only reports (no CSV):</strong> <code>canary_report.py</code>, <code>drupal_dato_migration_prioritisation_report.py</code>, <code>dato_suggested_urls_alphabetical_report.py</code>, <code>generate_migration_index.py</code>, and <code>generate_library_migration_index.py</code>.</li>
+        </ul>
+
+    </main>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="index.html">Resources</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

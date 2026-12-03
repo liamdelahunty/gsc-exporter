@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page-Level Report - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline"><a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a><span class="text-muted">Page-Level Report</span></div>
+            <div class="collapse navbar-collapse show"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li><li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li><li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li><li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li></ul></div>
+        </div>
+    </header>
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+        <h1 class="report-title">Page-Level Report</h1>
+        <p class="script-path mb-3">reports/page_level_report.py</p>
+        <h2>Report Objectives</h2>
+        <p>Produces a page-centric performance breakdown showing clicks, impressions, CTR, average position, and unique query counts for every top URL across Web, Discover, News, Image, Video, or Google News.</p>
+        <ul>
+            <li>Identify which landing pages capture broad long-tail demand (high unique query counts) vs single-keyword traffic.</li>
+            <li>Optionally strip URL query strings (<code>--strip-query-strings</code>) to consolidate tracking-parameter duplicates.</li>
+        </ul>
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls"><div class="row g-3 align-items-end">
+            <div class="col-md-6"><label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label><select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="sc-domain:accountancydaily.co"></select></div>
+            <div class="col-md-6"><label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label><input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com"></div>
+        </div></div>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 26%;">Variation / Mode</th><th style="width: 50%;">Command</th><th style="width: 24%;">Notes</th></tr></thead><tbody>
+            <tr><td>Web Search (Default)</td><td><div class="cmd-row"><code data-cmd-template="python reports/page_level_report.py {SITE} --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Defaults: <code>--search-type web</code>, <code>--limit 250</code>.</td></tr>
+            <tr><td>Google Discover / News</td><td><div class="cmd-row"><code data-cmd-template="python reports/page_level_report.py {SITE} --search-type discover --last-7-days"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Also accepts <code>news</code>, <code>image</code>, <code>video</code>, <code>googleNews</code>.</td></tr>
+            <tr><td>Strip Query Strings</td><td><div class="cmd-row"><code data-cmd-template="python reports/page_level_report.py {SITE} --last-month --strip-query-strings"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Appends <code>-no-query</code> to output filenames.</td></tr>
+            <tr><td>Non-Web + Strip Query Strings</td><td><div class="cmd-row"><code data-cmd-template="python reports/page_level_report.py {SITE} --search-type discover --last-7-days --strip-query-strings"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Combines channel token and <code>-no-query</code> suffix.</td></tr>
+        </tbody></table></div>
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-ok">Aligned.</span> Prefix matches script name directly and separates search type and <code>-no-query</code> variations cleanly.</p>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 30%;">Variation</th><th>Example Output Files (for <code id="activePropertyLabel"></code>)</th></tr></thead><tbody>
+            <tr><td>Web (Default)</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-2026-11-01-to-2026-11-30.html"></code></li><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-2026-11-01-to-2026-11-30.csv"></code></li></ul></td></tr>
+            <tr><td>Non-Web (<code>--search-type discover</code>)</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-discover-2026-11-23-to-2026-11-29.html"></code></li><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-discover-2026-11-23-to-2026-11-29.csv"></code></li></ul></td></tr>
+            <tr><td>Web + <code>--strip-query-strings</code></td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-2026-11-01-to-2026-11-30-no-query.html"></code></li><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-2026-11-01-to-2026-11-30-no-query.csv"></code></li></ul></td></tr>
+            <tr><td>Discover + <code>--strip-query-strings</code></td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-discover-2026-11-23-to-2026-11-29-no-query.html"></code></li><li><code data-path-template="output/{DIR}/page-level-report-{SLUG}-discover-2026-11-23-to-2026-11-29-no-query.csv"></code></li></ul></td></tr>
+        </tbody></table></div>
+        <h2>Example Report Outputs</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">1. Standard Web Search Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#page-level-report-web" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#page-level-report-web" title="Page-Level Report Web Example" loading="lazy"></iframe>
+        </div>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">2. Google Discover (Query Strings Stripped) Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#page-level-report-discover" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#page-level-report-discover" title="Page-Level Report Discover Example" loading="lazy"></iframe>
+        </div>
+        <h2>Related Resources</h2>
+        <ul><li><a href="page-level-report.md">Page-Level Report Markdown Documentation</a></li><li><a href="../monday-reporting-guide.html#editorial">Weekly (Monday) Performance Reporting Guide</a></li></ul>
+    </main>
+    <footer class="mt-auto bg-light border-top py-3"><div class="container text-center text-secondary small"><p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p></div></footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>

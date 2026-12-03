@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Reports Index - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html { height: 100%; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; color: #1e3a8a; }
+        table { font-size: 0.9rem; }
+        th { white-space: nowrap; }
+        table a { text-decoration: none; }
+        table a:hover { text-decoration: underline; }
+        td code { font-size: 0.83rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        .cmd-list { list-style: none; padding-left: 0; margin-bottom: 0.3rem; }
+        .cmd-list li { margin-bottom: 0.2rem; }
+        .cmd-list li:last-child { margin-bottom: 0; }
+        .flags-line { font-size: 0.82rem; color: #495057; margin-top: 0.25rem; }
+        .jump-links { font-size: 0.9rem; }
+        .jump-links a { text-decoration: none; }
+        .jump-links a:hover { text-decoration: underline; }
+        .date-col { white-space: nowrap; font-variant-numeric: tabular-nums; color: #495057; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">All Reports</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+
+        <p class="small mb-2"><a href="../index.html" class="text-decoration-none">&larr; Back to Resources Index</a></p>
+        <h1 class="h2 mb-2">All Reports, Runners and Utilities</h1>
+        <p class="text-muted mb-3">
+            Click any report name to open its dedicated documentation page with report objectives, an interactive command builder (loaded from <code>config/properties.json</code> with custom domain override), interpretation notes, output filename variations, and embedded example report outputs. See also <a href="../report-output-filenames.html">Report Output Filenames</a>.
+        </p>
+
+        <div class="row g-3 align-items-center mb-3">
+            <div class="col-md-5">
+                <input type="search" id="tableFilter" class="form-control form-control-sm" placeholder="Filter by report name, script path, flag, or topic..." aria-label="Filter reports">
+            </div>
+            <div class="col-md-7 small text-muted" id="filterStatus">
+                Showing all 47 reports and 19 runners/utilities.
+            </div>
+        </div>
+
+        <p class="jump-links mb-3">
+            <strong>Jump to:</strong>
+            <a href="#executive">Executive &amp; Overviews</a> |
+            <a href="#channels">Search Channels &amp; Editorial</a> |
+            <a href="#queries">Queries &amp; Rankings</a> |
+            <a href="#pages">Pages &amp; Seasonality</a> |
+            <a href="#technical">Technical &amp; Exports</a> |
+            <a href="#migrations">Migrations</a> |
+            <a href="#runners-utilities">Runners &amp; Utilities</a>
+        </p>
+
+        <p class="small text-muted mb-4">
+            <strong>Standard date flags:</strong> Most reports accept <code>--last-month</code> (last complete calendar month), <code>--last-7-days</code> (latest 7 available days accounting for GSC's 2 to 3 day lag), and <code>--start-date YYYY-MM-DD --end-date YYYY-MM-DD</code>.
+        </p>
+
+        <!-- SECTION 1 -->
+        <section class="catalogue-section" id="executive">
+            <h2>1. Executive, Summary and Multi-Property Reports (7)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="key-performance-metrics.html">Key Performance Metrics</a></strong><br><code>reports/key_performance_metrics.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/key_performance_metrics.py &lt;site&gt; --last-month</code></li><li><code>python reports/key_performance_metrics.py &lt;site&gt; --weekly --weeks 4</code></li></ul><div class="flags-line">Flags: <code>--months</code> (16), <code>--weekly</code>, <code>--weeks</code> (4).</div></td>
+                            <td>Macro-level health check of clicks, impressions, CTR, and position across up to 16 months or Monday-anchored weeks.</td>
+                            <td class="date-col">2026-11-23</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="monthly-summary-report.html">Monthly Summary Report</a></strong><br><code>reports/monthly_summary_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/monthly_summary_report.py &lt;site&gt; --last-month</code></li><li><code>python reports/monthly_summary_report.py --account-wide --last-month</code></li></ul><div class="flags-line">Flags: <code>--account-wide</code> / <code>--all-sites</code>, <code>--sites-file</code>.</div></td>
+                            <td>Single-site or portfolio-wide scorecard comparing clicks, impressions, CTR, position, unique queries, and active pages.</td>
+                            <td class="date-col">2026-11-23</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="historical-summary-report.html">Historical Summary Report</a></strong><br><code>reports/historical_summary_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/historical_summary_report.py &lt;site&gt;</code></li></ul><div class="flags-line">Reads existing monthly summary CSV archives.</div></td>
+                            <td>Consolidates archived monthly summary CSVs into multi-month trend charts for clicks, impressions, CTR, position, queries, and pages.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="snapshot-report.html">Snapshot Report</a></strong><br><code>reports/snapshot_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/snapshot_report.py &lt;site&gt; --last-month</code></li><li><code>python reports/snapshot_report.py &lt;site&gt; --last-7-days</code></li></ul></td>
+                            <td>Single-period executive briefing with top pages, high-impression low-CTR opportunities, and device and country splits.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="consolidated-performance-overview-report.html">Consolidated Performance Overview Report</a></strong><br><code>reports/consolidated_performance_overview_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/consolidated_performance_overview_report.py --last-month</code></li></ul></td>
+                            <td>Account-wide overview combining Search Type and Search Appearance metrics in section-grouped and property-grouped HTML reports.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="generate-gsc-wrapped.html">Google Organic Wrapped Report</a></strong><br><code>reports/generate_gsc_wrapped.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/generate_gsc_wrapped.py &lt;site&gt; --last-12-months</code></li></ul><div class="flags-line">Flags: <code>--last-12-months</code>.</div></td>
+                            <td>Stakeholder-friendly annual summary showcasing yearly totals, top pages, standout queries, busiest month, and narrative highlights.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="canary-report.html">Canary Monitoring Report</a></strong><br><code>reports/monitoring/canary_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/monitoring/canary_report.py</code></li></ul><div class="flags-line">Flags: <code>--config</code>, <code>--output-dir</code>, <code>--start-date</code>.</div></td>
+                            <td>Weekly early-warning monitor comparing the latest 7 days against Last Week, Last Month, and Last Year with alert thresholds.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="catalogue-section" id="channels">
+            <h2>2. Search Channels, Editorial and Discover Reports (8)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="weekly-search-type-performance-report.html">Weekly Search Type Performance Report</a></strong><br><code>reports/weekly_search_type_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/weekly_search_type_performance_report.py &lt;site&gt;</code></li><li><code>python reports/weekly_search_type_performance_report.py &lt;site&gt; --weeks 16</code></li></ul><div class="flags-line">Flags: <code>--weeks</code> (12), <code>--last-28-days</code>.</div></td>
+                            <td>Week-by-week breakdown across Web, Image, Video, News, Discover, and Google News with stacked trend charts.</td>
+                            <td class="date-col">2026-11-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="monthly-search-type-performance-report.html">Monthly Search Type Performance Report</a></strong><br><code>reports/monthly_search_type_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/monthly_search_type_performance_report.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Long-term 16-month channel contribution across all six search types to measure diversification and dependency risk.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="search-type-performance.html">Search Type Performance Report</a></strong><br><code>reports/search_type_performance.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/search_type_performance.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Daily breakdown across Web, Image, Video, News, Discover, and Google News for a single chosen date range.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="consolidated-traffic-report.html">Consolidated Traffic Report</a></strong><br><code>reports/consolidated_traffic_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/consolidated_traffic_report.py &lt;site&gt; --months 16</code></li></ul><div class="flags-line">Flags: <code>--months</code> (16).</div></td>
+                            <td>Combines Web, Discover, and News monthly trends into a single publisher view of total organic reach.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="discover-key-performance-metrics.html">Discover Key Performance Metrics</a></strong><br><code>reports/discover_key_performance_metrics.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/discover_key_performance_metrics.py &lt;site&gt; --months 16</code></li></ul><div class="flags-line">Flags: <code>--months</code> (16).</div></td>
+                            <td>Tracks 16-month Google Discover clicks, impressions, and CTR separately from standard web search.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="daily-performance-matrix.html">Daily Performance Matrix</a></strong><br><code>reports/daily_performance_matrix.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/daily_performance_matrix.py &lt;site&gt; --search-type discover --last-28-days</code></li></ul><div class="flags-line">Flags: <code>--search-type</code> (<code>discover</code>), <code>--last-28-days</code>, <code>--top-stories</code> (10), <code>--max-rows</code> (10000).</div></td>
+                            <td>Calendar matrix mapping daily page-level clicks and impressions to show the exact lifespan and decay of stories.</td>
+                            <td class="date-col">2026-07-13</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="weekly-editorial-summary-report.html">Weekly Editorial Summary Report</a></strong><br><code>reports/weekly_editorial_summary_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/weekly_editorial_summary_report.py &lt;site&gt; --last-7-days</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (10).</div></td>
+                            <td>Compares 7 days of Web, Discover, and News performance against the prior 7 days with internal and distribution HTML editions.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="image-performance-report.html">Image Performance Report</a></strong><br><code>reports/image_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/image_performance_report.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Audits Google Image Search queries, landing pages, and query-to-page visual relationships.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="catalogue-section" id="queries">
+            <h2>3. Queries, Rankings and Search Appearance Reports (7)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="head-mid-long-tail-report.html">Head, Mid Tail and Long Tail Report</a></strong><br><code>reports/head_mid_long_tail_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/head_mid_long_tail_report.py &lt;site&gt; --last-month</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (500).</div></td>
+                            <td>Segments queries by word length and traffic volume while reconciling anonymised GSC queries hidden by privacy thresholds.</td>
+                            <td class="date-col">2026-10-27</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="query-position-analysis.html">Query Position Analysis</a></strong><br><code>reports/query_position_analysis.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/query_position_analysis.py &lt;site&gt; --months 16</code></li></ul><div class="flags-line">Flags: <code>--months</code> (16).</div></td>
+                            <td>Tracks ranking bucket distribution (positions 1 to 3, 4 to 10, 11 to 20, 21+) over up to 16 months.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="query-segmentation-report.html">Query Segmentation Report</a></strong><br><code>reports/query_segmentation_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/query_segmentation_report.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Groups queries into position buckets for a single period to pinpoint striking-distance optimisation targets.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="keyword-cannibalisation-report.html">Keyword Cannibalisation Report</a></strong><br><code>reports/keyword_cannibalisation_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/keyword_cannibalisation_report.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Identifies queries where multiple URLs on your site compete for the same impressions and clicks.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="queries-pages-analysis.html">Queries and Pages Analysis</a></strong><br><code>reports/queries_pages_analysis.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/queries_pages_analysis.py &lt;site&gt; --months 12</code></li></ul><div class="flags-line">Flags: <code>--months</code>.</div></td>
+                            <td>Extends core metrics with unique query counts and unique active page counts over time.</td>
+                            <td class="date-col">2026-07-02</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="gsc-pages-queries.html">Pages and Queries Drill-Down Report</a></strong><br><code>reports/gsc_pages_queries.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/gsc_pages_queries.py &lt;site&gt; --last-month</code></li></ul><div class="flags-line">Flags: <code>--report-limit</code>, <code>--sub-table-limit</code>, <code>--brand-terms</code>, <code>--no-brand-detection</code>.</div></td>
+                            <td>Two-way accordion mapping queries to landing pages and pages to queries with brand vs non-brand classification.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="search-appearance-report.html">Search Appearance Report</a></strong><br><code>reports/search_appearance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/search_appearance_report.py &lt;site&gt; --last-month</code></li><li><code>python reports/search_appearance_report.py --all-properties --last-month</code></li></ul><div class="flags-line">Flags: <code>--all-properties</code>.</div></td>
+                            <td>Breaks down performance by Google Search Appearance (rich results) for one site or across all properties.</td>
+                            <td class="date-col">2026-06-30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="catalogue-section" id="pages">
+            <h2>4. Pages, Comparisons and Seasonality Reports (8)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="page-level-report.html">Page-Level Report</a></strong><br><code>reports/page_level_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/page_level_report.py &lt;site&gt; --last-month</code></li></ul><div class="flags-line">Flags: <code>--search-type</code> (<code>web</code>), <code>--limit</code> (250), <code>--strip-query-strings</code>.</div></td>
+                            <td>Ranks top landing pages alongside unique query counts across Web, Discover, or News with optional query-string stripping.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="page-performance-over-time.html">Page Performance Over Time</a></strong><br><code>reports/page_performance_over_time.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/page_performance_over_time.py &lt;site&gt; --months 16 --limit 25</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (25), <code>--months</code> (16).</div></td>
+                            <td>Tracks the monthly trajectory of your top pages over 16 months to spot evergreen heroes vs decaying URLs.</td>
+                            <td class="date-col">2026-07-02</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="page-performance-single-page.html">Single Page Performance Report</a></strong><br><code>reports/page_performance_single_page.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/page_performance_single_page.py &lt;site&gt; &lt;page_url&gt; --months 16</code></li></ul><div class="flags-line">Flags: <code>--months</code> (16).</div></td>
+                            <td>Deep-dives into one specific URL over up to 16 months to measure before-and-after impact of updates or fixes.</td>
+                            <td class="date-col">2026-07-02</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="performance-analysis.html">Performance Analysis (Period Diff)</a></strong><br><code>reports/performance_analysis.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/performance_analysis.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Compares two consecutive periods to highlight Rising Stars, Falling Stars, biggest click deltas, and low-CTR pages.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="period-comparison-report.html">Period Comparison Report</a></strong><br><code>reports/period_comparison_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/period_comparison_report.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Comparison charts and query-level click, impression, and position deltas across two equal-length periods.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="seasonal-performance-report.html">Seasonal Performance Report</a></strong><br><code>reports/seasonal_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/seasonal_performance_report.py &lt;site&gt; --last-month --years 3</code></li></ul><div class="flags-line">Flags: <code>--years</code> (3).</div></td>
+                            <td>Compares page-level performance for the same calendar month across multiple years to spot recurring seasonal winners.</td>
+                            <td class="date-col">2026-07-02</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="seasonal-page-spike-report.html">Seasonal Page Spike Report</a></strong><br><code>reports/seasonal_page_spike_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/seasonal_page_spike_report.py &lt;site&gt; --last-month --threshold 2.0</code></li></ul><div class="flags-line">Flags: <code>--threshold</code> (2.0), <code>--search-type</code> (<code>web</code>).</div></td>
+                            <td>Z-score anomaly detection surfacing pages with statistically unusual monthly traffic spikes.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="seasonal-query-spike-report.html">Seasonal Query Spike Report</a></strong><br><code>reports/seasonal_query_spike_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/seasonal_query_spike_report.py &lt;site&gt; --last-month --threshold 2.0</code></li></ul><div class="flags-line">Flags: <code>--threshold</code> (2.0), <code>--min-clicks</code> (10).</div></td>
+                            <td>Detects search queries surging significantly above their historical monthly baseline using Z-score analysis.</td>
+                            <td class="date-col">2026-07-02</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="catalogue-section" id="technical">
+            <h2>5. Technical SEO, Indexation and Export Reports (4)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="url-inspection-report.html">URL Inspection Report</a></strong><br><code>reports/url_inspection_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/url_inspection_report.py &lt;site&gt; --sites-file urls.txt</code></li></ul><div class="flags-line">Flags: <code>--url</code>, <code>--sites-file</code>.</div></td>
+                            <td>Live GSC URL Inspection API verdicts covering indexation status, Google canonicals, crawl state, and robots.txt.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="http-status-checker.html">HTTP Status Checker</a></strong><br><code>reports/http_status_checker.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/http_status_checker.py &lt;site&gt; --sites-file urls.txt</code></li></ul><div class="flags-line">Flags: <code>--url</code>, <code>--sites-file</code>, <code>--max-workers</code>, <code>--timeout</code>, <code>--no-follow-redirects</code>.</div></td>
+                            <td>Concurrent HTTP status code, redirect chain, and response-time audit across URL lists.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="sitemap-generator.html">GSC Sitemap Generator</a></strong><br><code>reports/sitemap_generator.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/sitemap_generator.py &lt;site&gt; --lookback-months 16</code></li></ul><div class="flags-line">Flags: <code>--lookback-months</code> (16), <code>--min-impressions</code> (0).</div></td>
+                            <td>Discovers active search URLs in GSC and compiles a search-validated XML sitemap plus discovery summary.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="gsc-pages-exporter.html">GSC Pages Exporter</a></strong><br><code>reports/gsc_pages_exporter.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/gsc_pages_exporter.py &lt;site&gt; --last-month</code></li></ul></td>
+                            <td>Exports a clean bulk inventory of every URL discovered in GSC for crawls, audits, and migration mapping.</td>
+                            <td class="date-col">2026-06-15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section class="catalogue-section" id="migrations">
+            <h2>6. Migration Reports (13)</h2>
+            <p class="small text-muted mb-2">
+                Full migration runbooks: <a href="../hr-inform-migration-reports-guide.html">HR-Inform Migration Guide (Drupal to DatoCMS)</a> and <a href="../library-migration-reports-guide.html">Croner-i Library Migration Guide (Library to Marketing)</a>.
+            </p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">Report Page and Script</th>
+                            <th style="width: 36%;">Quick Command and Key Flags</th>
+                            <th style="width: 32%;">What You Will Learn</th>
+                            <th style="width: 8%;">Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="drupal-dato-top-1000-migration-report.html">Top 1,000 Drupal to DatoCMS Migration Report</a></strong><br><code>reports/migrations/drupal_dato_top_1000_migration_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/drupal_dato_top_1000_migration_report.py https://www.hr-inform.co.uk --months 12</code></li></ul><div class="flags-line">Flags: <code>--months</code> (12), <code>--limit</code> (1000).</div></td>
+                            <td>Composite-scored Top 1,000 legacy Drupal candidate queue with excluded redirects, live Dato pages, and downloads separated.</td>
+                            <td class="date-col">2026-10-27</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="download-documents-report.html">Download Documents Audit Report</a></strong><br><code>reports/migrations/download_documents_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/download_documents_report.py https://www.hr-inform.co.uk --months 12</code></li></ul><div class="flags-line">Flags: <code>--months</code> (12).</div></td>
+                            <td>Extracts all downloadable document assets (PDF, Word, Excel, CSV) appearing in GSC for separate asset migration planning.</td>
+                            <td class="date-col">2026-10-27</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="drupal-dato-migration-analysis.html">Drupal to DatoCMS Migration Analysis</a></strong><br><code>reports/migrations/drupal_dato_migration_analysis.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/drupal_dato_migration_analysis.py https://www.hr-inform.co.uk --last-month</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (100), <code>--queries-limit</code> (5).</div></td>
+                            <td>Classifies URLs into legacy Drupal vs DatoCMS with top driving queries to show remaining legacy traffic share.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="drupal-dato-migration-page-level-report.html">Drupal to DatoCMS Migration Page-Level Report</a></strong><br><code>reports/migrations/drupal_dato_migration_page_level_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/drupal_dato_migration_page_level_report.py https://www.hr-inform.co.uk --last-month</code></li></ul></td>
+                            <td>Unfiltered page-level platform segmentation paired with proposed clean DatoCMS target URLs.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="drupal-dato-migration-prioritisation-report.html">Drupal to DatoCMS Top 50 Prioritisation Report</a></strong><br><code>reports/migrations/drupal_dato_migration_prioritisation_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/drupal_dato_migration_prioritisation_report.py https://www.hr-inform.co.uk --last-month</code></li></ul></td>
+                            <td>Focused Top 50 migration queue audited for SEO semantic disconnects between legacy slugs and search queries.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="drupal-dato-gsc-comparison-report.html">Drupal vs DatoCMS GSC Comparison Report</a></strong><br><code>reports/migrations/drupal_dato_gsc_comparison_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/drupal_dato_gsc_comparison_report.py https://www.hr-inform.co.uk --last-month</code></li></ul></td>
+                            <td>Compares unfiltered page-level vs filtered query-level totals to expose GSC privacy-threshold gaps by directory.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="dato-pages-performance-report.html">DatoCMS Pages Performance Report</a></strong><br><code>reports/migrations/dato_pages_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/dato_pages_performance_report.py https://www.hr-inform.co.uk --last-month</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (100), <code>--queries-limit</code> (5).</div></td>
+                            <td>Tracks post-migration search performance exclusively for already-migrated DatoCMS URLs.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="dato-suggested-urls-alphabetical-report.html">Proposed DatoCMS URLs (Alphabetical)</a></strong><br><code>reports/migrations/dato_suggested_urls_alphabetical_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/dato_suggested_urls_alphabetical_report.py https://www.hr-inform.co.uk --last-month</code></li></ul></td>
+                            <td>Alphabetical directory of suggested clean DatoCMS target URLs to help spot conflicting or duplicate slugs.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="generate-migration-index.html">HR-Inform Migration Index Generator</a></strong><br><code>reports/migrations/generate_migration_index.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/generate_migration_index.py https://www.hr-inform.co.uk --last-month</code></li></ul></td>
+                            <td>Compiles a central HTML index portal linking all generated Drupal-to-DatoCMS HTML and CSV outputs.</td>
+                            <td class="date-col">2026-10-27</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="library-marketing-migration-analysis.html">Library to Marketing Migration Analysis</a></strong><br><code>reports/migrations/library_marketing_migration_analysis.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/library_marketing_migration_analysis.py https://library.croneri.co.uk/ --last-month</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (100), <code>--max-rows</code> (10000).</div></td>
+                            <td>Maps technical Library articles to proposed Marketing URLs in both keyword-level and unfiltered page-only views.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="library-marketing-migration-prioritisation-report.html">Library to Marketing Prioritisation Report</a></strong><br><code>reports/migrations/library_marketing_migration_prioritisation_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/library_marketing_migration_prioritisation_report.py https://library.croneri.co.uk/ --last-month</code></li></ul><div class="flags-line">Flags: <code>--limit</code> (100), <code>--max-rows</code> (10000).</div></td>
+                            <td>Prioritises Library-to-Marketing migration candidates and audits semantic disconnects across keyword and page-only views.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="library-quick-links-performance-report.html">Library Quick Links Performance Report</a></strong><br><code>reports/migrations/library_quick_links_performance_report.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/library_quick_links_performance_report.py https://library.croneri.co.uk/ --last-month</code></li></ul><div class="flags-line">Flags: <code>--max-rows</code> (20000).</div></td>
+                            <td>Generates four quick-links reports (Highlighted vs All, Keyword-level vs Page-only) in a single execution.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="generate-library-migration-index.html">Library Migration Index Generator</a></strong><br><code>reports/migrations/generate_library_migration_index.py</code></td>
+                            <td><ul class="cmd-list"><li><code>python reports/migrations/generate_library_migration_index.py https://library.croneri.co.uk/ --last-month</code></li></ul></td>
+                            <td>Compiles a central HTML index linking all generated Croner-i Library-to-Marketing HTML and CSV reports.</td>
+                            <td class="date-col">2026-09-08</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 7: RUNNERS AND UTILITIES -->
+        <section class="catalogue-section" id="runners-utilities">
+            <h2>7. Runners and Utility Scripts (19)</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 28%;">Script</th>
+                            <th style="width: 34%;">Typical Usage</th>
+                            <th style="width: 38%;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>interactive-runner.py</code></td><td><code>python interactive-runner.py</code></td><td>Guided interactive CLI menu to pick a GSC property and report script.</td></tr>
+                        <tr><td><code>run-monthly-reports.py</code></td><td><code>python run-monthly-reports.py --sites-file site-lists/sites.txt</code></td><td>Batch runner executing a suite of monthly reports across multiple properties.</td></tr>
+                        <tr><td><code>run_all_reports_for_site.py</code></td><td><code>python run_all_reports_for_site.py &lt;site&gt; --last-month</code></td><td>Runs the full suite of primary analysis reports for a single property.</td></tr>
+                        <tr><td><code>run_for_sites.py</code></td><td><code>python run_for_sites.py &lt;script&gt; --sites-file site-lists/sites.txt</code></td><td>Runs one specific report script across a custom list of properties.</td></tr>
+                        <tr><td><code>run_wrapped_for_all_properties.py</code></td><td><code>python run_wrapped_for_all_properties.py</code></td><td>Generates the annual GSC Wrapped report for every accessible property.</td></tr>
+                        <tr><td><code>cloud-shell-automate.sh</code></td><td><code>./cloud-shell-automate.sh --non-interactive --run-reports</code></td><td>Shell wrapper for environment checks, cache warming, and optional report execution.</td></tr>
+                        <tr><td><code>utilities/cache_warmer.py</code></td><td><code>python utilities/cache_warmer.py --file site-lists/sites.txt</code></td><td>Pre-fetches 16 months of core GSC dimensions into local cache (<code>--max-rows</code> defaults to 100,000).</td></tr>
+                        <tr><td><code>utilities/cache_exporter.py</code></td><td><code>python utilities/cache_exporter.py export</code> / <code>import &lt;archive&gt;</code></td><td>Exports and imports compressed cache archives (<code>.tar.gz</code> / <code>.zip</code>) between machines.</td></tr>
+                        <tr><td><code>utilities/generate_cache_inventory.py</code></td><td><code>python utilities/generate_cache_inventory.py --sites-file site-lists/sites.txt</code></td><td>Scans local <code>cache/</code> coverage and outputs an HTML/CSV gap inventory in <code>output/account/</code>.</td></tr>
+                        <tr><td><code>utilities/clean-partial-caches.py</code></td><td><code>python utilities/clean-partial-caches.py</code></td><td>Identifies and removes incomplete or partial monthly cache fragments.</td></tr>
+                        <tr><td><code>utilities/show_available_domains.py</code></td><td><code>python utilities/show_available_domains.py</code></td><td>Lists all GSC properties accessible to your OAuth token, grouped by root domain.</td></tr>
+                        <tr><td><code>utilities/show_data_range.py</code></td><td><code>python utilities/show_data_range.py &lt;site&gt;</code></td><td>Displays the earliest and latest dates with available GSC data for a property.</td></tr>
+                        <tr><td><code>utilities/auth-cloud-shell.py</code></td><td><code>python utilities/auth-cloud-shell.py</code></td><td>Performs manual copy-paste OAuth authorisation for headless environments like Cloud Shell.</td></tr>
+                        <tr><td><code>utilities/generate_brand_files.py</code></td><td><code>python utilities/generate_brand_files.py</code></td><td>Generates default brand-term configuration files for brand vs non-brand classification.</td></tr>
+                        <tr><td><code>utilities/generate_index.py</code></td><td><code>python utilities/generate_index.py &lt;site&gt;</code></td><td>Generates an <code>index.html</code> directory listing inside a property's <code>output/</code> folder.</td></tr>
+                        <tr><td><code>utilities/export_dato_routes.py</code></td><td><code>python utilities/export_dato_routes.py routes.json</code></td><td>Exports DatoCMS route-list JSON files into full CSV metadata, HTML with SEO issue filters, and <code>.txt</code> URL lists.</td></tr>
+                        <tr><td><code>utilities/validate_all_reports.py</code></td><td><code>python utilities/validate_all_reports.py</code></td><td>Verifies that all modular report scripts import and expose valid interfaces.</td></tr>
+                        <tr><td><code>utilities/regenerate_url_inspection_html.py</code></td><td><code>python utilities/regenerate_url_inspection_html.py &lt;csv_path&gt;</code></td><td>Rebuilds a URL Inspection HTML report from an existing CSV without re-calling the API.</td></tr>
+                        <tr><td><code>utilities/sync_report_properties.py</code></td><td><code>python utilities/sync_report_properties.py</code></td><td>Syncs <code>config/properties.json</code> into <code>resources/reports/report-page-common.js</code> for all 47 report pages.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="../index.html">Resources</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const input = document.getElementById('tableFilter');
+            const status = document.getElementById('filterStatus');
+            const sections = Array.from(document.querySelectorAll('.catalogue-section'));
+
+            input.addEventListener('input', function () {
+                const q = input.value.trim().toLowerCase();
+                let visibleReports = 0;
+                let visibleUtils = 0;
+
+                sections.forEach(sec => {
+                    const isUtil = sec.id === 'runners-utilities';
+                    const rows = Array.from(sec.querySelectorAll('tbody tr'));
+                    let secVisible = 0;
+                    rows.forEach(row => {
+                        const match = !q || row.textContent.toLowerCase().includes(q);
+                        row.style.display = match ? '' : 'none';
+                        if (match) {
+                            secVisible += 1;
+                            if (isUtil) visibleUtils += 1;
+                            else visibleReports += 1;
+                        }
+                    });
+                    sec.style.display = secVisible > 0 ? '' : 'none';
+                });
+
+                status.textContent = q
+                    ? `Matching rows: ${visibleReports} reports and ${visibleUtils} runners/utilities.`
+                    : 'Showing all 47 reports and 19 runners/utilities.';
+            });
+        })();
+    </script>
+</body>
+</html>

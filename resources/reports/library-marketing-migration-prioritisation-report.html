@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library to Marketing Migration Prioritisation Report - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline"><a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a><span class="text-muted">Library Migration Prioritisation</span></div>
+            <div class="collapse navbar-collapse show"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li><li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li><li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li><li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li></ul></div>
+        </div>
+    </header>
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+        <h1 class="report-title">Library to Marketing Migration Prioritisation Report</h1>
+        <p class="script-path mb-3">reports/migrations/library_marketing_migration_prioritisation_report.py</p>
+        <h2>Report Objectives</h2>
+        <p>Ranks Library-to-Marketing migration candidates by traffic impact and audits semantic URL disconnects across both a keyword-level report and an unfiltered page-only report generated in the same run.</p>
+        <ul>
+            <li>Ensure the highest-value commercial pages on <code>library.croneri.co.uk</code> are migrated first without ranking loss.</li>
+            <li>Cross-check keyword-level priorities against unfiltered page-only totals.</li>
+        </ul>
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls"><div class="row g-3 align-items-end">
+            <div class="col-md-6"><label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label><select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="https://library.croneri.co.uk/"></select></div>
+            <div class="col-md-6"><label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label><input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. https://library.croneri.co.uk/"></div>
+        </div></div>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 26%;">Variation / Mode</th><th style="width: 50%;">Command</th><th style="width: 24%;">Notes</th></tr></thead><tbody>
+            <tr><td>Last Complete Month</td><td><div class="cmd-row"><code data-cmd-template="python reports/migrations/library_marketing_migration_prioritisation_report.py {SITE} --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Supports <code>--limit</code> (default 100), <code>--max-rows</code> (default 10000), and standard date flags.</td></tr>
+        </tbody></table></div>
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-minor">Minor variance.</span> Keyword-level output keeps <code>-report</code> while the page-only output drops <code>-report</code>.</p>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 30%;">Built-in Output</th><th>Example Output Files (for <code id="activePropertyLabel"></code>)</th></tr></thead><tbody>
+            <tr><td>1. Standard Keyword-Level</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/library-marketing-migration-prioritisation-report-{SLUG}-2026-11-01-to-2026-11-30.html"></code></li><li><code data-path-template="output/{DIR}/library-marketing-migration-prioritisation-report-{SLUG}-2026-11-01-to-2026-11-30.csv"></code></li></ul></td></tr>
+            <tr><td>2. Page-Only Unfiltered (same run)</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/library-marketing-migration-prioritisation-page-only-{SLUG}-2026-11-01-to-2026-11-30.html"></code></li><li><code data-path-template="output/{DIR}/library-marketing-migration-prioritisation-page-only-{SLUG}-2026-11-01-to-2026-11-30.csv"></code></li></ul></td></tr>
+        </tbody></table></div>
+        <h2>Example Report Outputs</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">1. Standard Keyword-Level Prioritisation Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#library-marketing-migration-prioritisation-keywords" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#library-marketing-migration-prioritisation-keywords" title="Library Prioritisation Keywords Example" loading="lazy"></iframe>
+        </div>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">2. Page-Only Unfiltered Prioritisation Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#library-marketing-migration-prioritisation-page-only" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#library-marketing-migration-prioritisation-page-only" title="Library Prioritisation Page-Only Example" loading="lazy"></iframe>
+        </div>
+        <h2>Related Resources</h2>
+        <ul><li><a href="../library-migration-reports-guide.html">Croner-i Library Migration Reports Guide</a></li></ul>
+    </main>
+    <footer class="mt-auto bg-light border-top py-3"><div class="container text-center text-secondary small"><p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p></div></footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>

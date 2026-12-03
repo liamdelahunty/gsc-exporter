@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Editorial Summary Report - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Weekly Editorial Summary Report</span>
+            </div>
+            <div class="collapse navbar-collapse show">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+        <h1 class="report-title">Weekly Editorial Summary Report</h1>
+        <p class="script-path mb-3">reports/weekly_editorial_summary_report.py</p>
+
+        <h2>Report Objectives</h2>
+        <p>Compares Web, Discover, and Google News performance for a 7-day period against the preceding 7 days, outputting both an internal diagnostic edition (with copy-paste email summary) and a clean stakeholder distribution edition.</p>
+        <ul>
+            <li>Quickly brief editors on week-on-week channel deltas and the top performing stories across Web, Discover, and News.</li>
+            <li>Eliminate manual email drafting with a built-in copy-paste summary in the terminal and internal HTML output.</li>
+        </ul>
+
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label>
+                    <select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="sc-domain:accountancydaily.co"></select>
+                </div>
+                <div class="col-md-6">
+                    <label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label>
+                    <input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light"><tr><th style="width: 26%;">Variation / Mode</th><th style="width: 50%;">Command</th><th style="width: 24%;">Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>Last 7 Available Days</td><td><div class="cmd-row"><code data-cmd-template="python reports/weekly_editorial_summary_report.py {SITE} --last-7-days"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Automatically compares against the preceding 7 days.</td></tr>
+                    <tr><td>Custom Top-Pages Limit</td><td><div class="cmd-row"><code data-cmd-template="python reports/weekly_editorial_summary_report.py {SITE} --last-7-days --limit 15"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td><code>--limit</code> defaults to 10 top pages per channel.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-minor">Minor variance.</span> Drops <code>-report</code>; every run produces two HTML editions (<code>-internal.html</code> and <code>-distribution.html</code>) plus a summary CSV.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light"><tr><th style="width: 30%;">Output Set</th><th>Example Output Files (for <code id="activePropertyLabel"></code>)</th></tr></thead>
+                <tbody>
+                    <tr><td>Built-in 3-File Output</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/weekly-editorial-summary-{SLUG}-2026-11-23-to-2026-11-29-internal.html"></code></li><li><code data-path-template="output/{DIR}/weekly-editorial-summary-{SLUG}-2026-11-23-to-2026-11-29-distribution.html"></code></li><li><code data-path-template="output/{DIR}/weekly-editorial-summary-{SLUG}-2026-11-23-to-2026-11-29.csv"></code></li></ul></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Example Report Outputs</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">1. Internal Edition Example (with Copy-Paste Email Block)</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#weekly-editorial-summary-internal" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#weekly-editorial-summary-internal" title="Weekly Editorial Summary Internal Example" loading="lazy"></iframe>
+        </div>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">2. Stakeholder Distribution Edition Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#weekly-editorial-summary-distribution" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#weekly-editorial-summary-distribution" title="Weekly Editorial Summary Distribution Example" loading="lazy"></iframe>
+        </div>
+
+        <h2>Related Resources</h2>
+        <ul><li><a href="../monday-reporting-guide.html">Monday Performance Reporting Guide</a></li></ul>
+    </main>
+    <footer class="mt-auto bg-light border-top py-3"><div class="container text-center text-secondary small"><p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p></div></footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>

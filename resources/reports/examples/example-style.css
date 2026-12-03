@@ -1,0 +1,50 @@
+body {
+    padding: 1.25rem 1.5rem 2rem;
+    background-color: #ffffff;
+    color: #212529;
+    font-size: 0.9rem;
+}
+.example-banner {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-left: 4px solid #1e3a8a;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    color: #495057;
+}
+.report-header {
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.15rem;
+}
+.report-header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+.section-heading {
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 0.3rem;
+    margin-top: 1.35rem;
+    margin-bottom: 0.65rem;
+}
+.table thead th {
+    background-color: #434343;
+    color: #ffffff;
+    font-weight: 500;
+}
+.table-light thead th,
+thead.table-light th {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-weight: 600;
+}
+.cell-pos-strong { background-color: #d1e7dd !important; color: #0f5132; font-weight: 600; }
+.cell-pos-mod { background-color: #e8f5e9 !important; color: #146c43; }
+.cell-amber { background-color: #fff3cd !important; color: #664d03; font-weight: 600; }
+.cell-red { background-color: #f8d7da !important; color: #842029; font-weight: 600; }
+.cell-heat-high { background-color: #cfe2ff !important; font-weight: 600; }
+.cell-heat-med { background-color: #e7f1ff !important; }
