@@ -1,176 +1,239 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Common Scenarios & Script Usage</title>
+    <title>Common Scenarios - GSC Exporter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { padding: 2rem; }
-        .scenario { margin-bottom: 2.5rem; border-left: 3px solid #0d6efd; padding-left: 1.5rem; }
-        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-        h3 { margin-top: 1.5rem; }
-        code { background-color: #e9ecef; padding: .2em .4em; border-radius: .25rem; font-size: .9em; }
-        pre code { display: block; padding: 1rem; }
-        .action { margin-top: 1rem; }
-        footer { margin-top: 3rem; text-align: center; color: #6c757d; }
+        html { height: 100%; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; color: #1e3a8a; }
+        h3 { font-size: 1rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #212529; }
+        table { font-size: 0.9rem; }
+        table a, main a { text-decoration: none; }
+        table a:hover, main a:hover { text-decoration: underline; }
+        code { font-size: 0.84rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        pre { margin: 0; padding: 0.75rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; font-size: 0.84rem; white-space: pre-wrap; word-break: break-word; color: #212529; }
+        .code-wrap { margin-bottom: 0.85rem; }
+        .code-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; font-size: 0.84rem; color: #495057; }
+        .control-box { background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 1rem; margin-bottom: 1.25rem; }
+        .copy-btn { font-size: 0.78rem; padding: 0.15rem 0.55rem; }
+        .jump-links { font-size: 0.9rem; }
     </style>
 </head>
 <body>
+
     <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">GSC Exporter Scripts</a>
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Common Scenarios</span>
+            </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="common-scenarios.html">Common Scenarios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="script-flags.html">Script Flags</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="reports/index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
                 </ul>
             </div>
         </div>
     </header>
-    <div class="container">
-        <h1 class="mb-4">Common Scenarios & Script Usage</h1>
-        <p class="lead">This guide provides recipes for common analysis tasks, showing which scripts and commands to use, and how to interpret the results.</p>
 
-        <!-- Scenario 1 -->
-        <div class="scenario">
-            <h3>Goal: Compare this week's performance to last week's.</h3>
-            <p><strong>Script:</strong> <code>performance-analysis.py</code></p>
-            <p>This script is designed specifically for comparing two time periods. You can add filtering flags (e.g., <code>--page-contains</code> or <code>--query-contains</code>) to narrow the analysis.</p>
-            <h6>Command:</h6>
-            <pre><code>py performance-analysis.py https://www.example.com --last-7-days</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>Run the command above for your site.</li>
-                    <li>Open the generated HTML report (e.g., <code>performance-report-example-com-last-7-days-...html</code>).</li>
-                    <li>Analyze the "Best Performing Content" and "Worst Performing Content" tables to see which pages have gained or lost the most clicks.</li>
-                    <li>Check the "Rising Stars" and "Falling Stars" for pages with dramatic changes in visibility.</li>
-                </ol>
+    <main class="container pb-5 flex-grow-1">
+
+        <p class="small mb-2"><a href="index.html">&larr; Back to Resources Index</a> | <a href="reports/index.html">All Reports</a></p>
+        <h1 class="h2 mb-2">Common Scenarios and Ad-Hoc Recipes</h1>
+        <p class="text-muted mb-3">
+            Goal-led command recipes for common SEO investigations outside routine <a href="monday-reporting-guide.html">Weekly (Monday)</a> and <a href="monthly-reporting-guide.html">Monthly</a> reporting runs.
+        </p>
+
+        <div class="control-box">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="scenarioPropSelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label>
+                    <select id="scenarioPropSelect" class="form-select form-select-sm font-monospace" onchange="updateScenarioCommands()">
+                        <option value="sc-domain:accountancydaily.co" selected>Accountancy Daily (sc-domain:accountancydaily.co)</option>
+                        <option value="sc-domain:croner.co.uk">Croner (sc-domain:croner.co.uk)</option>
+                        <option value="sc-domain:cronertaxwise.com">Croner Taxwise (sc-domain:cronertaxwise.com)</option>
+                        <option value="https://www.croneri.co.uk/">Croner-i Corporate (https://www.croneri.co.uk/)</option>
+                        <option value="https://app.croneri.co.uk/">Croner-i App (https://app.croneri.co.uk/)</option>
+                        <option value="https://learning.croneri.co.uk">Croner-i Learning (https://learning.croneri.co.uk)</option>
+                        <option value="https://library.croneri.co.uk/">Croner-i Library (https://library.croneri.co.uk/)</option>
+                        <option value="https://pages.croneri.co.uk/">Croner-i Pages (https://pages.croneri.co.uk/)</option>
+                        <option value="sc-domain:employeradvice.org">Employer Advice (sc-domain:employeradvice.org)</option>
+                        <option value="sc-domain:hr-inform.co.uk">HR-inform UK (sc-domain:hr-inform.co.uk)</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="scenarioPropOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label>
+                    <input type="text" id="scenarioPropOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com" oninput="updateScenarioCommands()">
+                </div>
             </div>
         </div>
 
-        <!-- Scenario 2 -->
-        <div class="scenario">
-            <h3>Goal: Compare last month's performance to the same month last year.</h3>
-            <p><strong>Script:</strong> <code>performance-analysis.py</code></p>
-            <p>The performance analysis script has a special flag for year-over-year comparisons. You can also add filters to narrow down the analysis.</p>
-            <h6>Command:</h6>
-            <pre><code>py performance-analysis.py https://www.example.com --last-month --compare-to-previous-year</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>The <code>--compare-to-previous-year</code> flag tells the script to use the same date range from the previous year as the comparison period.</li>
-                    <li>Open the report to see how your top pages have trended compared to twelve months ago, which is great for identifying seasonality and long-term growth.</li>
-                </ol>
-            </div>
-        </div>
+        <p class="jump-links mb-4">
+            <strong>Jump to:</strong>
+            <a href="#period-comparisons">Period Comparisons</a> |
+            <a href="#query-changes">Week-on-Week Query Changes</a> |
+            <a href="#section-non-brand">Section &amp; Non-Brand Filtering</a> |
+            <a href="#pages-keywords">Pages &amp; Keywords</a> |
+            <a href="#top-100-pages">Top 100 Pages Pivot Walkthrough</a> |
+            <a href="#cannibalisation">Keyword Cannibalisation</a>
+        </p>
 
-        <!-- New Scenario -->
-        <div class="scenario">
-            <h3>Goal: Analyse performance for a specific site section, excluding brand queries.</h3>
-            <p><strong>Script:</strong> <code>performance-analysis.py</code></p>
-            <p>Combine filtering flags to create a highly specific analysis. This is one of the most powerful features of the script.</p>
-            <h6>Command:</h6>
-            <pre><code>py performance-analysis.py https://www.example.com --last-28-days --page-contains "/blog/" --query-not-contains "brand name"</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>This command runs a performance analysis for the last 28 days.</li>
-                    <li><code>--page-contains "/blog/"</code> limits the analysis to only your blog pages.</li>
-                    <li><code>--query-not-contains "brand name"</code> removes all brand-related queries, focusing on pure organic discovery.</li>
-                    <li>The resulting report shows the top performing non-branded content in your blog section, which is invaluable for content strategy.</li>
-                </ol>
-            </div>
-        </div>
+        <!-- 1. PERIOD COMPARISONS -->
+        <section id="period-comparisons">
+            <h2>1. Compare Performance Week-on-Week or Year-on-Year</h2>
+            <p class="small text-muted">Use <a href="reports/performance-analysis.html">Performance Analysis</a> (<code>reports/performance_analysis.py</code>) to isolate Best/Worst Performing Content, Rising/Falling Stars, and Content Decay.</p>
 
-        <!-- Scenario 3 -->
-        <div class="scenario">
-            <h3>Goal: Find all keywords a specific blog post is ranking for.</h3>
-            <p><strong>Script:</strong> <code>gsc-pages-queries.py</code></p>
-            <p>This script creates a detailed interactive report showing the relationship between pages and queries.</p>
-            <h6>Command:</h6>
-            <pre><code>py gsc-pages-queries.py https://www.example.com --last-28-days</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>Run the command. You can use any date flag, but <code>--last-28-days</code> gives a good recent overview.</li>
-                    <li>Open the generated HTML report.</li>
-                    <li>Click on the <strong>"Pages to Queries"</strong> tab.</li>
-                    <li>Use your browser's find function (<code>Ctrl+F</code> or <code>Cmd+F</code>) to locate your blog post's URL in the list.</li>
-                    <li>Click on the entry to expand it. The table inside will show every query that page received an impression for in the time period.</li>
-                </ol>
+            <h3>This Week vs Last Week (Last 7 Available Days)</h3>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-wow', this)">Copy</button></div>
+                <pre id="cmd-wow" data-template="python reports/performance_analysis.py {SITE} --last-7-days"></pre>
             </div>
-        </div>
 
-        <!-- Scenario 4 -->
-        <div class="scenario">
-            <h3>Goal: See all the pages that rank for my brand name.</h3>
-            <p><strong>Script:</strong> <code>gsc-pages-queries.py</code></p>
-            <p>This is the reverse of the previous scenario, and you can use the same report to find the answer.</p>
-            <h6>Command:</h6>
-            <pre><code>py gsc-pages-queries.py https://www.example.com --last-28-days</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>Run the command and open the HTML report.</li>
-                    <li>Stay on the default <strong>"Queries to Pages"</strong> tab.</li>
-                    <li>Use your browser's find function (<code>Ctrl+F</code> or <code>Cmd+F</code>) to locate your brand name in the list of queries.</li>
-                    <li>Click on the query to expand it and see all the pages on your site that rank for it. This is useful for checking for brand keyword cannibalization.</li>
-                </ol>
+            <h3>Last Month vs Same Month Last Year</h3>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-yoy', this)">Copy</button></div>
+                <pre id="cmd-yoy" data-template="python reports/performance_analysis.py {SITE} --last-month --compare-to-previous-year"></pre>
             </div>
-        </div>
-        
-        <!-- Scenario 5 -->
-        <div class="scenario">
-            <h3>Goal: See if a new article published yesterday is getting traffic.</h3>
-            <p><strong>Script:</strong> <code>gsc-pages-queries.py</code></p>
-            <p>You can adjust the date range to be very recent to check on new content. Note that GSC data has a processing delay of about 48 hours, so `--last-24-hours` looks at data from two days ago.</p>
-            <h6>Command:</h6>
-            <pre><code>py gsc-pages-queries.py https://www.example.com --last-24-hours</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>Run the command.</li>
-                    <li>Open the report and switch to the <strong>"Pages to Queries"</strong> tab.</li>
-                    <li>Look for your new article's URL. If it's present, it has started getting impressions.</li>
-                    <li>If it's not there, don't worry. It can take a few days for new URLs to be crawled and start appearing in Search. Check again in a day or two.</li>
-                </ol>
-            </div>
-        </div>
+        </section>
 
-        <!-- Scenario 6 -->
-        <div class="scenario">
-            <h3>Goal: Identify keyword cannibalisation issues.</h3>
-            <p><strong>Script:</strong> <code>keyword-cannibalisation-report.py</code></p>
-            <p>This script highlights keywords where multiple pages are ranking, which can dilute your SEO efforts.</p>
-            <h6>Command:</h6>
-            <pre><code>py keyword-cannibalisation-report.py https://www.example.com --last-month</code></pre>
-            <div class="action">
-                <strong>Action:</strong>
-                <ol>
-                    <li>Run the command for the last month or a longer period like <code>--last-3-months</code>.</li>
-                    <li>Open the generated HTML report (e.g., <code>keyword-cannibalisation-report-example-com-...html</code>).</li>
-                    <li>The report lists keywords with multiple ranking pages, sorted by total impressions.</li>
-                    <li>Expand a keyword to see which pages are competing. If two pages have similar content and are both ranking for the same term, consider consolidating them or differentiating their focus.</li>
-                </ol>
-            </div>
-        </div>
+        <!-- 2. QUERY CHANGES WEEK-ON-WEEK -->
+        <section id="query-changes">
+            <h2>2. Identify Query Changes and Spikes Week-on-Week</h2>
+            <p class="small text-muted">Combine anomaly detection with direct period comparisons to diagnose sudden keyword shifts.</p>
 
-    </div>
-    <footer>
-        <p><a href="index.html">Back to Resources</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+            <h3>Option A: Automated Spike Detection (<a href="reports/seasonal-query-spike-report.html">Seasonal Query Spike Report</a>)</h3>
+            <p class="small">Calculates a Z-score for each query over the last 7 days against its 16-month historical baseline. Best for a quick automated view of unexpected surges.</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-spike', this)">Copy</button></div>
+                <pre id="cmd-spike" data-template="python reports/seasonal_query_spike_report.py {SITE} --last-7-days --threshold 2.0 --min-clicks 10"></pre>
+            </div>
+
+            <h3>Option B: Direct Week-on-Week Query Deltas (<a href="reports/period-comparison-report.html">Period Comparison Report</a>)</h3>
+            <p class="small">Compares the last 7 days directly against the preceding 7 days with interactive charts and query gain/loss tables.</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-period', this)">Copy</button></div>
+                <pre id="cmd-period" data-template="python reports/period_comparison_report.py {SITE} --last-7-days"></pre>
+            </div>
+
+            <h3>Option C: Custom Two-Week CSV Comparison (<a href="reports/queries-pages-analysis.html">Queries and Pages Analysis</a>)</h3>
+            <p class="small">Run two explicit date windows and compare the generated CSVs side by side in Excel or Google Sheets when you need an exact manual comparison.</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Commands</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-qp-two-weeks', this)">Copy</button></div>
+                <pre id="cmd-qp-two-weeks" data-template="python reports/queries_pages_analysis.py {SITE} --start-date 2026-11-23 --end-date 2026-11-29&#10;python reports/queries_pages_analysis.py {SITE} --start-date 2026-11-16 --end-date 2026-11-22"></pre>
+            </div>
+        </section>
+
+        <!-- 3. SECTION & NON-BRAND FILTERING -->
+        <section id="section-non-brand">
+            <h2>3. Analyse a Specific Site Section Excluding Brand Queries</h2>
+            <p class="small text-muted">Combine <code>--page-contains</code> and <code>--query-not-contains</code> on <a href="reports/performance-analysis.html">Performance Analysis</a> to measure pure non-brand organic discovery for a directory such as <code>/blog/</code> or <code>/news/</code>.</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-section', this)">Copy</button></div>
+                <pre id="cmd-section" data-template="python reports/performance_analysis.py {SITE} --last-28-days --page-contains &quot;/blog/&quot; --query-not-contains &quot;brand name&quot;"></pre>
+            </div>
+        </section>
+
+        <!-- 4. PAGES & KEYWORDS -->
+        <section id="pages-keywords">
+            <h2>4. Find Keywords Driving a Page, Brand Pages, or Newly Published Articles</h2>
+            <p class="small text-muted">Use <a href="reports/gsc-pages-queries.html">GSC Pages and Queries</a> (<code>reports/gsc_pages_queries.py</code>) for two-way interactive accordion exploration.</p>
+
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 30%;">Goal</th>
+                            <th style="width: 34%;">Where to Look in HTML Output</th>
+                            <th style="width: 36%;">Recommended Date Flag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Find all keywords a blog post ranks for</td><td>Switch to <strong>Pages to Queries</strong> tab and use <code>Ctrl+F</code> for the URL.</td><td><code>--last-28-days</code> or <code>--last-month</code></td></tr>
+                        <tr><td>See every page ranking for your brand name</td><td>Stay on <strong>Queries to Pages</strong> tab and expand your brand query to spot brand cannibalisation.</td><td><code>--last-28-days</code></td></tr>
+                        <tr><td>Check if a newly published article is getting impressions</td><td>Open <strong>Pages to Queries</strong> tab and search for the new URL (note GSC's 48-hour processing lag).</td><td><code>--last-7-days</code> or <code>--start-date</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-pq', this)">Copy</button></div>
+                <pre id="cmd-pq" data-template="python reports/gsc_pages_queries.py {SITE} --last-28-days"></pre>
+            </div>
+        </section>
+
+        <!-- 5. TOP 100 PAGES PIVOT WALKTHROUGH -->
+        <section id="top-100-pages">
+            <h2>5. Walkthrough: Export Your Top 100 Pages and Their Driving Keywords</h2>
+            <p class="small text-muted">When you need an untruncated spreadsheet view of your top 100 landing pages and every keyword behind them, pivot the CSV generated by <a href="reports/gsc-pages-queries.html">GSC Pages and Queries</a>.</p>
+
+            <div class="code-wrap">
+                <div class="code-header"><span>Step 1: Generate the Raw Page-Query CSV</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-top100', this)">Copy</button></div>
+                <pre id="cmd-top100" data-template="python reports/gsc_pages_queries.py {SITE} --last-month"></pre>
+            </div>
+
+            <ol class="small">
+                <li><strong>Open the CSV</strong> from <code>output/&lt;property-dir&gt;/gsc-pages-queries-*.csv</code> in Excel or Google Sheets.</li>
+                <li><strong>Insert a Pivot Table:</strong>
+                    <ul>
+                        <li><strong>Rows:</strong> Add <code>page</code> first, then nest <code>query</code> underneath <code>page</code>.</li>
+                        <li><strong>Values:</strong> Add <code>clicks</code> (Sum) and <code>impressions</code> (Sum).</li>
+                    </ul>
+                </li>
+                <li><strong>Filter to the Top 100 Pages:</strong> On the <code>page</code> row field, apply a Value Filter (Top 10...) configured for the <strong>Top 100</strong> items by <strong>Sum of clicks</strong>.</li>
+                <li>Expand any page row to inspect every keyword driving traffic to that landing page.</li>
+            </ol>
+        </section>
+
+        <!-- 6. KEYWORD CANNIBALISATION -->
+        <section id="cannibalisation">
+            <h2>6. Identify Keyword Cannibalisation Issues</h2>
+            <p class="small text-muted">Use <a href="reports/keyword-cannibalisation-report.html">Keyword Cannibalisation Report</a> (<code>reports/keyword_cannibalisation_report.py</code>) to find keywords where multiple URLs split impressions and clicks.</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCmd('cmd-cannib', this)">Copy</button></div>
+                <pre id="cmd-cannib" data-template="python reports/keyword_cannibalisation_report.py {SITE} --last-month"></pre>
+            </div>
+            <p class="small">Expand high-impression keywords in the generated HTML report to see which URLs compete, then consolidate overlapping pages, add canonical tags, or sharpen internal linking and headings.</p>
+        </section>
+
+    </main>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="index.html">Resources</a> | <a href="reports/index.html">All Reports</a> | <a href="monday-reporting-guide.html">Weekly (Monday) Guide</a> | <a href="monthly-reporting-guide.html">Monthly Guide</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+        </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateScenarioCommands() {
+            const selectEl = document.getElementById('scenarioPropSelect');
+            const overrideEl = document.getElementById('scenarioPropOverride');
+            const site = (overrideEl && overrideEl.value.trim()) ? overrideEl.value.trim() : selectEl.value;
+            document.querySelectorAll('pre[data-template]').forEach(pre => {
+                pre.textContent = pre.getAttribute('data-template').replace(/\{SITE\}/g, site);
+            });
+        }
+
+        function copyCmd(id, btn) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = orig; }, 1500);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', updateScenarioCommands);
+    </script>
 </body>
 </html>

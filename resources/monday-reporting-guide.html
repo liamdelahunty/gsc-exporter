@@ -3,817 +3,344 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monday Performance Reporting Guide - SOP, Property Matrix &amp; Alert Diagnostics</title>
+    <title>Weekly (Monday) Reporting Guide - GSC Exporter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        :root {
-            --primary-navy: #0f172a;
-            --accent-blue: #0284c7;
-            --accent-green: #059669;
-            --accent-amber: #d97706;
-            --accent-red: #dc2626;
-            --bg-light: #f8fafc;
-            --card-border: #e2e8f0;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: #334155;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            padding-bottom: 5rem;
-        }
-
-        .header-banner {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            padding: 3rem 0 2.5rem;
-            margin-bottom: 2.5rem;
-            border-bottom: 4px solid var(--accent-blue);
-        }
-
-        .main-card {
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            padding: 2.25rem;
-            margin-bottom: 2.25rem;
-        }
-
-        h1, h2, h3, h4, h5 {
-            color: var(--primary-navy);
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            border-bottom: 2px solid #f1f5f9;
-            padding-bottom: 0.6rem;
-            margin-top: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .badge-step {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-            background-color: var(--accent-blue);
-            color: white;
-            border-radius: 50%;
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-right: 0.6rem;
-        }
-
-        /* Terminal & Code Blocks */
-        .terminal-box {
-            background: #090d16;
-            border-radius: 8px;
-            border: 1px solid #1e293b;
-            margin-bottom: 1.25rem;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .terminal-header {
-            background: #111827;
-            padding: 0.5rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #1f2937;
-            font-size: 0.8rem;
-            color: #94a3b8;
-            font-family: monospace;
-        }
-
-        .terminal-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .terminal-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-        .dot-red { background: #ef4444; }
-        .dot-yellow { background: #f59e0b; }
-        .dot-green { background: #10b981; }
-
-        pre {
-            margin: 0;
-            padding: 1.1rem 1.25rem;
-            background: transparent;
-            color: #38bdf8;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-            font-size: 0.9rem;
-            overflow-x: auto;
-            white-space: pre-wrap;
-            word-break: break-all;
-        }
-
-        code:not(pre code) {
-            background-color: #f1f5f9;
-            color: #0369a1;
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.88em;
-            font-family: monospace;
-        }
-
-        /* Email Card Styling */
-        .email-card {
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            background: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            overflow: hidden;
-            margin-top: 1.25rem;
-        }
-
-        .email-header {
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1rem 1.25rem;
-        }
-
-        .email-row {
-            display: flex;
-            align-items: flex-start;
-            padding: 0.4rem 0;
-            font-size: 0.9rem;
-        }
-
-        .email-label {
-            width: 90px;
-            font-weight: 700;
-            color: #475569;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            padding-top: 3px;
-        }
-
-        .email-value {
-            flex-grow: 1;
-            color: #0f172a;
-            word-break: break-word;
-        }
-
-        .email-body {
-            padding: 1.25rem;
-            background: #ffffff;
-            font-size: 0.92rem;
-            border-top: 1px dashed #e2e8f0;
-        }
-
-        .recipient-pill {
-            display: inline-block;
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 0.15rem 0.55rem;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            margin: 2px 3px 2px 0;
-            border: 1px solid #bae6fd;
-        }
-
-        .recipient-pill.cc {
-            background: #f1f5f9;
-            color: #475569;
-            border-color: #cbd5e1;
-        }
-
-        /* Buttons & Actions */
-        .btn-copy {
-            transition: all 0.2s ease;
-        }
-
-        .btn-copy:hover {
-            transform: translateY(-1px);
-        }
-
-        .copy-toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #0f172a;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            display: none;
-            z-index: 1050;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-        }
-
-        .nav-tabs .nav-link {
-            font-weight: 600;
-            color: #64748b;
-        }
-        .nav-tabs .nav-link.active {
-            color: #0284c7;
-            font-weight: 700;
-            border-bottom: 2px solid #0284c7;
-        }
-
-        .insight-box {
-            background: #f0fdf4;
-            border-left: 4px solid var(--accent-green);
-            padding: 1.25rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1.25rem 0;
-        }
-
-        .triage-indicator {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-        .triage-red { background-color: #ef4444; }
-        .triage-amber { background-color: #f59e0b; }
-        .triage-green { background-color: #10b981; }
-
-        .callout-tip {
-            border-left: 4px solid #3b82f6;
-            background-color: #eff6ff;
-            padding: 1rem 1.25rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1rem 0;
-        }
-
-        .callout-warning {
-            border-left: 4px solid #f59e0b;
-            background-color: #fffbeb;
-            padding: 1rem 1.25rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1rem 0;
-        }
-
-        .badge-gsc {
-            background-color: #e0f2fe;
-            color: #0369a1;
-            border: 1px solid #bae6fd;
-            font-size: 0.78rem;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-        }
-
-        .badge-ga4 {
-            background-color: #f3e8ff;
-            color: #7e22ce;
-            border: 1px solid #e9d5ff;
-            font-size: 0.78rem;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-        }
-
-        .table-custom th {
-            background-color: #f8fafc;
-            color: #334155;
-            font-weight: 600;
-        }
-
-        .callout-routine {
-            border-left: 4px solid var(--accent-blue);
-            background-color: #f0f9ff;
-            padding: 1rem 1.25rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1.25rem 0;
-        }
-
-        .callout-diagnostic {
-            border-left: 4px solid var(--accent-amber);
-            background-color: #fffbeb;
-            padding: 1rem 1.25rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1.25rem 0;
-        }
+        html { height: 100%; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; color: #1e3a8a; }
+        h3 { font-size: 1rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #212529; }
+        table { font-size: 0.9rem; }
+        table a { text-decoration: none; font-weight: 500; }
+        table a:hover { text-decoration: underline; }
+        code { font-size: 0.84rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        pre { margin: 0; padding: 0.85rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; font-size: 0.84rem; white-space: pre-wrap; word-break: break-word; color: #212529; }
+        pre code { background: transparent; padding: 0; }
+        .code-wrap { margin-bottom: 1rem; }
+        .code-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; font-size: 0.85rem; color: #495057; }
+        .control-box { background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 1rem; margin-bottom: 1.25rem; }
+        .jump-links { font-size: 0.9rem; }
+        .jump-links a { text-decoration: none; }
+        .jump-links a:hover { text-decoration: underline; }
+        .note-box { border-left: 3px solid #1e3a8a; background-color: #f8f9fa; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.9rem; }
+        .copy-btn { font-size: 0.78rem; padding: 0.15rem 0.55rem; }
+        .triage-red { color: #991b1b; font-weight: 600; }
+        .triage-amber { color: #92400e; font-weight: 600; }
+        .triage-neutral { color: #495057; font-weight: 600; }
+        .triage-green { color: #166534; font-weight: 600; }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="header-banner">
-        <div class="container">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div>
-                    <span class="badge bg-primary text-uppercase px-2.5 py-1.5 mb-2 fw-semibold">Standard Operating Procedure</span>
-                    <h1 class="text-white mb-1">Monday Performance Reporting Guide</h1>
-                    <p class="text-slate-300 mb-0 fs-5 text-light">Operational walkthrough for Accountancy Daily editorial metrics, portfolio canary monitoring, and alert diagnostics.</p>
-                </div>
-                <div class="text-end">
-                    <span class="badge bg-dark border border-secondary text-light px-3 py-2 fs-6">
-                        <i class="bi bi-windows me-1 text-info"></i> Environment: Local Windows (PC)
-                    </span>
-                    <div class="mt-2 text-white-50 small">
-                        Schedule: Every Monday by 10:30 AM
-                    </div>
-                </div>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Weekly (Monday) Reporting</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="reports/index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
+                </ul>
             </div>
         </div>
     </header>
 
-    <main class="container">
+    <main class="container pb-5 flex-grow-1">
 
-        <!-- Navigation / Jump Bar -->
-        <div class="card bg-white border-1 mb-3 shadow-sm">
-            <div class="card-body py-2.5 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <span class="fw-bold text-secondary small text-uppercase"><i class="bi bi-compass me-1"></i> Quick Jump:</span>
-                <div class="btn-group btn-group-sm flex-wrap">
-                    <a href="#date-calculator" class="btn btn-outline-info">Date Hub</a>
-                    <a href="#overview" class="btn btn-outline-secondary">Setup</a>
-                    <a href="#property-matrix" class="btn btn-outline-dark">Property Matrix</a>
-                    <a href="#report-1-editorial" class="btn btn-outline-primary">1. Editorial Report</a>
-                    <a href="#report-2-canary" class="btn btn-outline-primary">2. Canary Suite</a>
-                    <a href="#interpreting-canary" class="btn btn-outline-secondary">Commentary Guide</a>
-                    <a href="#tier-2-diagnostics" class="btn btn-outline-warning">Alert Diagnostics</a>
-                    <a href="#interactive-generator" class="btn btn-outline-success">Command Builder</a>
-                    <a href="#master-cheat-sheet" class="btn btn-outline-secondary">Catalogue</a>
-                    <a href="#quick-cheat-sheet" class="btn btn-outline-dark">Quick Cheat Sheet</a>
-                </div>
-            </div>
-        </div>
+        <p class="small mb-2"><a href="index.html" class="text-decoration-none">&larr; Back to Resources Index</a> | <a href="monthly-reporting-guide.html" class="text-decoration-none">Monthly Reporting Guide</a></p>
+        <h1 class="h2 mb-2">Weekly (Monday) Performance Reporting Guide</h1>
+        <p class="text-muted mb-3">
+            Single consolidated runbook for Monday morning reporting (target completion by 10:30 AM). Covers the Accountancy Daily editorial suite, portfolio-wide GSC and GA4 Canary monitoring, alert triage, Tier 2 diagnostics, and email dispatch templates.
+        </p>
 
-        <!-- Section: Live Date Calculator & Quick-Copy Hub -->
-        <section id="date-calculator" class="main-card border-primary border-2 mb-4 bg-white">
-            <div class="d-flex flex-wrap justify-content-between align-items-center pb-2 mb-3 border-bottom">
-                <div class="d-flex align-items-center">
-                    <span class="badge-step bg-primary me-2"><i class="bi bi-calendar3"></i></span>
-                    <div>
-                        <h4 class="mb-0 text-primary">Live Date Calculator &amp; One-Click Email Subjects</h4>
-                        <small class="text-muted">Calculates the trailing 7-day GSC reporting window and prepares ready-to-paste subject lines.</small>
+        <p class="jump-links mb-4">
+            <strong>Jump to:</strong>
+            <a href="#date-hub">Date Calculator</a> |
+            <a href="#setup">Environments &amp; Properties</a> |
+            <a href="#editorial">1. Accountancy Daily Editorial</a> |
+            <a href="#canary">2. Portfolio Canary Suite</a> |
+            <a href="#triage">3. Commentary &amp; Triage</a> |
+            <a href="#diagnostics">4. Tier 2 Alert Diagnostics</a> |
+            <a href="#builder">Command Builder</a> |
+            <a href="#cheat-sheet">Unified Cheat Sheet</a> |
+            <a href="#reference">Schedule &amp; FAQs</a>
+        </p>
+
+        <!-- DATE CALCULATOR -->
+        <section id="date-hub">
+            <h2>Live Date Calculator and Email Subject Lines</h2>
+            <p class="small text-muted mb-2">Calculates the trailing 7-day GSC reporting window (accounting for GSC's 48 to 72 hour reporting lag) and populates all filenames, dates, and email subject lines across this page.</p>
+
+            <div class="control-box">
+                <div class="row g-3 align-items-end mb-3">
+                    <div class="col-md-4">
+                        <label for="inputBaseDate" class="form-label small fw-semibold mb-1">Run Date</label>
+                        <input type="date" id="inputBaseDate" class="form-control form-control-sm" onchange="recalculateDates()">
                     </div>
-                </div>
-                <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
-                    <label for="inputBaseDate" class="small fw-bold text-secondary mb-0">Run Date:</label>
-                    <input type="date" id="inputBaseDate" class="form-control form-control-sm" style="width: 145px;" onchange="recalculateDates()">
-                    <label for="selectLagDays" class="small fw-bold text-secondary mb-0 ms-2">GSC Lag:</label>
-                    <select id="selectLagDays" class="form-select form-select-sm" style="width: 135px;" onchange="recalculateDates()">
-                        <option value="2">2 Days (Fast)</option>
-                        <option value="3" selected>3 Days (Standard)</option>
-                        <option value="4">4 Days (Extended)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="row g-3">
-                <!-- Subject 1: Editorial -->
-                <div class="col-lg-6">
-                    <div class="p-3 rounded border bg-light h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="badge bg-primary text-white"><i class="bi bi-newspaper me-1"></i> Accountancy Daily Subject</span>
-                                <small class="text-muted font-monospace" id="calc-editorial-period-badge">Period: Calculating...</small>
-                            </div>
-                            <div class="bg-white p-2.5 rounded border my-2 font-monospace small text-dark fw-bold" id="hub-editorial-subject" style="word-break: break-all;">
-                                GSC Weekly Report for sc-domain:accountancydaily.co Period: ...
-                            </div>
-                        </div>
-                        <div class="mt-2 text-end">
-                            <button class="btn btn-sm btn-primary w-100 btn-copy" onclick="copyEditorialSubject()">
-                                <i class="bi bi-clipboard-check me-1"></i> Copy Editorial Subject Line
-                            </button>
-                        </div>
+                    <div class="col-md-4">
+                        <label for="selectLagDays" class="form-label small fw-semibold mb-1">GSC Reporting Lag</label>
+                        <select id="selectLagDays" class="form-select form-select-sm" onchange="recalculateDates()">
+                            <option value="2">2 Days (Fast)</option>
+                            <option value="3" selected>3 Days (Standard)</option>
+                            <option value="4">4 Days (Extended)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 small text-muted">
+                        Calculated 7-day window: <strong id="calc-window-summary">Calculating...</strong>
                     </div>
                 </div>
 
-                <!-- Subject 2: Canary -->
-                <div class="col-lg-6">
-                    <div class="p-3 rounded border bg-light h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="badge bg-dark text-white"><i class="bi bi-activity me-1"></i> Portfolio Canary Subject</span>
-                                <small class="text-muted font-monospace" id="calc-canary-date-badge">Generated: Calculating...</small>
-                            </div>
-                            <div class="bg-white p-2.5 rounded border my-2 font-monospace small text-dark fw-bold" id="hub-canary-subject" style="word-break: break-all;">
-                                Weekly Canary report: Generated: ...
-                            </div>
-                        </div>
-                        <div class="mt-2 text-end">
-                            <button class="btn btn-sm btn-dark w-100 btn-copy" onclick="copyCanarySubject()">
-                                <i class="bi bi-clipboard-check me-1"></i> Copy Canary Subject Line
-                            </button>
-                        </div>
-                    </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered bg-white align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 24%;">Email</th>
+                                <th>Generated Subject Line</th>
+                                <th style="width: 12%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Accountancy Daily Editorial</strong></td>
+                                <td><code id="hub-editorial-subject">GSC Weekly Report for sc-domain:accountancydaily.co Period: ...</code></td>
+                                <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyEditorialSubject(this)">Copy</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Portfolio Canary Suite</strong></td>
+                                <td><code id="hub-canary-subject">Weekly Canary report: Generated: ...</code></td>
+                                <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCanarySubject(this)">Copy</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <!-- Section: Overview & Architecture -->
-        <section id="overview" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-info-lg"></i></span> Overview & Windows Environment Setup</h2>
-            <p class="lead">
-                Every Monday morning, two vital reporting operations are run to monitor organic search health, content distribution, and overall portfolio stability across our digital properties.
-            </p>
+        <!-- ENVIRONMENTS & PROPERTIES -->
+        <section id="setup">
+            <h2>Environments and Group Properties Matrix</h2>
+            <p class="small text-muted mb-2">Activate each repository's Python virtual environment (<code>.venv</code>) before executing scripts. Run locally in Git Bash, PowerShell, or Windows Terminal, or remotely in Google Cloud Shell.</p>
 
-            <div class="row g-4 mt-1">
-                <div class="col-md-6">
-                    <div class="p-3 border rounded-3 bg-light h-100">
-                        <h5 class="text-primary mb-2"><i class="bi bi-newspaper me-2"></i>Report 1: Accountancy Daily Editorial</h5>
-                        <p class="small text-muted mb-2"><strong>Focus:</strong> Content Performance & Editorial Strategy</p>
-                        <p class="small mb-0">
-                            Analyses story reach, click volume, and viral distribution across <strong>Google Web Search</strong>, <strong>Google Discover</strong>, and <strong>Google News</strong> over the past 7 days. Helps editors know exactly which articles won the week.
-                        </p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="p-3 border rounded-3 bg-light h-100">
-                        <h5 class="text-primary mb-2"><i class="bi bi-activity me-2"></i>Report 2: Weekly Canary Monitoring Suite</h5>
-                        <p class="small text-muted mb-2"><strong>Focus:</strong> Triage & Anomaly Detection (11 Properties)</p>
-                        <p class="small mb-0">
-                            A triple-report early warning system across both Google Search Console (GSC) and Google Analytics 4 (GA4). Detects algorithmic drops, tracking drop-offs, and shifts across WoW (Week-on-Week), MoM (Month-on-Month), and YoY (Year-on-Year).
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <h4 class="mt-4 mb-3">Local Windows Directory Map</h4>
-            <p>On your local Windows machine, these repositories reside within your OneDrive development directory:</p>
-
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle">
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-top">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 22%;">System / Repo</th>
-                            <th style="width: 58%;">Local Windows Path</th>
-                            <th style="width: 20%;">Action</th>
+                            <th style="width: 22%;">Repository</th>
+                            <th style="width: 44%;">Local Windows Path</th>
+                            <th style="width: 24%;">Cloud Shell Path</th>
+                            <th style="width: 10%;">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>GSC Exporter</strong><br><small class="text-muted">(Editorial & GSC Canary)</small></td>
+                            <td><strong>GSC Exporter</strong><br><span class="small text-muted">Editorial, GSC Canary, KPMs</span></td>
                             <td><code>C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter</code></td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-secondary btn-copy" onclick="copyText('C:\\Users\\liam.delahunty\\OneDrive - Peninsula Group Online\\Documents\\2. Areas\\Code\\gsc-page-exporter')">
-                                    <i class="bi bi-clipboard me-1"></i> Copy Path
-                                </button>
-                            </td>
+                            <td><code>/home/liamvictor/projects/gsc-exporter</code></td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('C:\\Users\\liam.delahunty\\OneDrive - Peninsula Group Online\\Documents\\2. Areas\\Code\\gsc-page-exporter', this)">Copy</button></td>
                         </tr>
                         <tr>
-                            <td><strong>GA4 API Explorer</strong><br><small class="text-muted">(GA4 Canary Reports)</small></td>
+                            <td><strong>GA4 API Explorer</strong><br><span class="small text-muted">GA4 Canary Reports</span></td>
                             <td><code>C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\ga4-api-explorer</code></td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-secondary btn-copy" onclick="copyText('C:\\Users\\liam.delahunty\\OneDrive - Peninsula Group Online\\Documents\\2. Areas\\Code\\ga4-api-explorer')">
-                                    <i class="bi bi-clipboard me-1"></i> Copy Path
-                                </button>
-                            </td>
+                            <td><code>/home/liamvictor/projects/ga4-api-explorer</code></td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('C:\\Users\\liam.delahunty\\OneDrive - Peninsula Group Online\\Documents\\2. Areas\\Code\\ga4-api-explorer', this)">Copy</button></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="callout-tip">
-                <i class="bi bi-lightbulb-fill text-primary me-2"></i>
-                <strong>Terminal Recommendation:</strong> You can execute these commands in <strong>Git Bash</strong>, <strong>PowerShell</strong>, or <strong>Windows Terminal</strong>. Ensure you activate the project's Python virtual environment (<code>.venv</code>) before executing any script.
-            </div>
-        </section>
-
-        <!-- Section: Property Matrix -->
-        <section id="property-matrix" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-grid-3x3-gap-fill"></i></span> Group Properties Reference Matrix</h2>
-            <p>Our reporting covers 11 primary group properties across Google Search Console and Google Analytics 4. Use this reference table to find property identifiers for scripts that require an explicit domain or GA4 Property ID:</p>
-
+            <h3>Group Properties Reference Matrix (11 Properties)</h3>
             <div class="table-responsive">
-                <table class="table table-bordered table-custom align-middle">
-                    <thead>
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
                         <tr>
-                            <th>Brand / Property Name</th>
-                            <th>GSC Site Identifier (<code>siteUrl</code>)</th>
-                            <th>GA4 Property ID</th>
-                            <th>Primary Focus / Purpose</th>
+                            <th style="width: 22%;">Brand / Property</th>
+                            <th style="width: 28%;">GSC Site Identifier</th>
+                            <th style="width: 14%;">GA4 Property ID</th>
+                            <th style="width: 36%;">Primary Focus</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><strong>Accountancy Daily</strong></td>
-                            <td><code>sc-domain:accountancydaily.co</code></td>
-                            <td><code>354746488</code></td>
-                            <td>Editorial news, Discover viral traffic, tax compliance.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner</strong></td>
-                            <td><code>sc-domain:croner.co.uk</code></td>
-                            <td><code>256798047</code></td>
-                            <td>Lead acquisition, HR and health &amp; safety advisory services.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner Taxwise</strong></td>
-                            <td><code>sc-domain:cronertaxwise.com</code></td>
-                            <td><code>521516305</code></td>
-                            <td>Fee protection insurance and tax consultancy for accountants.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner-i Corporate</strong></td>
-                            <td><code>https://www.croneri.co.uk/</code></td>
-                            <td><code>309716917</code></td>
-                            <td>Marketing portal for Croner-i technical information services.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner-i App</strong></td>
-                            <td><code>https://app.croneri.co.uk/</code></td>
-                            <td><code>308634050</code></td>
-                            <td>Subscriber web platform &amp; digital tool access.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner-i Learning</strong></td>
-                            <td><code>https://learning.croneri.co.uk</code></td>
-                            <td><code>453860440</code></td>
-                            <td>CPD webinars, course bookings, professional training.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner-i Library</strong></td>
-                            <td><code>https://library.croneri.co.uk/</code></td>
-                            <td><code>386965290</code></td>
-                            <td>Technical tax, accounting, and health &amp; safety commentary database.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Croner-i Pages (Marketo)</strong></td>
-                            <td><code>https://pages.croneri.co.uk/</code></td>
-                            <td><code>454945608</code></td>
-                            <td>Marketing landing pages, downloads, lead generation campaigns.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Employer Advice</strong></td>
-                            <td><code>sc-domain:employeradvice.org</code></td>
-                            <td><code>250644053</code></td>
-                            <td>Inbound HR and employment law triage for UK employers.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>HR-inform UK</strong></td>
-                            <td><code>sc-domain:hr-inform.co.uk</code></td>
-                            <td><code>397646972</code></td>
-                            <td>Subscription-based employment law documentation and compliance guides.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>My VIP Tax Team</strong></td>
-                            <td><code>sc-domain:myviptaxteam.com</code></td>
-                            <td><code>349622346</code></td>
-                            <td>Specialist tax consultation services for accountants.</td>
-                        </tr>
+                        <tr><td><strong>Accountancy Daily</strong></td><td><code>sc-domain:accountancydaily.co</code></td><td><code>354746488</code></td><td>Editorial news, Discover viral traffic, tax compliance.</td></tr>
+                        <tr><td><strong>Croner</strong></td><td><code>sc-domain:croner.co.uk</code></td><td><code>256798047</code></td><td>Lead acquisition, HR and health and safety advisory services.</td></tr>
+                        <tr><td><strong>Croner Taxwise</strong></td><td><code>sc-domain:cronertaxwise.com</code></td><td><code>521516305</code></td><td>Fee protection insurance and tax consultancy for accountants.</td></tr>
+                        <tr><td><strong>Croner-i Corporate</strong></td><td><code>https://www.croneri.co.uk/</code></td><td><code>309716917</code></td><td>Marketing portal for Croner-i technical information services.</td></tr>
+                        <tr><td><strong>Croner-i App</strong></td><td><code>https://app.croneri.co.uk/</code></td><td><code>308634050</code></td><td>Subscriber web platform and digital tool access.</td></tr>
+                        <tr><td><strong>Croner-i Learning</strong></td><td><code>https://learning.croneri.co.uk</code></td><td><code>453860440</code></td><td>CPD webinars, course bookings, professional training.</td></tr>
+                        <tr><td><strong>Croner-i Library</strong></td><td><code>https://library.croneri.co.uk/</code></td><td><code>386965290</code></td><td>Technical tax, accounting, and health and safety commentary database.</td></tr>
+                        <tr><td><strong>Croner-i Pages (Marketo)</strong></td><td><code>https://pages.croneri.co.uk/</code></td><td><code>454945608</code></td><td>Marketing landing pages, downloads, lead generation campaigns.</td></tr>
+                        <tr><td><strong>Employer Advice</strong></td><td><code>sc-domain:employeradvice.org</code></td><td><code>250644053</code></td><td>Inbound HR and employment law triage for UK employers.</td></tr>
+                        <tr><td><strong>HR-inform UK</strong></td><td><code>sc-domain:hr-inform.co.uk</code></td><td><code>397646972</code></td><td>Subscription employment law documentation and compliance guides.</td></tr>
+                        <tr><td><strong>My VIP Tax Team</strong></td><td><code>sc-domain:myviptaxteam.com</code></td><td><code>349622346</code></td><td>Specialist tax consultation services for accountants.</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- SECTION 1: EDITORIAL -->
+        <section id="editorial">
+            <h2>1. Accountancy Daily: Weekly Editorial and Search Type Reports</h2>
+            <p class="small text-muted">Analyses story reach, click volume, and distribution across Google Web Search, Google Discover, and Google News over the past 7 available days, alongside a multi-week channel trend. See dedicated docs for <a href="reports/weekly-editorial-summary-report.html">Weekly Editorial Summary</a> and <a href="reports/weekly-search-type-performance-report.html">Weekly Search Type Performance</a>.</p>
 
-        <!-- Section 1: Accountancy Daily Editorial Report -->
-        <section id="report-1-editorial" class="main-card">
-            <h2><span class="badge-step">1</span> Accountancy Daily: Weekly Editorial Summary Report</h2>
-            
-            <div class="insight-box">
-                <h5 class="text-success mb-2"><i class="bi bi-lightbulb me-2"></i>What We Learn From This Report</h5>
-                <ul class="mb-0 ps-3">
-                    <li><strong>Google Discover Reach:</strong> Identifies which high-interest or viral headlines resonated with readers in their personalised mobile feeds. High click counts here indicate strong headline engagement.</li>
-                    <li><strong>Google News Presence:</strong> Shows story performance in the "Top Stories" news carousel and News app, signalling strong editorial authority on breaking regulatory and fiscal matters.</li>
-                    <li><strong>Web Search Demand:</strong> Surfaces steady evergreen accounting queries (tax codes, VAT changes, technical compliance), distinguishing long-tail queries from transient news spikes.</li>
-                    <li><strong>Week-on-Week Editorial Momentum:</strong> Automatically measures growth/decline across clicks, impressions, CTR, and unique article counts compared to the preceding 7-day period.</li>
-                </ul>
-            </div>
-
-            <h4 class="mt-4 mb-2">Step-by-Step Execution (Windows)</h4>
-            <p>Open your terminal, navigate to the GSC repository, activate the virtual environment, and run the editorial report generator:</p>
-
-            <!-- Terminal Tabs -->
-            <ul class="nav nav-tabs mb-2" id="editorialTabs" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="gitbash-tab" data-bs-toggle="tab" data-bs-target="#gitbash-pane" type="button" role="tab">Git Bash</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="powershell-tab" data-bs-toggle="tab" data-bs-target="#powershell-pane" type="button" role="tab">PowerShell</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="cmd-tab" data-bs-toggle="tab" data-bs-target="#cmd-pane" type="button" role="tab">Command Prompt (CMD)</button>
-                </li>
+            <ul>
+                <li><strong>Discover Clicks:</strong> Indicates headline resonance and viral reach in mobile Discover feeds.</li>
+                <li><strong>News Impressions:</strong> Shows presence in Top Stories carousels and Google News on breaking regulatory topics.</li>
+                <li><strong>Web Search Demand:</strong> Separates evergreen accounting queries (tax codes, VAT, compliance) from transient news spikes.</li>
+                <li><strong>News vs Momentum:</strong> For a news publisher, viral Discover spikes rarely repeat week to week, so focus on story volume and reach rather than pure week-on-week momentum.</li>
             </ul>
 
-            <div class="tab-content" id="editorialTabContent">
-                <!-- Git Bash Pane -->
-                <div class="tab-pane fade show active" id="gitbash-pane" role="tabpanel">
-                    <div class="terminal-box">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="terminal-dot dot-red"></span>
-                                <span class="terminal-dot dot-yellow"></span>
-                                <span class="terminal-dot dot-green"></span>
-                            </div>
-                            <span>Git Bash</span>
-                            <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-editorial-gitbash')"><i class="bi bi-clipboard"></i> Copy</button>
-                        </div>
+            <h3>Execution Commands (Windows)</h3>
+            <ul class="nav nav-tabs mb-2" id="editorialTabs" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active py-1 px-3 small" data-bs-toggle="tab" data-bs-target="#ed-gitbash" type="button" role="tab">Git Bash</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link py-1 px-3 small" data-bs-toggle="tab" data-bs-target="#ed-ps" type="button" role="tab">PowerShell</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link py-1 px-3 small" data-bs-toggle="tab" data-bs-target="#ed-cmd" type="button" role="tab">Command Prompt (CMD)</button></li>
+            </ul>
+            <div class="tab-content mb-3">
+                <div class="tab-pane fade show active" id="ed-gitbash" role="tabpanel">
+                    <div class="code-wrap">
+                        <div class="code-header"><span>Git Bash</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-editorial-gitbash', this)">Copy</button></div>
                         <pre id="cmd-editorial-gitbash">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 source .venv/Scripts/activate
 python reports/weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
-
-                <!-- PowerShell Pane -->
-                <div class="tab-pane fade" id="powershell-pane" role="tabpanel">
-                    <div class="terminal-box">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="terminal-dot dot-red"></span>
-                                <span class="terminal-dot dot-yellow"></span>
-                                <span class="terminal-dot dot-green"></span>
-                            </div>
-                            <span>PowerShell</span>
-                            <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-editorial-ps')"><i class="bi bi-clipboard"></i> Copy</button>
-                        </div>
+                <div class="tab-pane fade" id="ed-ps" role="tabpanel">
+                    <div class="code-wrap">
+                        <div class="code-header"><span>PowerShell</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-editorial-ps', this)">Copy</button></div>
                         <pre id="cmd-editorial-ps">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 .\.venv\Scripts\Activate.ps1
 python reports\weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports\weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
-
-                <!-- CMD Pane -->
-                <div class="tab-pane fade" id="cmd-pane" role="tabpanel">
-                    <div class="terminal-box">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="terminal-dot dot-red"></span>
-                                <span class="terminal-dot dot-yellow"></span>
-                                <span class="terminal-dot dot-green"></span>
-                            </div>
-                            <span>Command Prompt</span>
-                            <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-editorial-cmd')"><i class="bi bi-clipboard"></i> Copy</button>
-                        </div>
+                <div class="tab-pane fade" id="ed-cmd" role="tabpanel">
+                    <div class="code-wrap">
+                        <div class="code-header"><span>Command Prompt</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-editorial-cmd', this)">Copy</button></div>
                         <pre id="cmd-editorial-cmd">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 .venv\Scripts\activate.bat
 python reports\weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports\weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 deactivate</pre>
                     </div>
                 </div>
             </div>
 
-            <div class="callout-tip mt-2">
-                <strong>Smart Date Handling:</strong> You do not need to supply dates manually. The script automatically probes Google Search Console to detect the latest available date (handling GSC's standard 48-72 hour reporting lag), calculates the most recent 7-day window, and compares it against the prior 7 days.
+            <div class="note-box">
+                <strong>Smart Date Detection:</strong> No manual dates are required. Scripts probe GSC for the latest complete date (handling the 48 to 72 hour lag) and anchor the 7-day window automatically. For example, if run on Monday 1 June and data ends on 29 May, <code>--last-7-days</code> fetches 23 May to 29 May.
             </div>
 
-            <h4 class="mt-4 mb-2">Output Deliverables & What to Attach</h4>
-            <p>Upon completion, the script prints a formatted summary table directly into your terminal and saves three files in the property output directory (<code>output/sc-domain-accountancydaily-co/</code>):</p>
+            <h3>Optional Editorial Deep-Dive Commands</h3>
+            <p class="small text-muted mb-2">Use these when editors ask for granular per-channel URL lists or keyword context behind top stories:</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Optional Editorial Drill-Downs</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-editorial-optional', this)">Copy</button></div>
+                <pre id="cmd-editorial-optional"># Granular page-level lists by search type
+python reports/page_level_report.py sc-domain:accountancydaily.co --search-type web --last-7-days
+python reports/page_level_report.py sc-domain:accountancydaily.co --search-type discover --last-7-days
+python reports/page_level_report.py sc-domain:accountancydaily.co --search-type news --last-7-days
 
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle">
+# Quick executive snapshot and keyword context
+python reports/snapshot_report.py sc-domain:accountancydaily.co --last-7-days
+python reports/queries_pages_analysis.py sc-domain:accountancydaily.co --last-7-days</pre>
+            </div>
+
+            <h3>Generated Deliverables (<code>output/sc-domain.accountancydaily.co/</code>)</h3>
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-top">
                     <thead class="table-light">
                         <tr>
-                            <th>Generated File</th>
-                            <th>Purpose</th>
-                            <th>Email Action</th>
+                            <th style="width: 48%;">Generated File</th>
+                            <th style="width: 34%;">Purpose</th>
+                            <th style="width: 18%;">Email Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="table-success">
+                        <tr>
                             <td><code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>.csv</code></td>
                             <td>Raw breakdown of top performing articles, clicks, and impressions.</td>
-                            <td><span class="badge bg-success"><i class="bi bi-paperclip me-1"></i> Attach to Email</span></td>
+                            <td><strong>Attach to email</strong></td>
                         </tr>
-                        <tr class="table-success">
+                        <tr>
                             <td><code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-distribution.html</code></td>
                             <td>Clean, standalone HTML dashboard for editors and stakeholders.</td>
-                            <td><span class="badge bg-success"><i class="bi bi-paperclip me-1"></i> Attach to Email</span></td>
+                            <td><strong>Attach to email</strong></td>
                         </tr>
-                        <tr class="table-light text-muted">
+                        <tr>
+                            <td><code>weekly-search-type-performance-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>.html</code></td>
+                            <td>Multi-week trend report across Web, Discover, News, and Google News.</td>
+                            <td>Trend review</td>
+                        </tr>
+                        <tr>
                             <td><code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-internal.html</code></td>
                             <td>Internal diagnostic view with query inspection notes.</td>
-                            <td><span class="badge bg-secondary">Keep Local (Do Not Send)</span></td>
+                            <td>Keep local (do not send)</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- Email Spec Card -->
-            <h4 class="mt-4 mb-2">Email Dispatch Card</h4>
-            <p class="text-muted small">Send this email to the editorial leads. Copy each field or use the complete copy helper below:</p>
+            <h3>Editorial Email Dispatch</h3>
+            <div class="table-responsive mb-2">
+                <table class="table table-bordered align-top">
+                    <tbody>
+                        <tr>
+                            <th class="table-light" style="width: 14%;">To</th>
+                            <td>"Sara White" &lt;Sara.White@croner.co.uk&gt;; "Jacob Grattage" &lt;Jacob.Grattage@croner.co.uk&gt;</td>
+                            <td style="width: 12%;"><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('Sara.White@croner.co.uk; Jacob.Grattage@croner.co.uk', this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">CC</th>
+                            <td>"David Tuckwell" &lt;David.Tuckwell@croner.co.uk&gt;; "Stuart Baxter" &lt;Stuart.Baxter@croner.co.uk&gt;; "Anika Sidhika" &lt;Anika.Sidhika@croner.co.uk&gt;; "Matt Barnsley" &lt;Matt.Barnsley@croner.co.uk&gt;</td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('David.Tuckwell@croner.co.uk; Stuart.Baxter@croner.co.uk; Anika.Sidhika@croner.co.uk; Matt.Barnsley@croner.co.uk', this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">Subject</th>
+                            <td><code id="subject-editorial">GSC Weekly Report for sc-domain:accountancydaily.co Period: Calculating...</code></td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyEditorialSubject(this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">Attach</th>
+                            <td colspan="2">
+                                <code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>.csv</code><br>
+                                <code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-distribution.html</code>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="code-wrap">
+                <div class="code-header"><span>Email Body Template (paste console summary table where indicated)</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('editorial-email-text', this)">Copy Body</button></div>
+                <pre id="editorial-email-text">Hi Sara, Jacob,
 
-            <div class="email-card">
-                <div class="email-header">
-                    <div class="email-row">
-                        <div class="email-label">To:</div>
-                        <div class="email-value">
-                            <span class="recipient-pill">"Sara White" &lt;Sara.White@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Jacob Grattage" &lt;Jacob.Grattage@croner.co.uk&gt;</span>
-                            <button class="btn btn-xs btn-outline-secondary ms-2 py-0 px-1" onclick="copyText('Sara.White@croner.co.uk; Jacob.Grattage@croner.co.uk')">Copy TO</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">CC:</div>
-                        <div class="email-value">
-                            <span class="recipient-pill cc">"David Tuckwell" &lt;David.Tuckwell@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">"Stuart Baxter" &lt;Stuart.Baxter@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">"Anika Sidhika" &lt;Anika.Sidhika@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">"Matt Barnsley" &lt;Matt.Barnsley@croner.co.uk&gt;</span>
-                            <button class="btn btn-xs btn-outline-secondary ms-2 py-0 px-1" onclick="copyText('David.Tuckwell@croner.co.uk; Stuart.Baxter@croner.co.uk; Anika.Sidhika@croner.co.uk; Matt.Barnsley@croner.co.uk')">Copy CC</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">Subject:</div>
-                        <div class="email-value d-flex align-items-center justify-content-between">
-                            <code class="text-dark fw-bold" id="subject-editorial">GSC Weekly Report for sc-domain:accountancydaily.co Period: Calculating...</code>
-                            <button class="btn btn-xs btn-outline-primary ms-2 py-0 px-2" onclick="copyEditorialSubject()"><i class="bi bi-clipboard-check me-1"></i> Copy Subject</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">Attach:</div>
-                        <div class="email-value small text-primary">
-                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> <code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>.csv</code><br>
-                            <i class="bi bi-file-earmark-code me-1"></i> <code>weekly-editorial-summary-sc-domain-accountancydaily-co-<span class="dyn-editorial-period-slug">YYYY-MM-DD-to-YYYY-MM-DD</span>-distribution.html</code>
-                        </div>
-                    </div>
-                </div>
-                <div class="email-body">
-                    <p class="text-muted small mb-2"><strong>Email Body:</strong> Copy and paste the <em>COPY-PASTE EMAIL SUMMARY</em> block outputted directly by the script in your terminal window, and add a brief sign-off.</p>
-                    <div class="p-3 bg-light rounded border text-muted small font-monospace">
-                        Hi Sara, Jacob,<br><br>
-                        Please find attached the weekly Google Search Console editorial performance summary for Accountancy Daily covering <span class="dyn-editorial-period-display">YYYY-MM-DD to YYYY-MM-DD</span>.<br><br>
-                        [PASTE TERMINAL CONSOLE SUMMARY TABLE HERE]<br><br>
-                        Please download and open the attached distribution HTML file in your browser to inspect the full page-level and search-type breakdown.<br><br>
-                        Best regards,<br>
-                        Liam
-                    </div>
-                </div>
+Please find attached the weekly Google Search Console editorial performance summary for Accountancy Daily covering <span class="dyn-editorial-period-display">YYYY-MM-DD to YYYY-MM-DD</span>.
+
+[PASTE TERMINAL CONSOLE SUMMARY TABLE HERE]
+
+Please download and open the attached distribution HTML file in your browser to inspect the full page-level and search-type breakdown.
+
+Best regards,
+Liam</pre>
             </div>
         </section>
 
-        <!-- Section 2: Canary Monitoring Suite -->
-        <section id="report-2-canary" class="main-card">
-            <h2><span class="badge-step">2</span> Portfolio Canary Monitoring Suite (GA4 & GSC)</h2>
+        <!-- SECTION 2: CANARY -->
+        <section id="canary">
+            <h2>2. Portfolio Canary Monitoring Suite (GSC and GA4)</h2>
+            <p class="small text-muted">Early-warning radar across all 11 primary group properties comparing Week-on-Week (WoW), Month-on-Month (MoM), and Year-on-Year (YoY) to detect tracking outages, algorithmic drops, or channel shifts. See <a href="reports/canary-report.html">Canary Monitoring Report</a> and <a href="reports/key-performance-metrics.html">Key Performance Metrics</a>.</p>
 
-            <div class="insight-box">
-                <h5 class="text-success mb-2"><i class="bi bi-activity me-2"></i>What We Learn From The Canary Suite</h5>
-                <p class="mb-2">
-                    A "canary" report acts as our early warning radar across 11 key group properties (Croner, Croner-i, Accountancy Daily, HR-inform, Employer Advice, My VIP Tax Team, Croner Taxwise). It alerts us to:
-                </p>
-                <ul class="mb-0 ps-3">
-                    <li><strong>Technical & Tagging Outages:</strong> Sudden portfolio-wide drops in GA4 sessions or GSC impressions signal broken tracking containers or deployment regressions.</li>
-                    <li><strong>Algorithmic & Crawling Fluctuations:</strong> Significant WoW shifts in GSC clicks and average positions highlight Google search algorithm volatility or indexing issues.</li>
-                    <li><strong>Channel & Campaign Shifts:</strong> By comparing medium-level and source-level traffic, we isolate whether traffic shifts stem from paid campaigns, marketing emails, referral changes, or organic search.</li>
-                    <li><strong>Tri-Horizon Health:</strong> Shows performance across <strong>Week-on-Week (WoW)</strong>, <strong>Month-on-Month (MoM)</strong>, and <strong>Year-on-Year (YoY)</strong> simultaneously to contextualise seasonal fluctuations.</li>
-                </ul>
-            </div>
-
-            <h4 class="mt-4 mb-3">The 3 Required Reports Explained</h4>
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <div class="card h-100 border-primary border-top border-4">
-                        <div class="card-body">
-                            <h6 class="card-title text-primary"><i class="bi bi-google me-1"></i> 1. GSC Canary</h6>
-                            <p class="small text-muted mb-1"><strong>Script:</strong> <code>canary_report.py</code></p>
-                            <p class="small text-muted mb-2"><strong>Repo:</strong> <code>gsc-page-exporter</code></p>
-                            <p class="small mb-0">Organic search health across all 11 properties. Reports clicks, impressions, CTR, and average position vs previous week & month.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 border-info border-top border-4">
-                        <div class="card-body">
-                            <h6 class="card-title text-info"><i class="bi bi-bar-chart-fill me-1"></i> 2. GA4 Canary (Medium)</h6>
-                            <p class="small text-muted mb-1"><strong>Script:</strong> <code>weekly_canary_html.py</code></p>
-                            <p class="small text-muted mb-2"><strong>Repo:</strong> <code>ga4-api-explorer</code></p>
-                            <p class="small mb-0">Total active users and traffic split by channel medium (organic, direct, referral, email) vs last week, last month, and YoY.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 border-secondary border-top border-4">
-                        <div class="card-body">
-                            <h6 class="card-title text-secondary"><i class="bi bi-funnel-fill me-1"></i> 3. GA4 Canary (Source / Medium)</h6>
-                            <p class="small text-muted mb-1"><strong>Script:</strong> <code>weekly_canary_html.py --source</code></p>
-                            <p class="small text-muted mb-2"><strong>Repo:</strong> <code>ga4-api-explorer</code></p>
-                            <p class="small mb-0">Granular view breaking down specific traffic sources (Google organic, Bing, newsletter tags, partner referral domains).</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Execution Steps for Canary -->
-            <h4 class="mt-4 mb-2">Execution Instructions (Windows)</h4>
-            <p>Run Part A in the GSC repo, then switch to Part B in the GA4 repo:</p>
-
-            <div class="p-3 border rounded-3 bg-white mb-3">
-                <h5 class="text-primary mb-2"><i class="bi bi-1-circle-fill me-2"></i>Part A: Generate GSC Canary Report</h5>
-                <p class="small text-muted mb-2">Run from the <code>gsc-page-exporter</code> repository:</p>
-
-                <div class="terminal-box">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="terminal-dot dot-red"></span>
-                            <span class="terminal-dot dot-yellow"></span>
-                            <span class="terminal-dot dot-green"></span>
-                        </div>
-                        <span>Git Bash / Windows Terminal</span>
-                        <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-gsc-canary')"><i class="bi bi-clipboard"></i> Copy</button>
-                    </div>
-                    <pre id="cmd-gsc-canary">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
+            <h3>Part A: GSC Canary and 12-Week Core Property Trends (<code>gsc-page-exporter</code>)</h3>
+            <div class="code-wrap">
+                <div class="code-header"><span>Git Bash / Windows Terminal</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-gsc-canary', this)">Copy</button></div>
+                <pre id="cmd-gsc-canary">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 source .venv/Scripts/activate
 python reports/monitoring/canary_report.py --config config/properties.json
 python reports/key_performance_metrics.py https://app.croneri.co.uk --weeks 12
@@ -821,91 +348,53 @@ python reports/key_performance_metrics.py https://library.croneri.co.uk --weeks 
 python reports/key_performance_metrics.py https://www.croneri.co.uk --weeks 12
 python reports/key_performance_metrics.py https://www.hr-inform.co.uk --weeks 12
 deactivate</pre>
-                </div>
-                <p class="small text-muted mb-0">
-                    <i class="bi bi-check2-circle text-success me-1"></i> Output saved to: <code>output/account/gsc-monitoring-YYYY-MM-DD.html</code>
-                </p>
             </div>
+            <p class="small text-muted">Output saved to: <code>output/account/gsc-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>.html</code></p>
 
-            <div class="p-3 border rounded-3 bg-white mb-3">
-                <h5 class="text-primary mb-2"><i class="bi bi-2-circle-fill me-2"></i>Part B: Generate GA4 Canary Reports (Medium & Source)</h5>
-                <p class="small text-muted mb-2">Run from the <code>ga4-api-explorer</code> repository:</p>
-
-                <div class="terminal-box">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="terminal-dot dot-red"></span>
-                            <span class="terminal-dot dot-yellow"></span>
-                            <span class="terminal-dot dot-green"></span>
-                        </div>
-                        <span>Git Bash / Windows Terminal</span>
-                        <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-ga4-canary')"><i class="bi bi-clipboard"></i> Copy</button>
-                    </div>
-                    <pre id="cmd-ga4-canary">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\ga4-api-explorer"
+            <h3>Part B: GA4 Canary Reports: Medium and Source/Medium (<code>ga4-api-explorer</code>)</h3>
+            <div class="code-wrap">
+                <div class="code-header"><span>Git Bash / Windows Terminal</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-ga4-canary', this)">Copy</button></div>
+                <pre id="cmd-ga4-canary">cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\ga4-api-explorer"
 source .venv/Scripts/activate
 python reports/monitoring/weekly_canary_html.py --config config/properties.json
 python reports/monitoring/weekly_canary_html.py --config config/properties.json --source
 deactivate</pre>
-                </div>
-                <p class="small text-muted mb-0">
-                    <i class="bi bi-check2-circle text-success me-1"></i> Outputs saved to:
-                    <code>output/account/ga4-monitoring-YYYY-MM-DD-medium.html</code> &amp; 
-                    <code>output/account/ga4-monitoring-YYYY-MM-DD-source_medium.html</code>
-                </p>
             </div>
+            <p class="small text-muted">Outputs saved to: <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-medium.html</code> and <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-source_medium.html</code></p>
 
-            <!-- Email Spec Card for Canary -->
-            <h4 class="mt-4 mb-2">Canary Email Dispatch Card</h4>
-            <p class="text-muted small">Send this email to key management and analytical stakeholders across the group:</p>
-
-            <div class="email-card">
-                <div class="email-header">
-                    <div class="email-row">
-                        <div class="email-label">To:</div>
-                        <div class="email-value">
-                            <span class="recipient-pill">"David Tuckwell" &lt;David.Tuckwell@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Stuart Baxter" &lt;Stuart.Baxter@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Anika Sidhika" &lt;Anika.Sidhika@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Sara White" &lt;Sara.White@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Jacob Grattage" &lt;Jacob.Grattage@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Paul Robbins" &lt;Paul.Robbins@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Scott Houston" &lt;Scott.Houston@croner.co.uk&gt;</span>
-                            <span class="recipient-pill">"Andrew Murphy" &lt;Andrew.Murphy@croner.co.uk&gt;</span>
-                            <button class="btn btn-xs btn-outline-secondary ms-2 py-0 px-1" onclick="copyText('David.Tuckwell@croner.co.uk; Stuart.Baxter@croner.co.uk; Anika.Sidhika@croner.co.uk; Sara.White@croner.co.uk; Jacob.Grattage@croner.co.uk; Paul.Robbins@croner.co.uk; Scott.Houston@croner.co.uk; Andrew.Murphy@croner.co.uk')">Copy All TO</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">CC:</div>
-                        <div class="email-value">
-                            <span class="recipient-pill cc">"Yann Stepienik" &lt;Yann.Stepienik@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">"Orizu Nwokeji" &lt;Orizu.Nwokeji@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">"Muhammad Faheem" &lt;Muhammad.Faheem@croner.co.uk&gt;</span>
-                            <span class="recipient-pill cc">""Thomas West" &lt;Thomas.West@croner.co.uk&gt;</span>
-                            <button class="btn btn-xs btn-outline-secondary ms-2 py-0 px-1" onclick="copyText('Yann.Stepienik@croner.co.uk; Orizu.Nwokeji@croner.co.uk; Muhammad.Faheem@croner.co.uk; Thomas.West@croner.co.uk')">Copy All CC</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">Subject:</div>
-                        <div class="email-value d-flex align-items-center justify-content-between">
-                            <code class="text-dark fw-bold" id="subject-canary">Weekly Canary report: Generated: Calculating...</code>
-                            <button class="btn btn-xs btn-outline-primary ms-2 py-0 px-2" onclick="copyCanarySubject()"><i class="bi bi-clipboard-check me-1"></i> Copy Subject</button>
-                        </div>
-                    </div>
-                    <div class="email-row">
-                        <div class="email-label">Attach (3):</div>
-                        <div class="email-value small text-primary">
-                            <i class="bi bi-paperclip me-1"></i> <code>output/account/gsc-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>.html</code><br>
-                            <i class="bi bi-paperclip me-1"></i> <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-medium.html</code><br>
-                            <i class="bi bi-paperclip me-1"></i> <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-source_medium.html</code>
-                        </div>
-                    </div>
-                </div>
-                <div class="email-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="text-muted small fw-bold">Email Message Body:</span>
-                        <button class="btn btn-sm btn-outline-primary py-0" onclick="copyBlock('canary-email-text')"><i class="bi bi-clipboard"></i> Copy Email Text</button>
-                    </div>
-                    <div id="canary-email-text" class="p-3 bg-light rounded border text-secondary small font-monospace" style="white-space: pre-wrap;">Hi everyone,
+            <h3>Canary Email Dispatch</h3>
+            <div class="table-responsive mb-2">
+                <table class="table table-bordered align-top">
+                    <tbody>
+                        <tr>
+                            <th class="table-light" style="width: 14%;">To</th>
+                            <td>"David Tuckwell" &lt;David.Tuckwell@croner.co.uk&gt;; "Stuart Baxter" &lt;Stuart.Baxter@croner.co.uk&gt;; "Anika Sidhika" &lt;Anika.Sidhika@croner.co.uk&gt;; "Sara White" &lt;Sara.White@croner.co.uk&gt;; "Jacob Grattage" &lt;Jacob.Grattage@croner.co.uk&gt;; "Paul Robbins" &lt;Paul.Robbins@croner.co.uk&gt;; "Scott Houston" &lt;Scott.Houston@croner.co.uk&gt;; "Andrew Murphy" &lt;Andrew.Murphy@croner.co.uk&gt;</td>
+                            <td style="width: 12%;"><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('David.Tuckwell@croner.co.uk; Stuart.Baxter@croner.co.uk; Anika.Sidhika@croner.co.uk; Sara.White@croner.co.uk; Jacob.Grattage@croner.co.uk; Paul.Robbins@croner.co.uk; Scott.Houston@croner.co.uk; Andrew.Murphy@croner.co.uk', this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">CC</th>
+                            <td>"Yann Stepienik" &lt;Yann.Stepienik@croner.co.uk&gt;; "Orizu Nwokeji" &lt;Orizu.Nwokeji@croner.co.uk&gt;; "Muhammad Faheem" &lt;Muhammad.Faheem@croner.co.uk&gt;; "Thomas West" &lt;Thomas.West@croner.co.uk&gt;</td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyText('Yann.Stepienik@croner.co.uk; Orizu.Nwokeji@croner.co.uk; Muhammad.Faheem@croner.co.uk; Thomas.West@croner.co.uk', this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">Subject</th>
+                            <td><code id="subject-canary">Weekly Canary report: Generated: Calculating...</code></td>
+                            <td><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyCanarySubject(this)">Copy</button></td>
+                        </tr>
+                        <tr>
+                            <th class="table-light">Attach (3)</th>
+                            <td colspan="2">
+                                <code>output/account/gsc-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>.html</code><br>
+                                <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-medium.html</code><br>
+                                <code>output/account/ga4-monitoring-<span class="dyn-canary-date">YYYY-MM-DD</span>-source_medium.html</code>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="code-wrap">
+                <div class="code-header"><span>Canary Email Body Template</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('canary-email-text', this)">Copy Body</button></div>
+                <pre id="canary-email-text">Hi everyone,
 
 Please find attached the three canary reports for the last week across our main properties.
 
@@ -913,386 +402,162 @@ These are snapshot reports to show trends over the last week compared to last we
 
 For the best experience download the reports to your local computer and drag into your preferred browser.
 
-Key Observations & Commentary:
-• [Insert 2-4 bullet points highlighting critical changes, flagged properties, or notable wins]
+Key Observations and Commentary:
+- [Insert 2 to 4 bullet points highlighting critical changes, flagged properties, or notable wins]
 
 Best regards,
-Liam</div>
-                </div>
+Liam</pre>
             </div>
         </section>
 
-        <!-- Section: Interpreting Canary & Writing Commentary -->
-        <section id="interpreting-canary" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-journal-text"></i></span> How to Read the Canary Reports & Draft Commentary</h2>
-            <p>The email commentary is your opportunity to synthesise the data so directors and stakeholders can digest the state of our digital estate in 30 seconds.</p>
+        <!-- SECTION 3: TRIAGE & COMMENTARY -->
+        <section id="triage">
+            <h2>3. Interpreting Canary Alerts and Drafting Commentary</h2>
+            <p class="small text-muted">Summarise portfolio health in 2 to 4 concise bullets so stakeholders can read the state of the digital estate in 30 seconds.</p>
 
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="border rounded p-3 bg-light h-100">
-                        <h5 class="mb-3 text-primary"><i class="bi bi-palette me-2"></i>Understanding the Colour Thresholds</h5>
-                        <div class="d-flex align-items-center mb-2">
-                            <span class="triage-indicator triage-red"></span>
-                            <strong>Critical / Red Drop (≤ -25%):</strong> Immediate investigation required. Could indicate broken tracking, 404 errors, indexing de-listings, or significant search algorithm drops.
-                        </div>
-                        <div class="d-flex align-items-center mb-2">
-                            <span class="triage-indicator triage-amber"></span>
-                            <strong>Warning / Amber (-10% to -25%):</strong> Moderate dip. Often seasonal (e.g. half-terms, bank holidays) or routine ranking fluctuations.
-                        </div>
-                        <div class="d-flex align-items-center mb-2">
-                            <span class="triage-indicator" style="background-color: #cbd5e1;"></span>
-                            <strong>Neutral / Grey (-10% to +10%):</strong> Stable expected operational baseline.
-                        </div>
-                        <div class="d-flex align-items-center mb-2">
-                            <span class="triage-indicator triage-green"></span>
-                            <strong>Positive / Green (≥ +10%):</strong> Notable uptick in users or organic visibility (campaign launch, seasonal surge, or viral news story).
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="border rounded p-3 bg-light h-100">
-                        <h5 class="mb-3 text-primary"><i class="bi bi-search me-2"></i>Triage Flowchart for Writing Commentary</h5>
-                        <ol class="small mb-0 ps-3">
-                            <li class="mb-2"><strong>Open the GSC Canary:</strong> Check the Portfolio Health summary box at the top. Note how many properties are Critical, Warning, or Stable.</li>
-                            <li class="mb-2"><strong>Correlate with GA4 Medium:</strong> If a property is red in GSC, is it also red in GA4 Organic Medium? If yes, it is an actual organic visibility decline. If GA4 is green/stable, other channels may be compensating.</li>
-                            <li class="mb-2"><strong>Drill into GA4 Source/Medium:</strong> If a property has a severe drop, inspect the source table to see if it is isolated to Google Organic, Direct (possible tracking drop), or Email (campaign hiatus).</li>
-                            <li><strong>Synthesise:</strong> Write 2 to 4 actionable bullets highlighting the most impactful trends.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-
-            <div class="callout-tip mt-4">
-                <h6 class="text-primary fw-bold mb-1"><i class="bi bi-pencil-square me-2"></i>Example Real-World Commentary</h6>
-                <div class="small text-muted font-monospace mt-2 bg-white p-2 rounded border">
-                    Key Observations &amp; Commentary:<br>
-                    • <strong>Portfolio Stability:</strong> 8 of 11 properties remain stable or positive WoW across both GSC and GA4.<br>
-                    • <strong>Accountancy Daily (+18% WoW):</strong> Strong Discover engagement on autumn tax compliance stories drove a notable uptick in new user acquisition.<br>
-                    • <strong>Croner-i Library (-14% WoW):</strong> Minor seasonal dip consistent with previous year's half-term baseline; organic search rankings remain firmly intact.<br>
-                    • <strong>Tracking Notice:</strong> All GA4 containers and GSC properties report uninterrupted data collection with no anomalies detected.
-                </div>
-            </div>
-        </section>
-
-        <!-- Section: Tier 2 Alert Diagnostics -->
-        <section id="tier-2-diagnostics" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-exclamation-triangle-fill"></i></span> Tier 2: Alert Diagnostics (When Properties Turn Red or Amber)</h2>
-            <p class="lead">
-                When the Canary reports flag an anomaly (Amber: drop between -10% and -25%; Red: critical drop &gt; -25%), do not guess the cause. Execute these specific diagnostic scripts from our repositories to pinpoint the root issue.
-            </p>
-
-            <div class="callout-diagnostic">
-                <strong><i class="bi bi-info-circle-fill text-warning me-2"></i>Diagnostic Decision Framework:</strong>
-                <ul class="mb-0 mt-1 ps-3 small">
-                    <li><strong>If Red in GSC &amp; GA4 Organic:</strong> True SEO ranking or indexing decline. Run GSC Performance Analysis and Query-Page Attribution.</li>
-                    <li><strong>If Red in GA4 Direct/All Mediums:</strong> Probable tagging, cookie consent container, or site deployment outage. Run GA4 Landing Pages &amp; Hostname reports.</li>
-                    <li><strong>If Red in GSC Discover only:</strong> Normal news cycle decay after a viral spike; verify with Search Type Performance.</li>
-                </ul>
-            </div>
-
-            <div class="row g-4 mt-1">
-                <!-- Diagnostic 2.1 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.1 GSC Performance Analysis (WoW Shift)</h6>
-                                <span class="badge badge-gsc">GSC</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Isolates whether a drop was driven by lost impressions (search demand drop or de-indexing) or lower click-through rate / falling positions.</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>gsc-page-exporter</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-perf')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-perf">python reports/performance_analysis.py [SITE_URL] --last-7-days</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Generates detailed delta metrics comparing the last 7 days vs previous 7 days.</small>
-                    </div>
-                </div>
-
-                <!-- Diagnostic 2.2 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.2 GSC Queries &amp; Pages Analysis (Keyword Loss)</h6>
-                                <span class="badge badge-gsc">GSC</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Unpacks query-level rankings for specific landing pages to see which exact search terms lost clicks.</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>gsc-page-exporter</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-qp')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-qp">python reports/queries_pages_analysis.py [SITE_URL] --last-7-days</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Maps search query intent directly to affected landing pages.</small>
-                    </div>
-                </div>
-
-                <!-- Diagnostic 2.3 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.3 GSC Search Type Breakdown (Web vs Discover vs News)</h6>
-                                <span class="badge badge-gsc">GSC</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Verifies if traffic drops stem from Discover feed churn or standard Google Web Search fluctuations.</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>gsc-page-exporter</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-st')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-st">python reports/page_level_report.py [SITE_URL] --search-type web --last-7-days
-python reports/page_level_report.py [SITE_URL] --search-type discover --last-7-days</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Runs isolated URL performance censuses for each channel.</small>
-                    </div>
-                </div>
-
-                <!-- Diagnostic 2.4 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.4 GA4 Traffic Acquisition (Channel Shift)</h6>
-                                <span class="badge badge-ga4">GA4</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Audits all acquisition channels (Organic Search, Direct, Referral, Paid Search, Email) to see where sessions dropped.</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>ga4-api-explorer</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-ga4-ch')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-ga4-ch">python run_report.py -p [PROPERTY_ID] -r traffic_acquisition_report -sd <span class="dyn-playbook-start">YYYY-MM-DD</span> -ed <span class="dyn-playbook-end">YYYY-MM-DD</span> -o html</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Exports interactive HTML channel audit dashboard into <code>output/</code>.</small>
-                    </div>
-                </div>
-
-                <!-- Diagnostic 2.5 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.5 GA4 Landing Pages Report (Top Droppers)</h6>
-                                <span class="badge badge-ga4">GA4</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Identifies the specific site sections or pages that lost active users or experienced elevated bounce/exit rates.</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>ga4-api-explorer</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-ga4-lp')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-ga4-lp">python run_report.py -p [PROPERTY_ID] -r landing_pages_report -sd <span class="dyn-playbook-start">YYYY-MM-DD</span> -ed <span class="dyn-playbook-end">YYYY-MM-DD</span> -o html</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Pinpoints exact user entry URLs during the reporting period.</small>
-                    </div>
-                </div>
-
-                <!-- Diagnostic 2.6 -->
-                <div class="col-lg-6">
-                    <div class="p-3 border rounded bg-white h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="text-primary mb-0">2.6 GA4 Cross-Property AI Referral Report</h6>
-                                <span class="badge badge-ga4">GA4</span>
-                            </div>
-                            <p class="small text-muted mb-2"><strong>Purpose:</strong> Audits all 11 properties for incoming traffic from AI chatbots and search engines (ChatGPT, Perplexity, Claude, Gemini, Copilot).</p>
-                            <div class="terminal-box mb-2">
-                                <div class="terminal-header">
-                                    <span>ga4-api-explorer</span>
-                                    <button class="btn btn-xs btn-outline-light py-0 px-1" onclick="copyBlock('cmd-diag-ai')"><i class="bi bi-clipboard"></i> Copy</button>
-                                </div>
-                                <pre id="cmd-diag-ai">python reports/all_properties_ai_traffic_report.py</pre>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="bi bi-arrow-return-right"></i> Scans regex patterns across all properties and generates cross-property matrix.</small>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section: Interactive Property Command Builder -->
-        <section id="interactive-generator" class="main-card border-success border-2">
-            <h2><span class="badge-step bg-success"><i class="bi bi-code-slash"></i></span> Interactive Property Command Builder</h2>
-            <p>Select any property from the dropdown below to automatically generate the tailored commands for both GSC and GA4 with the live calculated dates already inserted:</p>
-
-            <div class="row g-3 align-items-center mb-3">
-                <div class="col-md-6">
-                    <label for="propertySelector" class="form-label fw-bold text-secondary mb-1">Select Property:</label>
-                    <select id="propertySelector" class="form-select" onchange="updateGeneratedCommands()">
-                        <option value="accountancy" selected>Accountancy Daily (sc-domain:accountancydaily.co | 354746488)</option>
-                        <option value="croner">Croner (sc-domain:croner.co.uk | 256798047)</option>
-                        <option value="taxwise">Croner Taxwise (sc-domain:cronertaxwise.com | 521516305)</option>
-                        <option value="corporate">Croner-i Corporate (https://www.croneri.co.uk/ | 309716917)</option>
-                        <option value="app">Croner-i App (https://app.croneri.co.uk/ | 308634050)</option>
-                        <option value="learning">Croner-i Learning (https://learning.croneri.co.uk | 453860440)</option>
-                        <option value="library">Croner-i Library (https://library.croneri.co.uk/ | 386965290)</option>
-                        <option value="pages">Croner-i Pages / Marketo (https://pages.croneri.co.uk/ | 454945608)</option>
-                        <option value="employer">Employer Advice (sc-domain:employeradvice.org | 250644053)</option>
-                        <option value="hrinform">HR-inform UK (sc-domain:hr-inform.co.uk | 397646972)</option>
-                        <option value="myviptax">My VIP Tax Team (sc-domain:myviptaxteam.com | 349622346)</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <span class="badge bg-light text-secondary border p-2 d-inline-block mt-3 mt-md-0">
-                        <i class="bi bi-info-circle me-1 text-primary"></i> Commands dynamically populate with current trailing dates.
-                    </span>
-                </div>
-            </div>
-
-            <!-- Generated GSC Command -->
-            <div class="p-3 border rounded bg-light mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="fw-bold text-primary small"><i class="bi bi-google me-1"></i> Generated GSC Performance Command:</span>
-                    <button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="copyBlock('gen-gsc-command')"><i class="bi bi-clipboard"></i> Copy</button>
-                </div>
-                <pre class="bg-dark text-info p-2.5 rounded small font-monospace" id="gen-gsc-command">python reports/performance_analysis.py sc-domain:accountancydaily.co --last-7-days</pre>
-            </div>
-
-            <!-- Generated GA4 Command -->
-            <div class="p-3 border rounded bg-light">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="fw-bold text-success small"><i class="bi bi-bar-chart-fill me-1"></i> Generated GA4 Traffic Acquisition Command:</span>
-                    <button class="btn btn-sm btn-outline-success py-0 px-2" onclick="copyBlock('gen-ga4-command')"><i class="bi bi-clipboard"></i> Copy</button>
-                </div>
-                <pre class="bg-dark text-info p-2.5 rounded small font-monospace" id="gen-ga4-command">python run_report.py -p 354746488 -r traffic_acquisition_report -sd YYYY-MM-DD -ed YYYY-MM-DD -o html</pre>
-            </div>
-        </section>
-
-        <!-- Section: Master Reporting Reference & Catalogue -->
-        <section id="master-cheat-sheet" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-table"></i></span> Master Reporting Reference &amp; Execution Guide</h2>
-            <p>A consolidated catalogue of all available weekly reporting modules across the two repositories:</p>
-
-            <div class="table-responsive">
-                <table class="table table-bordered table-custom align-middle">
-                    <thead>
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-top">
+                    <thead class="table-light">
                         <tr>
-                            <th>Script Name</th>
-                            <th>Repo</th>
-                            <th>When to Run</th>
-                            <th>Output Format</th>
-                            <th>Core Value / Strategic Insight</th>
+                            <th style="width: 24%;">Threshold</th>
+                            <th>Meaning and Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Mandatory Suite -->
-                        <tr class="table-primary">
-                            <td><code>weekly_editorial_summary_report.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>Every Monday (10:00 AM)</td>
-                            <td>CSV, Distribution HTML, Terminal</td>
-                            <td>Top news stories, click volume, Discover reach for editorial leads.</td>
-                        </tr>
-                        <tr class="table-primary">
-                            <td><code>monitoring/canary_report.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>Every Monday (10:15 AM)</td>
-                            <td>Interactive HTML</td>
-                            <td>Portfolio-wide search health radar (WoW &amp; MoM clicks/impressions/CTR).</td>
-                        </tr>
-                                                <tr class="table-primary">
-                            <td><code>reports/key_performance_metrics.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>Every Monday (10:18 AM)</td>
-                            <td>Interactive HTML, CSV</td>
-                            <td>12-week trend analysis and key metrics for core properties (Croner, Croner-i, HR-inform).</td>
-                        </tr>
-                        <tr class="table-primary">
-                            <td><code>monitoring/weekly_canary_html.py</code></td>
-                            <td><span class="badge badge-ga4">GA4</span></td>
-                            <td>Every Monday (10:20 AM)</td>
-                            <td>Interactive HTML (Medium)</td>
-                            <td>Portfolio-wide active users by channel medium vs last week, month, YoY.</td>
-                        </tr>
-                        <tr class="table-primary">
-                            <td><code>monitoring/weekly_canary_html.py --source</code></td>
-                            <td><span class="badge badge-ga4">GA4</span></td>
-                            <td>Every Monday (10:22 AM)</td>
-                            <td>Interactive HTML (Source/Medium)</td>
-                            <td>Granular referral, search engine, and marketing campaign breakdown.</td>
-                        </tr>
+                        <tr><td class="triage-red">Critical / Red (&le; -25%)</td><td>Immediate investigation required. Check for broken GA4 tracking, 404/deployment regressions, indexing de-listings, or major search algorithm shifts.</td></tr>
+                        <tr><td class="triage-amber">Warning / Amber (-10% to -25%)</td><td>Moderate dip. Often seasonal (school holidays, bank holidays) or normal ranking fluctuation. Cross-check YoY column before escalating.</td></tr>
+                        <tr><td class="triage-neutral">Neutral / Grey (-10% to +10%)</td><td>Stable operational baseline. No action needed.</td></tr>
+                        <tr><td class="triage-green">Positive / Green (&ge; +10%)</td><td>Notable uptick in users or organic visibility (campaign launch, seasonal surge, or viral news story).</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
-                        <!-- Diagnostics -->
+            <h3>Triage Checklist</h3>
+            <ol class="small">
+                <li><strong>Open GSC Canary:</strong> Note how many properties are Critical, Warning, or Stable in the Portfolio Health summary.</li>
+                <li><strong>Correlate with GA4 Medium:</strong> If a property is Red in GSC and also Red in GA4 Organic Medium, it is a true organic visibility decline. If GA4 is stable/green, other channels are compensating.</li>
+                <li><strong>Inspect GA4 Source/Medium:</strong> Separate Google Organic drops from Direct drops (possible tagging/consent outage) or Email drops (campaign pause).</li>
+                <li><strong>Draft 2 to 4 bullets:</strong> Lead with overall portfolio stability, then call out the largest positive/negative movers with context and confirm tracking health.</li>
+            </ol>
+        </section>
+
+        <!-- SECTION 4: TIER 2 DIAGNOSTICS -->
+        <section id="diagnostics">
+            <h2>4. Tier 2 Alert Diagnostics (When Properties Turn Red or Amber)</h2>
+            <p class="small text-muted">Decision rule: Red in <strong>GSC + GA4 Organic</strong> indicates SEO ranking/indexing decline; Red in <strong>GA4 Direct / all mediums</strong> indicates tagging, cookie consent, or deployment outage; Red in <strong>GSC Discover only</strong> indicates normal post-viral decay.</p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-top">
+                    <thead class="table-light">
                         <tr>
-                            <td><code>performance_analysis.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>When GSC Canary flags Amber/Red</td>
-                            <td>Console / CSV</td>
-                            <td>Diagnoses whether click drops stem from ranking loss or search impression loss.</td>
+                            <th style="width: 24%;">Diagnostic Report</th>
+                            <th style="width: 10%;">Repo</th>
+                            <th style="width: 38%;">Command</th>
+                            <th style="width: 28%;">What It Pinpoints</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="reports/performance-analysis.html">Performance Analysis</a></td>
+                            <td>GSC</td>
+                            <td><code>python reports/performance_analysis.py [SITE_URL] --last-7-days</code></td>
+                            <td>Separates impression loss (demand/indexing) from CTR or position drops over the last 7 days.</td>
                         </tr>
                         <tr>
-                            <td><code>queries_pages_analysis.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>When GSC rankings drop</td>
-                            <td>Console / CSV</td>
-                            <td>Surfaces specific keyword-to-page attribution changes.</td>
+                            <td><a href="reports/period-comparison-report.html">Period Comparison</a></td>
+                            <td>GSC</td>
+                            <td><code>python reports/period_comparison_report.py [SITE_URL] --last-7-days</code></td>
+                            <td>Side-by-side WoW query and page deltas with interactive charts after content edits or releases.</td>
                         </tr>
                         <tr>
-                            <td><code>page_level_report.py</code></td>
-                            <td><span class="badge badge-gsc">GSC</span></td>
-                            <td>Discover vs Web triage</td>
-                            <td>Console / CSV</td>
-                            <td>Granular URL-level census across Web, Discover, or News search types.</td>
+                            <td><a href="reports/queries-pages-analysis.html">Queries and Pages Analysis</a></td>
+                            <td>GSC</td>
+                            <td><code>python reports/queries_pages_analysis.py [SITE_URL] --last-7-days</code></td>
+                            <td>Unpacks keyword-to-landing-page attribution to see which exact terms lost clicks.</td>
                         </tr>
                         <tr>
-                            <td><code>traffic_acquisition_report</code></td>
-                            <td><span class="badge badge-ga4">GA4</span></td>
-                            <td>When GA4 users drop</td>
-                            <td>HTML / CSV</td>
-                            <td>Channels breakdown: Organic, Direct, Referral, Paid Search, Email.</td>
+                            <td><a href="reports/page-level-report.html">Page-Level Report</a></td>
+                            <td>GSC</td>
+                            <td><code>python reports/page_level_report.py [SITE_URL] --search-type web --last-7-days</code><br><code>python reports/page_level_report.py [SITE_URL] --search-type discover --last-7-days</code></td>
+                            <td>Isolates Discover feed churn from standard Web Search page performance.</td>
                         </tr>
                         <tr>
-                            <td><code>landing_pages_report</code></td>
-                            <td><span class="badge badge-ga4">GA4</span></td>
-                            <td>Traffic drop triage</td>
-                            <td>HTML / CSV</td>
-                            <td>Lists specific entry pages suffering drop in sessions and users.</td>
+                            <td>GA4 Traffic Acquisition</td>
+                            <td>GA4</td>
+                            <td><code>python run_report.py -p [PROPERTY_ID] -r traffic_acquisition_report -sd <span class="dyn-playbook-start">YYYY-MM-DD</span> -ed <span class="dyn-playbook-end">YYYY-MM-DD</span> -o html</code></td>
+                            <td>Audits Organic, Direct, Referral, Paid Search, and Email channels to locate session drops.</td>
                         </tr>
                         <tr>
-                            <td><code>all_properties_ai_traffic_report.py</code></td>
-                            <td><span class="badge badge-ga4">GA4</span></td>
-                            <td>Monthly / Periodic Review</td>
-                            <td>Terminal / Matrix</td>
-                            <td>Tracks AI tool referral traffic (ChatGPT, Perplexity, Claude, Copilot) across all 11 properties.</td>
+                            <td>GA4 Landing Pages</td>
+                            <td>GA4</td>
+                            <td><code>python run_report.py -p [PROPERTY_ID] -r landing_pages_report -sd <span class="dyn-playbook-start">YYYY-MM-DD</span> -ed <span class="dyn-playbook-end">YYYY-MM-DD</span> -o html</code></td>
+                            <td>Identifies specific entry URLs losing users or spiking in bounce rate.</td>
+                        </tr>
+                        <tr>
+                            <td>GA4 Cross-Property AI Traffic</td>
+                            <td>GA4</td>
+                            <td><code>python reports/all_properties_ai_traffic_report.py</code></td>
+                            <td>Audits referrals from ChatGPT, Perplexity, Claude, Gemini, and Copilot across all 11 properties.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- INTERACTIVE COMMAND BUILDER -->
+        <section id="builder">
+            <h2>Interactive Weekly Diagnostic Command Builder</h2>
+            <p class="small text-muted">Select any group property (or enter a custom GSC property override) to build ready-to-run diagnostic commands using the live trailing dates calculated at the top of this page.</p>
 
-        <!-- Section: Quick Cheat Sheet -->
-        <section id="quick-cheat-sheet" class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-lightning-charge-fill"></i></span> Unified Quick-Run Cheat Sheet</h2>
-            <p>If you need to run all Monday morning reports in one swift sequence, copy and run this unified block in <strong>Git Bash</strong>:</p>
-
-            <div class="terminal-box">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="terminal-dot dot-red"></span>
-                        <span class="terminal-dot dot-yellow"></span>
-                        <span class="terminal-dot dot-green"></span>
+            <div class="control-box">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="propertySelector" class="form-label small fw-semibold mb-1">Select Group Property</label>
+                        <select id="propertySelector" class="form-select form-select-sm font-monospace" onchange="updateGeneratedCommands()">
+                            <option value="accountancy" selected>Accountancy Daily (sc-domain:accountancydaily.co | GA4: 354746488)</option>
+                            <option value="croner">Croner (sc-domain:croner.co.uk | GA4: 256798047)</option>
+                            <option value="taxwise">Croner Taxwise (sc-domain:cronertaxwise.com | GA4: 521516305)</option>
+                            <option value="corporate">Croner-i Corporate (https://www.croneri.co.uk/ | GA4: 309716917)</option>
+                            <option value="app">Croner-i App (https://app.croneri.co.uk/ | GA4: 308634050)</option>
+                            <option value="learning">Croner-i Learning (https://learning.croneri.co.uk | GA4: 453860440)</option>
+                            <option value="library">Croner-i Library (https://library.croneri.co.uk/ | GA4: 386965290)</option>
+                            <option value="pages">Croner-i Pages / Marketo (https://pages.croneri.co.uk/ | GA4: 454945608)</option>
+                            <option value="employer">Employer Advice (sc-domain:employeradvice.org | GA4: 250644053)</option>
+                            <option value="hrinform">HR-inform UK (sc-domain:hr-inform.co.uk | GA4: 397646972)</option>
+                            <option value="myviptax">My VIP Tax Team (sc-domain:myviptaxteam.com | GA4: 349622346)</option>
+                        </select>
                     </div>
-                    <span>Git Bash Master Sequence</span>
-                    <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="copyBlock('cmd-unified-all')"><i class="bi bi-clipboard"></i> Copy All Commands</button>
+                    <div class="col-md-6">
+                        <label for="propertyOverride" class="form-label small fw-semibold mb-1">Or Override GSC Property</label>
+                        <input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com" oninput="updateGeneratedCommands()">
+                    </div>
                 </div>
-                <pre id="cmd-unified-all"># === 1. ACCOUNTANCY DAILY EDITORIAL REPORT ===
+
+                <div class="code-wrap">
+                    <div class="code-header"><span>GSC Weekly Diagnostic Commands</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('gen-gsc-command', this)">Copy</button></div>
+                    <pre id="gen-gsc-command">python reports/performance_analysis.py sc-domain:accountancydaily.co --last-7-days</pre>
+                </div>
+
+                <div class="code-wrap mb-0">
+                    <div class="code-header"><span>GA4 Weekly Diagnostic Command</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('gen-ga4-command', this)">Copy</button></div>
+                    <pre id="gen-ga4-command">python run_report.py -p 354746488 -r traffic_acquisition_report -sd YYYY-MM-DD -ed YYYY-MM-DD -o html</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIFIED CHEAT SHEET -->
+        <section id="cheat-sheet">
+            <h2>Unified Monday Quick-Run Cheat Sheet</h2>
+            <p class="small text-muted">Run the complete Monday morning sequence (Editorial + GSC Canary + 12-week KPMs + GA4 Canary) in Git Bash:</p>
+            <div class="code-wrap">
+                <div class="code-header"><span>Git Bash Master Sequence</span><button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-unified-all', this)">Copy All</button></div>
+                <pre id="cmd-unified-all"># === 1. ACCOUNTANCY DAILY EDITORIAL AND WEEKLY SEARCH TYPE ===
 cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas\Code\gsc-page-exporter"
 source .venv/Scripts/activate
 python reports/weekly_editorial_summary_report.py sc-domain:accountancydaily.co
+python reports/weekly_search_type_performance_report.py sc-domain:accountancydaily.co
 
-# === 2. GSC CANARY REPORT ===
+# === 2. GSC CANARY AND 12-WEEK CORE PROPERTY KPMS ===
 python reports/monitoring/canary_report.py --config config/properties.json
 python reports/key_performance_metrics.py https://app.croneri.co.uk --weeks 12
 python reports/key_performance_metrics.py https://library.croneri.co.uk --weeks 12
@@ -1305,139 +570,124 @@ cd "C:\Users\liam.delahunty\OneDrive - Peninsula Group Online\Documents\2. Areas
 source .venv/Scripts/activate
 python reports/monitoring/weekly_canary_html.py --config config/properties.json
 python reports/monitoring/weekly_canary_html.py --config config/properties.json --source
-deactivate
-
-echo "All Monday reports generated successfully!"</pre>
+deactivate</pre>
             </div>
         </section>
 
-        <!-- Section: Troubleshooting & FAQs -->
-        <section class="main-card">
-            <h2><span class="badge-step"><i class="bi bi-question-circle-fill"></i></span> Troubleshooting &amp; FAQs</h2>
-            
-            <div class="accordion" id="faqAccordion">
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingOne">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
-                            Authentication Error / Expired Google OAuth Token
-                        </button>
-                    </h2>
-                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body small">
-                            If a script returns an <code>HttpError 401: Invalid Credentials</code>, your local OAuth refresh token may have expired. Delete the local cache file (e.g. <code>.cache/token.json</code> or <code>token.pickle</code>) and re-run the script. A Google OAuth browser prompt will appear asking you to authorise access.
-                        </div>
-                    </div>
-                </div>
+        <!-- SCHEDULE & FAQS -->
+        <section id="reference">
+            <h2>Monday Schedule Summary and Troubleshooting</h2>
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 16%;">Target Time</th>
+                            <th style="width: 30%;">Script / Report</th>
+                            <th style="width: 8%;">Repo</th>
+                            <th style="width: 18%;">Outputs</th>
+                            <th style="width: 28%;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Monday 10:00</td><td><a href="reports/weekly-editorial-summary-report.html"><code>weekly_editorial_summary_report.py</code></a></td><td>GSC</td><td>CSV, Distribution HTML, Terminal</td><td>Top news stories, click volume, and Discover reach for editors.</td></tr>
+                        <tr><td>Monday 10:05</td><td><a href="reports/weekly-search-type-performance-report.html"><code>weekly_search_type_performance_report.py</code></a></td><td>GSC</td><td>HTML, CSV</td><td>Multi-week Web, Discover, News, and Google News trends.</td></tr>
+                        <tr><td>Monday 10:15</td><td><a href="reports/canary-report.html"><code>monitoring/canary_report.py</code></a></td><td>GSC</td><td>HTML</td><td>Portfolio search health radar (WoW and MoM clicks, impressions, CTR).</td></tr>
+                        <tr><td>Monday 10:18</td><td><a href="reports/key-performance-metrics.html"><code>key_performance_metrics.py --weeks 12</code></a></td><td>GSC</td><td>HTML, CSV</td><td>12-week rolling trend check for Croner-i and HR-inform properties.</td></tr>
+                        <tr><td>Monday 10:20</td><td><code>monitoring/weekly_canary_html.py</code></td><td>GA4</td><td>HTML (Medium)</td><td>Active users by channel medium vs last week, month, and YoY.</td></tr>
+                        <tr><td>Monday 10:22</td><td><code>monitoring/weekly_canary_html.py --source</code></td><td>GA4</td><td>HTML (Source/Medium)</td><td>Granular referral, search engine, and campaign breakdown.</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingTwo">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
-                            GSC Data Lag: Why are the dates 2 to 3 days behind today?
-                        </button>
-                    </h2>
-                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body small">
-                            Google Search Console takes 48 to 72 hours to finalise and aggregate search queries, clicks, and impressions. The scripts use smart date detection to automatically anchor to the latest <em>complete</em> available date, ensuring we never compare incomplete partial days.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingThree">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
-                            Missing Dependencies / ModuleNotFoundError
-                        </button>
-                    </h2>
-                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body small">
-                            Ensure your virtual environment is active (<code>source .venv/Scripts/activate</code>). If a package like <code>jinja2</code> or <code>google-analytics-data</code> is missing, install the requirements file using: <code>pip install -r requirements.txt</code>.
-                        </div>
-                    </div>
-                </div>
+            <h3>Troubleshooting</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 32%;">Issue</th>
+                            <th>Resolution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>401 Invalid Credentials / Expired OAuth Token</strong></td><td>Delete <code>config/token.json</code> (or <code>token.pickle</code>) and re-run the script to trigger a fresh browser authorisation prompt.</td></tr>
+                        <tr><td><strong>Dates are 2 to 3 days behind today</strong></td><td>Expected behaviour. Google Search Console requires 48 to 72 hours to finalise data; scripts automatically anchor to the latest complete day.</td></tr>
+                        <tr><td><strong>ModuleNotFoundError</strong></td><td>Confirm the virtual environment is active (<code>source .venv/Scripts/activate</code>) and run <code>pip install -r requirements.txt</code>.</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
     </main>
 
-    <!-- Copy Toast Notification -->
-    <div id="copyToast" class="copy-toast">
-        <i class="bi bi-check2-circle text-success fs-5"></i>
-        <span id="toastMessage">Copied to clipboard!</span>
-    </div>
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="index.html">Resources</a> | <a href="reports/index.html">All Reports</a> | <a href="monthly-reporting-guide.html">Monthly Reporting Guide</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+        </div>
+    </footer>
 
-    <!-- Bootstrap JS & Interactive Helper Script -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const PROPERTY_DATA = {
-            accountancy: { gsc: "sc-domain:accountancydaily.co", ga4: "354746488", name: "Accountancy Daily" },
-            croner: { gsc: "sc-domain:croner.co.uk", ga4: "256798047", name: "Croner" },
-            taxwise: { gsc: "sc-domain:cronertaxwise.com", ga4: "521516305", name: "Croner Taxwise" },
-            corporate: { gsc: "https://www.croneri.co.uk/", ga4: "309716917", name: "Croner-i Corporate" },
-            app: { gsc: "https://app.croneri.co.uk/", ga4: "308634050", name: "Croner-i App" },
-            learning: { gsc: "https://learning.croneri.co.uk", ga4: "453860440", name: "Croner-i Learning" },
-            library: { gsc: "https://library.croneri.co.uk/", ga4: "386965290", name: "Croner-i Library" },
-            pages: { gsc: "https://pages.croneri.co.uk/", ga4: "454945608", name: "Croner-i Pages (Marketo)" },
-            employer: { gsc: "sc-domain:employeradvice.org", ga4: "250644053", name: "Employer Advice" },
-            hrinform: { gsc: "sc-domain:hr-inform.co.uk", ga4: "397646972", name: "HR-inform UK" },
-            myviptax: { gsc: "sc-domain:myviptaxteam.com", ga4: "349622346", name: "My VIP Tax Team" }
+            accountancy: { gsc: "sc-domain:accountancydaily.co", ga4: "354746488" },
+            croner: { gsc: "sc-domain:croner.co.uk", ga4: "256798047" },
+            taxwise: { gsc: "sc-domain:cronertaxwise.com", ga4: "521516305" },
+            corporate: { gsc: "https://www.croneri.co.uk/", ga4: "309716917" },
+            app: { gsc: "https://app.croneri.co.uk/", ga4: "308634050" },
+            learning: { gsc: "https://learning.croneri.co.uk", ga4: "453860440" },
+            library: { gsc: "https://library.croneri.co.uk/", ga4: "386965290" },
+            pages: { gsc: "https://pages.croneri.co.uk/", ga4: "454945608" },
+            employer: { gsc: "sc-domain:employeradvice.org", ga4: "250644053" },
+            hrinform: { gsc: "sc-domain:hr-inform.co.uk", ga4: "397646972" },
+            myviptax: { gsc: "sc-domain:myviptaxteam.com", ga4: "349622346" }
         };
 
         let currentCalculations = {};
 
+        function flashCopied(btn) {
+            if (!btn) return;
+            const original = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = original; }, 1500);
+        }
+
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(() => flashCopied(btn));
+        }
+
+        function copyBlock(elementId, btn) {
+            const el = document.getElementById(elementId);
+            if (el) copyText((el.innerText || el.textContent).trim(), btn);
+        }
+
+        function padZero(n) { return String(n).padStart(2, '0'); }
+        function formatDate(d) { return `${d.getFullYear()}-${padZero(d.getMonth() + 1)}-${padZero(d.getDate())}`; }
+
         function updateGeneratedCommands() {
             const selector = document.getElementById('propertySelector');
+            const overrideInput = document.getElementById('propertyOverride');
             if (!selector) return;
-            const propKey = selector.value;
-            const prop = PROPERTY_DATA[propKey] || PROPERTY_DATA.accountancy;
+            const prop = PROPERTY_DATA[selector.value] || PROPERTY_DATA.accountancy;
+            const gscSite = (overrideInput && overrideInput.value.trim()) ? overrideInput.value.trim() : prop.gsc;
 
             const gscPre = document.getElementById('gen-gsc-command');
             if (gscPre) {
-                gscPre.innerText = `python reports/performance_analysis.py ${prop.gsc} --last-7-days`;
+                gscPre.textContent =
+                    `python reports/performance_analysis.py ${gscSite} --last-7-days\n` +
+                    `python reports/period_comparison_report.py ${gscSite} --last-7-days\n` +
+                    `python reports/queries_pages_analysis.py ${gscSite} --last-7-days`;
             }
 
             const ga4Pre = document.getElementById('gen-ga4-command');
             if (ga4Pre && currentCalculations.startDateStr && currentCalculations.endDateStr) {
-                ga4Pre.innerText = `python run_report.py -p ${prop.ga4} -r traffic_acquisition_report -sd ${currentCalculations.startDateStr} -ed ${currentCalculations.endDateStr} -o html`;
+                ga4Pre.textContent =
+                    `python run_report.py -p ${prop.ga4} -r traffic_acquisition_report -sd ${currentCalculations.startDateStr} -ed ${currentCalculations.endDateStr} -o html\n` +
+                    `python run_report.py -p ${prop.ga4} -r landing_pages_report -sd ${currentCalculations.startDateStr} -ed ${currentCalculations.endDateStr} -o html`;
             }
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('copyToast');
-            const toastMsg = document.getElementById('toastMessage');
-            toastMsg.innerText = message || 'Copied to clipboard!';
-            toast.style.display = 'flex';
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3000);
-        }
-
-        function copyText(text, successMsg) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(successMsg || 'Copied to clipboard!');
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
-        }
-
-        function copyBlock(elementId) {
-            const el = document.getElementById(elementId);
-            if (el) {
-                const text = el.innerText || el.textContent;
-                copyText(text.trim(), 'Copied content to clipboard!');
-            }
-        }
-
-        function padZero(n) {
-            return String(n).padStart(2, '0');
-        }
-
-        function formatDate(d) {
-            return `${d.getFullYear()}-${padZero(d.getMonth() + 1)}-${padZero(d.getDate())}`;
         }
 
         function recalculateDates() {
-            let baseDate;
             const inputEl = document.getElementById('inputBaseDate');
+            let baseDate;
             if (inputEl && inputEl.value) {
                 const parts = inputEl.value.split('-');
                 baseDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
@@ -1446,14 +696,9 @@ echo "All Monday reports generated successfully!"</pre>
                 if (inputEl) inputEl.value = formatDate(baseDate);
             }
 
-            const lagSelect = document.getElementById('selectLagDays');
-            const lagDays = lagSelect ? parseInt(lagSelect.value, 10) : 3;
-
-            // Calculate trailing end date (accounting for GSC reporting lag)
+            const lagDays = parseInt((document.getElementById('selectLagDays') || {}).value || '3', 10);
             const endDate = new Date(baseDate);
             endDate.setDate(baseDate.getDate() - lagDays);
-
-            // Calculate start date: 7-day period inclusive (endDate minus 6 days)
             const startDate = new Date(endDate);
             startDate.setDate(endDate.getDate() - 6);
 
@@ -1462,83 +707,39 @@ echo "All Monday reports generated successfully!"</pre>
             const endDateStr = formatDate(endDate);
             const periodStr = `${startDateStr} to ${endDateStr}`;
             const periodSlug = `${startDateStr}-to-${endDateStr}`;
-
             const editorialSubject = `GSC Weekly Report for sc-domain:accountancydaily.co Period: ${periodStr}`;
             const canarySubject = `Weekly Canary report: Generated: ${todayStr}`;
 
-            currentCalculations = {
-                todayStr,
-                startDateStr,
-                endDateStr,
-                periodStr,
-                periodSlug,
-                editorialSubject,
-                canarySubject
-            };
+            currentCalculations = { todayStr, startDateStr, endDateStr, periodStr, periodSlug, editorialSubject, canarySubject };
 
-            // Update Hub elements
-            const hubEdSub = document.getElementById('hub-editorial-subject');
-            if (hubEdSub) hubEdSub.innerText = editorialSubject;
+            document.getElementById('calc-window-summary').textContent = periodStr;
+            document.getElementById('hub-editorial-subject').textContent = editorialSubject;
+            document.getElementById('hub-canary-subject').textContent = canarySubject;
+            document.getElementById('subject-editorial').textContent = editorialSubject;
+            document.getElementById('subject-canary').textContent = canarySubject;
 
-            const hubCanSub = document.getElementById('hub-canary-subject');
-            if (hubCanSub) hubCanSub.innerText = canarySubject;
-
-            const badgeEd = document.getElementById('calc-editorial-period-badge');
-            if (badgeEd) badgeEd.innerText = `Period: ${periodStr}`;
-
-            const badgeCan = document.getElementById('calc-canary-date-badge');
-            if (badgeCan) badgeCan.innerText = `Generated: ${todayStr}`;
-
-            // Update Section 1 (Editorial) elements
-            const subEd = document.getElementById('subject-editorial');
-            if (subEd) subEd.innerText = editorialSubject;
-
-            document.querySelectorAll('.dyn-editorial-period-slug').forEach(el => {
-                el.innerText = periodSlug;
-            });
-
-            document.querySelectorAll('.dyn-editorial-period-display').forEach(el => {
-                el.innerText = periodStr;
-            });
-
-            // Update Section 2 (Canary) elements
-            const subCan = document.getElementById('subject-canary');
-            if (subCan) subCan.innerText = canarySubject;
-
-            document.querySelectorAll('.dyn-canary-date').forEach(el => {
-                el.innerText = todayStr;
-            });
-
-            document.querySelectorAll('.dyn-playbook-start').forEach(el => {
-                el.innerText = startDateStr;
-            });
-            document.querySelectorAll('.dyn-playbook-end').forEach(el => {
-                el.innerText = endDateStr;
-            });
+            document.querySelectorAll('.dyn-editorial-period-slug').forEach(el => { el.textContent = periodSlug; });
+            document.querySelectorAll('.dyn-editorial-period-display').forEach(el => { el.textContent = periodStr; });
+            document.querySelectorAll('.dyn-canary-date').forEach(el => { el.textContent = todayStr; });
+            document.querySelectorAll('.dyn-playbook-start').forEach(el => { el.textContent = startDateStr; });
+            document.querySelectorAll('.dyn-playbook-end').forEach(el => { el.textContent = endDateStr; });
 
             updateGeneratedCommands();
         }
 
-        function copyEditorialSubject() {
-            if (!currentCalculations.editorialSubject) {
-                recalculateDates();
-            }
-            copyText(currentCalculations.editorialSubject, `Copied: "${currentCalculations.editorialSubject}"`);
+        function copyEditorialSubject(btn) {
+            if (!currentCalculations.editorialSubject) recalculateDates();
+            copyText(currentCalculations.editorialSubject, btn);
         }
 
-        function copyCanarySubject() {
-            if (!currentCalculations.canarySubject) {
-                recalculateDates();
-            }
-            copyText(currentCalculations.canarySubject, `Copied: "${currentCalculations.canarySubject}"`);
+        function copyCanarySubject(btn) {
+            if (!currentCalculations.canarySubject) recalculateDates();
+            copyText(currentCalculations.canarySubject, btn);
         }
 
-        // Initialize on DOM load
         document.addEventListener('DOMContentLoaded', () => {
             const dateInput = document.getElementById('inputBaseDate');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = formatDate(new Date());
-            }
+            if (dateInput && !dateInput.value) dateInput.value = formatDate(new Date());
             recalculateDates();
         });
     </script>

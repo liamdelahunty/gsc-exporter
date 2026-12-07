@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSC Exporter Scripts - Resources</title>
+    <title>Resources - GSC Exporter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         html { height: 100%; }
-        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f8f9fa; }
-        .section-title { font-size: 1.15rem; font-weight: 600; color: #1e3a8a; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
-        .list-group-item a { text-decoration: none; color: #1d4ed8; }
-        .list-group-item a:hover { text-decoration: underline; color: #1e40af; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; color: #1e3a8a; }
+        table { font-size: 0.92rem; }
+        table a { text-decoration: none; font-weight: 500; }
+        table a:hover { text-decoration: underline; }
+        td code { font-size: 0.83rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        .jump-links { font-size: 0.9rem; }
+        .jump-links a { text-decoration: none; }
+        .jump-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -18,117 +23,359 @@
     <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
         <div class="container-fluid">
             <div class="d-flex align-items-baseline">
-                <h1 class="h3 mb-0"><a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a></h1>
-                <span class="text-muted me-4">Resources Directory</span>
+                <a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Resources</span>
             </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="common-scenarios.html">Common Scenarios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="script-flags.html">Script Flags</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Resources</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="reports/index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
                 </ul>
             </div>
         </div>
     </header>
 
-    <main class="container py-3 flex-grow-1">
+    <main class="container pb-5 flex-grow-1">
 
-        <h1 class="mb-2">Documentation and Resources</h1>
-        <p class="text-muted mb-4">Documentation, guides, specifications, and workflows for Google Search Console reporting.</p>
+        <h1 class="h2 mb-2">Documentation and Resources</h1>
+        <p class="text-muted mb-3">
+            Central directory for finding the right Google Search Console report, running weekly or monthly workflows, and managing migrations. Each report has its own dedicated page under <a href="reports/index.html"><code>resources/reports/index.html</code></a> with objectives, interactive commands, interpretation guidance, and example outputs.
+        </p>
 
-        <!-- Group 1: Specifications & Implementation Prompts -->
-        <h2 class="section-title">Specifications and Implementation Prompts</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="prompt-indexed-urls-and-keyword-ranking-reports.html">Prompt Specification: Property Indexation and Keyword Ranking Reports</a></li>
-            <li class="list-group-item"><a href="prompt-url-silo-keyword-clustering-report.html">Prompt Specification: URL Silo Clustering Report (by Shared Keyword Footprint)</a></li>
-            <li class="list-group-item"><a href="REFACTOR_PROMPT.md">Modular Refactor Implementation Prompt (Markdown)</a></li>
-            <li class="list-group-item"><a href="report-blank.html">HTML Report Base Template</a></li>
-        </ul>
+        <div class="row g-3 align-items-center mb-3">
+            <div class="col-md-6">
+                <input type="search" id="resourceFilter" class="form-control form-control-sm" placeholder="Filter guides, questions, or filenames..." aria-label="Filter resources">
+            </div>
+            <div class="col-md-6 small text-muted" id="filterStatus">
+                Showing all resources.
+            </div>
+        </div>
 
-        <!-- Group 2: Report Interpretation & How-to Guides -->
-        <h2 class="section-title">Report Interpretation and How-to Guides</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="how-to-run-monthly-summary-report-account-wide.html">How to Run the Monthly Summary Report Account-Wide</a></li>
-            <li class="list-group-item"><a href="how-to-read-the-snapshot-report.html">How to Read the Snapshot Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-the-performance-analysis-report.html">How to Read the Performance Analysis Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-the-monthly-summary-report.html">How to Read the Monthly Summary Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-key-performance-metrics-report.html">How to Read the Key Performance Metrics Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-discover-key-performance-metrics-report.html">How to Read the Discover Key Performance Metrics Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-pages-queries-report.html">How to Read the Pages and Queries Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-queries-pages-analysis-report.html">How to Read the Queries and Pages Analysis Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-the-query-position-report.html">How to Read the Query Position Distribution Report</a></li>
-            <li class="list-group-item"><a href="how-to-read-the-gsc-wrapped-report.html">How to Read the GSC Wrapped Report</a></li>
-            <li class="list-group-item"><a href="scenario-top-pages-keywords.html">Scenario: Top 100 Pages and Their Keywords</a></li>
-        </ul>
+        <p class="jump-links mb-4">
+            <strong>Jump to:</strong>
+            <a href="#start-here">Start Here</a> |
+            <a href="#find-by-question">Find by Question</a> |
+            <a href="#weekly-reporting">Weekly (Monday)</a> |
+            <a href="#monthly-reporting">Monthly</a> |
+            <a href="#migrations">Migrations</a> |
+            <a href="#operations">Setup &amp; Automation</a> |
+            <a href="#specs">Specs &amp; Roadmap</a>
+        </p>
 
-        <!-- Group 3: Migration Reporting Guides -->
-        <h2 class="section-title">Migration Reporting Guides</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="hr-inform-migration-reports-guide.html">HR-Inform Migration Reports Guide (Drupal to DatoCMS)</a></li>
-            <li class="list-group-item"><a href="library-migration-reports-guide.html">Library Migration Reports Guide (Croner-i Library to Marketing)</a></li>
-        </ul>
+        <!-- 1. START HERE -->
+        <section class="index-section" id="start-here">
+            <h2>Start Here: Core Reference</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Resource</th>
+                            <th>What it gives you</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="reports/index.html">All Reports Index (<code>resources/reports/index.html</code>)</a></td>
+                            <td>Home for all 47 dedicated report pages (objectives, interactive property command builder, how-to-read guidance, variations, and embedded example outputs), plus all 19 batch runners and utilities.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="report-output-filenames.html">Report Output Filenames Reference</a></td>
+                            <td>Exact example output paths for all 47 reports across every mode and flag variation, plus an audit of filename alignment against script names.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="common-scenarios.html">Common Scenarios and Script Usage</a></td>
+                            <td>Goal-led recipes matching everyday SEO questions to specific commands and outputs.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="reports/all-reports-documentation.md">All Modular Reports Documentation (Markdown)</a></td>
+                            <td>Auto-generated Markdown reference backing the in-report GitHub documentation links under <code>resources/reports/</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <!-- Group 4: Strategy, Architecture & Roadmap -->
-        <h2 class="section-title">Strategy, Architecture and Roadmap</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="codebase-improvement-plan.html">Codebase Improvement Plan (GA4-Inspired Refactor)</a></li>
-            <li class="list-group-item"><a href="next-developments.md">Future Developments and Roadmap (Markdown)</a></li>
-            <li class="list-group-item"><a href="account-wide-ideas.html">Account-wide Strategy and Script Ideas</a></li>
-            <li class="list-group-item"><a href="gsc-script-ideas.html">GSC Script Ideas</a></li>
-            <li class="list-group-item"><a href="data-collection-schedule.html">Best Practice Data Collection Schedule</a></li>
-            <li class="list-group-item"><a href="caching-recommendations.html">Caching Recommendations (GSC and GA4 Strategy)</a></li>
-            <li class="list-group-item"><a href="caching-feature-ideas.html">Caching Feature Implementation Ideas</a></li>
-            <li class="list-group-item"><a href="branding.md">Branding and Styling Guidelines (Markdown)</a></li>
-        </ul>
+        <!-- 2. FIND DATA BY QUESTION -->
+        <section class="index-section" id="find-by-question">
+            <h2>Find Data by Question</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 46%;">What do you want to learn?</th>
+                            <th style="width: 34%;">Recommended Report Page</th>
+                            <th style="width: 20%;">Related Workflow</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Overall site health over 16 months or recent Monday-to-Sunday weeks</td>
+                            <td><a href="reports/key-performance-metrics.html">Key Performance Metrics</a></td>
+                            <td><a href="reports/index.html#executive">Executive Reports</a></td>
+                        </tr>
+                        <tr>
+                            <td>Portfolio scorecard across every GSC property in the account</td>
+                            <td><a href="reports/monthly-summary-report.html">Monthly Summary Report</a></td>
+                            <td><a href="monthly-reporting-guide.html">Monthly Guide</a></td>
+                        </tr>
+                        <tr>
+                            <td>Which search channel (Web, Discover, News, Image, Video) drove weekly or monthly shifts</td>
+                            <td><a href="reports/weekly-search-type-performance-report.html">Weekly</a> / <a href="reports/monthly-search-type-performance-report.html">Monthly Search Type Performance</a></td>
+                            <td><a href="reports/index.html#channels">Channel Reports</a></td>
+                        </tr>
+                        <tr>
+                            <td>Which news stories or Discover articles won each day or week</td>
+                            <td><a href="reports/daily-performance-matrix.html">Daily Performance Matrix</a> / <a href="reports/weekly-editorial-summary-report.html">Weekly Editorial Summary</a></td>
+                            <td><a href="monday-reporting-guide.html#editorial">Weekly (Monday) Guide</a></td>
+                        </tr>
+                        <tr>
+                            <td>Which queries gained, dropped, or spiked week-on-week</td>
+                            <td><a href="reports/period-comparison-report.html">Period Comparison</a> / <a href="reports/seasonal-query-spike-report.html">Seasonal Query Spike</a></td>
+                            <td><a href="common-scenarios.html#query-changes">Common Scenarios</a></td>
+                        </tr>
+                        <tr>
+                            <td>Top pages and the exact brand vs non-brand keywords driving them</td>
+                            <td><a href="reports/gsc-pages-queries.html">Pages and Queries Drill-Down</a></td>
+                            <td><a href="common-scenarios.html#top-100-pages">Top 100 Pivot Guide</a></td>
+                        </tr>
+                        <tr>
+                            <td>Head, mid-tail, long-tail, and anonymised query traffic split</td>
+                            <td><a href="reports/head-mid-long-tail-report.html">Head, Mid Tail and Long Tail Report</a></td>
+                            <td><a href="reports/index.html#queries">Query Reports</a></td>
+                        </tr>
+                        <tr>
+                            <td>Multiple URLs competing for the same keyword (cannibalisation)</td>
+                            <td><a href="reports/keyword-cannibalisation-report.html">Keyword Cannibalisation Report</a></td>
+                            <td><a href="reports/index.html#queries">Query Reports</a></td>
+                        </tr>
+                        <tr>
+                            <td>Live indexation verdicts, canonicals, or broken HTTP redirects</td>
+                            <td><a href="reports/url-inspection-report.html">URL Inspection</a> / <a href="reports/http-status-checker.html">HTTP Status Checker</a></td>
+                            <td><a href="reports/index.html#technical">Technical Reports</a></td>
+                        </tr>
+                        <tr>
+                            <td>Prioritising Drupal-to-DatoCMS or Library-to-Marketing migrations</td>
+                            <td><a href="reports/drupal-dato-top-1000-migration-report.html">Top 1,000 Migration</a> / <a href="reports/library-marketing-migration-analysis.html">Library Migration</a></td>
+                            <td><a href="#migrations">Migration Guides</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <!-- Group 5: Technical Reference & Operations -->
-        <h2 class="section-title">Technical Reference and Operations</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="script-flags.html">Script Flags and Arguments Matrix</a></li>
-            <li class="list-group-item"><a href="common-scenarios.html">Common Scenarios and Script Usage</a></li>
-            <li class="list-group-item"><a href="python_scripts_overview.md">Python Scripts Overview (Markdown)</a></li>
-            <li class="list-group-item"><a href="reports/all-reports-documentation.md">All Modular Reports Documentation (Markdown)</a></li>
-            <li class="list-group-item"><a href="INSTRUCTIONS.md">Setup and General Instructions (Markdown)</a></li>
-            <li class="list-group-item"><a href="gsc-exporter-automation-guide.html">GSC Exporter Automation Guide (HTML)</a></li>
-            <li class="list-group-item"><a href="cloud-shell-automation-guide.html">Cloud Shell Automation and Quickstart Guide (HTML)</a></li>
-            <li class="list-group-item"><a href="cloud-shell-automation-guide.md">Cloud Shell Automation Guide (Markdown)</a></li>
-            <li class="list-group-item"><a href="cloud-shell-auth-guide.txt">Cloud Shell Authentication Guide (Text)</a></li>
-            <li class="list-group-item"><a href="merge-forked-repo-changes.html">Git Workflow: Pushing and Syncing with Upstream</a></li>
-            <li class="list-group-item"><a href="REFACTOR_LOG.md">Refactor Execution Log (Markdown)</a></li>
-            <li class="list-group-item"><a href="z-chat-log.md">Chat Log and Planning Archive (Markdown)</a></li>
-        </ul>
+        <!-- 3A. WEEKLY (MONDAY) REPORTING -->
+        <section class="index-section" id="weekly-reporting">
+            <h2>Weekly (Monday) Reporting</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Guide / Section</th>
+                            <th>Scope and when to use it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="monday-reporting-guide.html">Weekly (Monday) Performance Reporting Guide</a></td>
+                            <td>Single consolidated Monday morning SOP (target 10:30 AM) with live date calculator, Windows and Cloud Shell paths, group properties matrix, email dispatch cards, and interactive diagnostic command builder.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monday-reporting-guide.html#editorial">1. Accountancy Daily Editorial &amp; Channel Reports</a></td>
+                            <td>Weekly editorial summary, multi-week Web/Discover/News trends, optional page-level drill-downs, and editorial email template.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monday-reporting-guide.html#canary">2. Portfolio Canary Monitoring (GSC &amp; GA4)</a></td>
+                            <td>GSC Canary, 12-week rolling Key Performance Metrics for core sites, GA4 Medium and Source/Medium Canaries, and management email template.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monday-reporting-guide.html#diagnostics">3. Alert Triage &amp; Tier 2 Diagnostics</a></td>
+                            <td>Red/Amber triage thresholds, commentary framework, and follow-up diagnostic commands when a property drops.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monday-reporting-guide.html#cheat-sheet">4. Unified Monday Quick-Run Cheat Sheet</a></td>
+                            <td>Single copy-paste Git Bash block executing the entire Monday GSC and GA4 sequence end to end.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <!-- Group 6: Weekly & Monthly Reporting Workflows -->
-        <h2 class="section-title">Weekly and Monthly Reporting Workflows</h2>
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item"><a href="reporting-blueprint.html">Weekly and Monthly Reporting Blueprint</a></li>
-            <li class="list-group-item"><a href="monthly-reporting-guide.html">Monthly Performance Reporting Guide</a></li>
-            <li class="list-group-item"><a href="weekly-performance-reporting-guide.html">Weekly Performance Reporting Guide</a></li>
-            <li class="list-group-item"><a href="weekly-comparison-report-spec.html">Weekly Comparison Report Specification</a></li>
-            <li class="list-group-item"><a href="query-change-reports.html">Identifying Query Changes Week-on-Week</a></li>
-            <li class="list-group-item"><a href="monday-reporting-guide.html">Monday Performance Reporting Guide (SOP, Property Matrix &amp; Alert Diagnostics)</a></li>
-            <li class="list-group-item"><a href="monday-reports.txt">Monday Reports Schedule and Command List (Text)</a></li>
-        </ul>
+        <!-- 3B. MONTHLY REPORTING -->
+        <section class="index-section" id="monthly-reporting">
+            <h2>Monthly Reporting</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Guide / Section</th>
+                            <th>Scope and when to use it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="monthly-reporting-guide.html">Monthly Performance Reporting Guide (GSC &amp; GA4)</a></td>
+                            <td>Single consolidated monthly close runbook (run on or after the 3rd/4th of the month) covering warmed-cache execution, GSC/GA4 property alignment, command builder, and stakeholder reporting.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monthly-reporting-guide.html#workflow">1. Warmed-Cache &amp; Core Batch Workflow</a></td>
+                            <td>Cache warming via <code>utilities/cache_warmer.py</code> followed by <code>run-monthly-reports.py</code> across all 15 properties using <code>report-lists/core-reports.txt</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monthly-reporting-guide.html#core-gsc">2. Core 6 GSC Reports &amp; Strategic Add-Ons</a></td>
+                            <td>Monthly Summary, Search Type Performance, 16-Month Key Metrics, Query Position Analysis, Pages &amp; Queries, Snapshot, plus Performance Analysis and Cannibalisation sprints.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monthly-reporting-guide.html#ga4-suite">3. GA4 Monthly Suite &amp; UTM Campaign Tracking</a></td>
+                            <td>5 default GA4 monthly reports across all 11 properties, priority Marketo/commercial UTM campaign audits, and cross-property AI referral census.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="monthly-reporting-guide.html#stakeholders">4. Stakeholder Matrix &amp; Monthly Email Pack</a></td>
+                            <td>Audience-specific report selection (Executive, SEO, Editorial, Annual Wrapped) and executive email template.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. MIGRATIONS -->
+        <section class="index-section" id="migrations">
+            <h2>Migration Reporting Guides</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Guide</th>
+                            <th>Migration suite covered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="hr-inform-migration-reports-guide.html">HR-Inform Migration Reports Guide (Drupal to DatoCMS)</a></td>
+                            <td>Full workflow for Top 1,000 candidate scoring, download documents audit, Dato performance tracking, and redirect mapping for <code>www.hr-inform.co.uk</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="library-migration-reports-guide.html">Croner-i Library Migration Reports Guide (Library to Marketing)</a></td>
+                            <td>Workflow for analysing, prioritising, and tracking quick links and reference articles migrating from <code>library.croneri.co.uk</code> to <code>www.croneri.co.uk</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. SETUP, AUTOMATION AND CUSTOMISATION -->
+        <section class="index-section" id="operations">
+            <h2>Setup, Automation and Customisation</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Document</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="cloud-shell-automation-guide.html">Cloud Shell Automation and Quickstart Guide</a></td>
+                            <td>Setting up virtual environments, OAuth via <code>utilities/auth-cloud-shell.py</code>, and running <code>cloud-shell-automate.sh</code> in Google Cloud Shell.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="gsc-exporter-automation-guide.html">GSC Exporter Cloud Automation Guide</a></td>
+                            <td>Setting up persistent, scheduled cache warming and reporting on Google Cloud Platform (Compute Engine / Cloud Scheduler).</td>
+                        </tr>
+                        <tr>
+                            <td><a href="branding.md">Branding and Styling Guidelines (Markdown)</a></td>
+                            <td>Configuring <code>config/branding.json</code> for custom navigation bars, logos, colours, and per-report documentation links.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="INSTRUCTIONS.md">Customisation and Canary Setup Notes (Markdown)</a></td>
+                            <td>Notes on HTML report table header CSS customisation and running <code>reports/monitoring/canary_report.py</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="merge-forked-repo-changes.html">Git Workflow: Pushing and Syncing with Upstream</a></td>
+                            <td>Git commands for syncing forked repositories and managing upstream updates cleanly.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. SPECIFICATIONS, TEMPLATES AND ROADMAP -->
+        <section class="index-section" id="specs">
+            <h2>Specifications, Templates and Roadmap</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 34%;">Document</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="prompt-indexed-urls-and-keyword-ranking-reports.html">Prompt Specification: Property Indexation and Keyword Ranking Reports</a></td>
+                            <td>Implementation brief for upcoming property indexation and keyword ranking reports.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="prompt-url-silo-keyword-clustering-report.html">Prompt Specification: URL Silo Clustering Report</a></td>
+                            <td>Implementation brief for clustering URL silos by shared keyword footprint.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="next-developments.md">Future Developments and Roadmap (Markdown)</a></td>
+                            <td>Planned features and roadmap notes for GSC Exporter.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="report-blank.html">HTML Report Base Template (Jinja2)</a></td>
+                            <td>Shared Jinja2 base template loaded by summary, search appearance, and consolidated overview reports.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
     </main>
-    
-    <footer class="mt-auto bg-light border-top py-4">    
-        <div class="container text-center text-secondary">
-            <p><a href="index.html">Resources</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="reports/index.html">All Reports</a> | <a href="report-output-filenames.html">Output Filenames</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
         </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const input = document.getElementById('resourceFilter');
+            const status = document.getElementById('filterStatus');
+            const sections = Array.from(document.querySelectorAll('.index-section'));
+
+            input.addEventListener('input', function () {
+                const q = input.value.trim().toLowerCase();
+                let visibleRows = 0;
+
+                sections.forEach(sec => {
+                    const rows = Array.from(sec.querySelectorAll('tbody tr'));
+                    let secVisible = 0;
+                    rows.forEach(row => {
+                        const match = !q || row.textContent.toLowerCase().includes(q);
+                        row.style.display = match ? '' : 'none';
+                        if (match) {
+                            secVisible += 1;
+                            visibleRows += 1;
+                        }
+                    });
+                    sec.style.display = secVisible > 0 ? '' : 'none';
+                });
+
+                status.textContent = q
+                    ? `Showing ${visibleRows} matching entries.`
+                    : 'Showing all resources.';
+            });
+        })();
+    </script>
 </body>
 </html>

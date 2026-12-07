@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis (Period Diff) - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline"><a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a><span class="text-muted">Performance Analysis</span></div>
+            <div class="collapse navbar-collapse show"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li><li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li><li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li><li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li></ul></div>
+        </div>
+    </header>
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+        <h1 class="report-title">Performance Analysis (Period Diff)</h1>
+        <p class="script-path mb-3">reports/performance_analysis.py</p>
+        <h2>Report Objectives</h2>
+        <p>Compares organic performance across two consecutive time periods of equal length to surface rising stars, content decay ("falling stars"), and high-impression, low-CTR opportunities.</p>
+        <ul>
+            <li>Diagnose month-over-month or week-over-week winners and losers at a glance.</li>
+            <li>Prioritise decaying content that requires updating before rankings slip further.</li>
+        </ul>
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls"><div class="row g-3 align-items-end">
+            <div class="col-md-6"><label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label><select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="sc-domain:croner.co.uk"></select></div>
+            <div class="col-md-6"><label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label><input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com"></div>
+        </div></div>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 26%;">Variation / Mode</th><th style="width: 50%;">Command</th><th style="width: 24%;">Notes</th></tr></thead><tbody>
+            <tr><td>Month-on-Month</td><td><div class="cmd-row"><code data-cmd-template="python reports/performance_analysis.py {SITE} --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Compares last complete month against the prior month.</td></tr>
+            <tr><td>Week-on-Week</td><td><div class="cmd-row"><code data-cmd-template="python reports/performance_analysis.py {SITE} --last-7-days"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Compares latest 7 available days against preceding 7 days.</td></tr>
+        </tbody></table></div>
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-ok">Aligned.</span> Exact match to script name with standard <code>-to-</code> date range.</p>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 30%;">Output Set</th><th>Example Output Files (for <code id="activePropertyLabel"></code>)</th></tr></thead><tbody>
+            <tr><td>Standard Output (HTML + CSV)</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/performance-analysis-{SLUG}-2026-11-01-to-2026-11-30.html"></code></li><li><code data-path-template="output/{DIR}/performance-analysis-{SLUG}-2026-11-01-to-2026-11-30.csv"></code></li></ul></td></tr>
+        </tbody></table></div>
+        <h2>How to Read This Report</h2>
+        <p>The report compares a current period against the preceding period of equal length across four analytical sections:</p>
+        <ul>
+            <li><strong>Best and Worst Performing Content:</strong> Pages with the largest positive and negative click deltas between periods.</li>
+            <li><strong>High Impressions, Low CTR Opportunities:</strong> Pages seen frequently in search results that earn few clicks; strong quick-win candidates for rewriting title tags and meta descriptions.</li>
+            <li><strong>Rising Stars:</strong> Pages with minimal visibility in the previous period that are now gaining significant impressions (new articles or refreshed content ranking for new keywords).</li>
+            <li><strong>Falling Stars:</strong> Previously strong performers that suffered a sharp drop in clicks and need urgent investigation for content decay, competition, ranking loss, or technical issues.</li>
+        </ul>
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light"><tr><th style="width: 30%;">Column</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><code>page</code></td><td>URL of the page being analysed.</td></tr>
+                    <tr><td><code>clicks_current</code> / <code>clicks_previous</code></td><td>Total clicks in the current vs previous period.</td></tr>
+                    <tr><td><code>impressions_current</code> / <code>impressions_previous</code></td><td>Total search impressions in the current vs previous period.</td></tr>
+                    <tr><td><code>ctr_current</code> / <code>ctr_previous</code></td><td>Click-Through Rate (<code>clicks / impressions</code>) for each period.</td></tr>
+                    <tr><td><code>position_current</code> / <code>position_previous</code></td><td>Average ranking position in each period (lower is better).</td></tr>
+                    <tr><td><code>clicks_delta</code> / <code>impressions_delta</code> / <code>ctr_delta</code></td><td>Absolute change from previous to current period (<code>current - previous</code>).</td></tr>
+                    <tr><td><code>position_delta</code></td><td>Change in average ranking (<code>position_previous - position_current</code>). Positive numbers indicate a ranking improvement (for example moving from position 10 to 5 gives <code>+5</code>).</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted"><strong>Follow-up checks:</strong> Pair Rising and Falling Stars with <a href="period-comparison-report.html">Period Comparison</a> for query-level deltas, <a href="snapshot-report.html">Snapshot Report</a> for mobile vs desktop splits, and <a href="keyword-cannibalisation-report.html">Keyword Cannibalisation</a> if multiple pages compete for the same term.</p>
+
+        <h2>Example Report Output</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">Performance Analysis Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#performance-analysis" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#performance-analysis" title="Performance Analysis Example" loading="lazy"></iframe>
+        </div>
+        <h2>Related Resources</h2>
+        <ul><li><a href="performance-analysis.md">Performance Analysis Markdown Documentation</a></li></ul>
+    </main>
+    <footer class="mt-auto bg-light border-top py-3"><div class="container text-center text-secondary small"><p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p></div></footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>

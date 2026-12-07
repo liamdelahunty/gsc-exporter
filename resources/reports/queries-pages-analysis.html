@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queries and Pages Analysis - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="report-page-common.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline"><a class="navbar-brand text-primary fw-bold" href="../index.html">GSC Exporter Scripts</a><span class="text-muted">Queries and Pages Analysis</span></div>
+            <div class="collapse navbar-collapse show"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Reports Catalogue</a></li><li class="nav-item"><a class="nav-link" href="../report-output-filenames.html">Output Filenames</a></li><li class="nav-item"><a class="nav-link" href="../common-scenarios.html">Common Scenarios</a></li><li class="nav-item"><a class="nav-link" href="../index.html">Resources</a></li></ul></div>
+        </div>
+    </header>
+    <main class="container pb-5 flex-grow-1">
+        <p class="breadcrumb-links"><a href="index.html">&larr; Back to Reports Catalogue</a> | <a href="../index.html">Resources Index</a></p>
+        <h1 class="report-title">Queries and Pages Analysis</h1>
+        <p class="script-path mb-3">reports/queries_pages_analysis.py</p>
+        <h2>Report Objectives</h2>
+        <p>Extends standard search metrics (clicks, impressions, CTR, position) with unique query counts and unique active page counts over a single period or multi-month lookback.</p>
+        <ul>
+            <li>Determine whether traffic growth comes from ranking for a wider keyword footprint or stronger rankings on existing queries.</li>
+            <li>Monitor indexation breadth by tracking active page counts month by month.</li>
+        </ul>
+        <h2>How to Run via Command Line</h2>
+        <div class="domain-controls"><div class="row g-3 align-items-end">
+            <div class="col-md-6"><label for="propertySelect" class="form-label small fw-semibold mb-1">Select configured property (from <code>config/properties.json</code>)</label><select id="propertySelect" class="form-select form-select-sm font-monospace" data-default="sc-domain:accountancydaily.co"></select></div>
+            <div class="col-md-6"><label for="propertyOverride" class="form-label small fw-semibold mb-1">Or override with a custom property / domain</label><input type="text" id="propertyOverride" class="form-control form-control-sm font-monospace" placeholder="e.g. sc-domain:example.com"></div>
+        </div></div>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 26%;">Variation / Mode</th><th style="width: 50%;">Command</th><th style="width: 24%;">Notes</th></tr></thead><tbody>
+            <tr><td>Single Period</td><td><div class="cmd-row"><code data-cmd-template="python reports/queries_pages_analysis.py {SITE} --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Single-row summary for the target window.</td></tr>
+            <tr><td>Multi-Month Trend</td><td><div class="cmd-row"><code data-cmd-template="python reports/queries_pages_analysis.py {SITE} --months 12"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td><td>Month-by-month unique query and page footprint.</td></tr>
+        </tbody></table></div>
+        <h2>Variations and Output Filenames</h2>
+        <p class="small text-muted mb-2">Alignment note: <span class="align-minor">Minor variance.</span> Uses only the single end date (<code>-{end_date}</code>), so single-period and <code>--months</code> runs ending on the same day write to the same filename.</p>
+        <div class="table-responsive"><table class="table table-bordered align-top"><thead class="table-light"><tr><th style="width: 30%;">Output Set</th><th>Example Output Files (for <code id="activePropertyLabel"></code>)</th></tr></thead><tbody>
+            <tr><td>Standard Output (HTML + CSV)</td><td><ul class="file-list"><li><code data-path-template="output/{DIR}/queries-pages-analysis-{SLUG}-2026-11-30.html"></code></li><li><code data-path-template="output/{DIR}/queries-pages-analysis-{SLUG}-2026-11-30.csv"></code></li></ul></td></tr>
+        </tbody></table></div>
+        <h2>How to Read This Report</h2>
+        <p>Builds on Key Performance Metrics by adding unique query and unique page counts to measure the breadth of your site's organic visibility.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered align-top">
+                <thead class="table-light"><tr><th style="width: 24%;">Column</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><code>period</code> / <code>month</code></td><td>Date range (single-period mode) or calendar month (<code>--months</code> mode).</td></tr>
+                    <tr><td><code>clicks</code> / <code>impressions</code> / <code>ctr</code> / <code>position</code></td><td>Core organic Google Search totals and averages for the period.</td></tr>
+                    <tr><td><code>queries</code></td><td>Count of unique search queries your site appeared for, indicating keyword reach.</td></tr>
+                    <tr><td><code>pages</code></td><td>Count of unique URLs from your site that appeared in search results, indicating content visibility.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <ul>
+            <li><strong>Keyword Reach vs Content Visibility:</strong> Check whether click growth correlates with ranking for more unique queries, having more pages indexed and visible, or stronger rankings on existing URLs.</li>
+            <li><strong>API Row-Cap Note:</strong> Unique query and page counts can be capped at 5,000 per month depending on API pagination limits; if a row hits the cap, the true figure may be higher.</li>
+        </ul>
+
+        <h2>Example Report Output</h2>
+        <div class="example-frame-wrap">
+            <h3 class="example-heading">Queries and Pages Analysis Example</h3>
+            <p class="small mb-2"><a href="examples/viewer.html#queries-pages-analysis" target="_blank">Open full example in new tab</a></p>
+            <iframe class="example-frame" src="examples/viewer.html#queries-pages-analysis" title="Queries and Pages Analysis Example" loading="lazy"></iframe>
+        </div>
+        <h2>Related Resources</h2>
+        <ul><li><a href="queries-pages-analysis.md">Queries and Pages Analysis Markdown Documentation</a></li></ul>
+    </main>
+    <footer class="mt-auto bg-light border-top py-3"><div class="container text-center text-secondary small"><p class="mb-0"><a href="index.html">Reports Catalogue</a> | <a href="../report-output-filenames.html">Output Filenames</a> | <a href="../index.html">Resources</a></p></div></footer>
+    <script src="report-page-common.js"></script>
+</body>
+</html>
