@@ -157,6 +157,21 @@
             html += `</tbody></table></div>`;
         }
 
+        if (spec.notes) {
+            html += `<section class="card mt-4 border-secondary-subtle"><div class="card-header bg-light"><h2 class="h6 mb-0">${esc(spec.notes.title)}</h2></div><div class="card-body small text-secondary">`;
+            if (spec.notes.intro) {
+                html += `<p class="mb-2">${esc(spec.notes.intro)}</p>`;
+            }
+            if (spec.notes.items && spec.notes.items.length) {
+                html += `<ul class="mb-0">`;
+                spec.notes.items.forEach(item => {
+                    html += `<li><strong>${esc(item.label)}:</strong> ${esc(item.text)}</li>`;
+                });
+                html += `</ul>`;
+            }
+            html += `</div></section>`;
+        }
+
         html += `<footer class="text-center text-muted small border-top pt-3 mt-4">Example report output generated for GSC Exporter documentation.</footer>`;
         root.innerHTML = html;
 

@@ -76,7 +76,7 @@
                     <tr>
                         <td>Custom Site List</td>
                         <td><div class="cmd-row"><code data-cmd-template="python reports/monthly_summary_report.py --sites-file site-lists/core.txt --last-month"></code><button type="button" class="btn btn-outline-secondary copy-btn">Copy</button></div></td>
-                        <td>Ignores blank lines and lines starting with <code>#</code>.</td>
+                        <td>Plain text file with one URL per line (ignores blank lines and <code>#</code> comments). Does not read <code>config/properties.json</code> directly.</td>
                     </tr>
                 </tbody>
             </table>
@@ -122,17 +122,25 @@
                 <thead class="table-light"><tr><th style="width: 24%;">Column</th><th>Definition</th></tr></thead>
                 <tbody>
                     <tr><td><code>Property</code></td><td>The canonical GSC property URL (for example <code>sc-domain:example.com</code> or <code>https://www.example.com/</code>).</td></tr>
-                    <tr><td><code>Clicks</code></td><td>Total volume of clicks from Google Search results to the property.</td></tr>
-                    <tr><td><code>Impressions</code></td><td>Total organic search appearances across all queries and pages.</td></tr>
-                    <tr><td><code>CTR</code></td><td>Click-Through Rate (<code>Clicks / Impressions</code>).</td></tr>
+                    <tr><td><code>Total Clicks</code></td><td>Total volume of clicks from Google Web Search results to the property (fetched at the property level with no dimensions).</td></tr>
+                    <tr><td><code>Impressions</code></td><td>Total organic Web Search appearances across all queries and pages (including anonymised queries).</td></tr>
+                    <tr><td><code>CTR</code></td><td>Click-Through Rate (<code>Total Clicks / Impressions</code>).</td></tr>
                     <tr><td><code>Avg. Position</code></td><td>Average ranking position across organic impressions. Lower numbers are better.</td></tr>
-                    <tr><td><code># Queries</code></td><td>Number of unique search queries that generated impressions (<code>['query']</code> dimension).</td></tr>
-                    <tr><td><code># Pages</code></td><td>Number of unique landing URLs that received search visibility (<code>['page']</code> dimension).</td></tr>
+                    <tr><td><code># Queries</code></td><td>Number of unique visible (non-anonymised) search queries that generated impressions (fetched via the single <code>['query']</code> dimension).</td></tr>
+                    <tr><td><code># Pages</code></td><td>Number of unique landing URLs that received Web Search visibility (fetched via the single <code>['page']</code> dimension, avoiding query privacy filtering).</td></tr>
                 </tbody>
             </table>
         </div>
+
+        <h3>Data Accuracy and Methodology</h3>
+        <p>The generated HTML report includes an accuracy note at the bottom of the page. When comparing figures with other reports, bear the following in mind:</p>
         <ul>
-            <li><strong>Truncated Data Warning (<code>*</code>):</strong> An asterisk next to <code># Queries</code> or <code># Pages</code> indicates the count may be incomplete because the property hit GSC API export limits; the true unique count may be higher.</li>
+            <li><strong>Separate API Queries for Higher Accuracy:</strong> Headline totals (<code>Total Clicks</code>, <code>Impressions</code>, <code>CTR</code>, <code>Avg. Position</code>) come from a dimensionless property-level request, while <code># Queries</code> and <code># Pages</code> are fetched via separate single-dimension requests (<code>['query']</code> and <code>['page']</code>).</li>
+            <li><strong>Why <code># Pages</code> Is Often Higher Than Other Reports:</strong> Reports that query the combined <code>['query', 'page']</code> dimensions (such as <code>page_level_report.py</code> or <code>queries_pages_analysis.py</code>) apply Google's query privacy threshold across the whole dataset, dropping pages whose traffic came solely from anonymised queries. Fetching <code>['page']</code> independently preserves those pages for a more complete count.</li>
+            <li><strong>Anonymised Query Filtering:</strong> Even when fetching <code>['query']</code> on its own, Google omits very rare or sensitive queries for privacy reasons. <code># Queries</code> reflects visible (non-anonymised) queries, whereas <code>Total Clicks</code> and <code>Impressions</code> include anonymised traffic.</li>
+            <li><strong>Web Search Scope Only:</strong> All figures default to standard Google Web Search (<code>search_type='web'</code>) and exclude Discover, Google News, Image, and Video traffic.</li>
+            <li><strong>GSC API Row Limits:</strong> Although this report paginates without a script-level row cap, Google's Search Analytics API can cap rows returned for a single month on very large properties (commonly around 50,000 rows per request), which may understate <code># Queries</code> or <code># Pages</code> on high-volume sites.</li>
+            <li><strong>Shared Cache Caveat:</strong> Local cache keys do not include <code>max_rows</code>. If a capped migration report previously cached a truncated <code>['page']</code> file for the same property and month, warm the cache first with <code>utilities/cache_warmer.py</code> (uncapped for single dimensions) to refresh full counts.</li>
             <li><strong>Hierarchical Sorting (Account-Wide Mode):</strong> Multi-site tables sort by root domain, placing Domain properties (<code>sc-domain:</code>) first, followed by primary <code>www.</code> properties and subdomains, ordered by clicks descending.</li>
             <li><strong>Recommended Account-Wide Workflow:</strong> Warm local cache first with <code>python utilities/cache_warmer.py --file site-lists/sites.txt</code> to avoid repeated API latency when fetching <code># Queries</code> and <code># Pages</code> footprints across many properties.</li>
             <li><strong>Authentication Tip:</strong> If OAuth tokens expire during account-wide runs, delete <code>config/token.json</code> and re-run to re-authorise.</li>

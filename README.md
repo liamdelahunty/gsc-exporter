@@ -34,6 +34,7 @@ All reports in the `reports/` directory support a standardised set of arguments:
 | `page_level_report.py` | Page-centric view with unique query counts and core performance metrics. |
 | `gsc_pages_queries.py` | Interactive "drill-down" report exploring the relationship between pages and queries. |
 | `key_performance_metrics.py` | High-level overview of site health on a monthly (16-month) or weekly (default 4 weeks) basis. |
+| `monthly_summary_report.py` | Single-property, curated-list, or account-wide monthly scorecard of Total Clicks, Impressions, CTR, Avg. Position, `# Queries`, and `# Pages`, with data accuracy notes. |
 | `query_position_analysis.py` | Tracks ranking distribution over 16 months with trend charts. |
 | `snapshot_report.py` | Detailed single-period overview including device and country breakdowns. |
 | `keyword_cannibalisation_report.py` | Identifies queries where multiple pages are competing in search results. |
@@ -162,4 +163,8 @@ By default, the application looks for `config/branding.json`. You can override t
 - **Command Line**: Pass the `--branding-config <path>` flag to any report script.
 
 For detailed guides and scenario analysis, see the `resources/` directory or view the [Index](resources/index.html).
+
+## Contributing and Git Workflow
+
+For step-by-step instructions covering both contributors (syncing forks, branching, opening pull requests, and post-merge clean-up) and the project owner (reviewing and merging into upstream), see the [Git Workflow and Pull Requests Guide](resources/git-workflow-and-pull-requests-guide.html).
 

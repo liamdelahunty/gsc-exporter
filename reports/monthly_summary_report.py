@@ -69,7 +69,47 @@ def create_summary_report_html(df, report_title, date_range_str, site_url=None):
     if '# Pages' in report_df.columns: cols.append('# Pages')
     report_df = report_df[cols]
 
-    table_html = report_df.to_html(classes="table table-striped table-hover", index=False, border=0)
+    table_html = report_df.to_html(
+        classes="table table-striped table-hover summary-table",
+        index=False,
+        border=0
+    ).replace('<tr style="text-align: right;">', '<tr>')
+
+    table_styles_html = """
+    <style>
+        .summary-table th,
+        .summary-table td {
+            text-align: left;
+        }
+        .summary-table th:nth-child(n+2),
+        .summary-table td:nth-child(n+2) {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+    """
+
+    accuracy_notes_html = """
+    <section class="card mt-4 border-secondary-subtle">
+        <div class="card-header bg-light">
+            <h2 class="h6 mb-0">About These Figures: Data Accuracy and Methodology</h2>
+        </div>
+        <div class="card-body small text-secondary">
+            <p class="mb-2">To maximise accuracy within Google Search Console (GSC) API limits, this report retrieves each metric group using separate API requests rather than a single combined query:</p>
+            <ul class="mb-2">
+                <li><strong>Total Clicks, Impressions, CTR, and Avg. Position:</strong> Fetched with no dimensions (property-level totals). These represent unfiltered Google Web Search totals and include clicks and impressions from anonymised queries.</li>
+                <li><strong># Queries and # Pages:</strong> Fetched independently using single-dimension requests (<code>['query']</code> and <code>['page']</code>). Because <code># Pages</code> is fetched without the <code>query</code> dimension, it avoids GSC query privacy filtering and typically reports a higher, more complete page count than reports that combine <code>['query', 'page']</code> (such as the Page-Level Report or Queries and Pages Analysis).</li>
+            </ul>
+            <p class="mb-2"><strong>Known limitations to bear in mind:</strong></p>
+            <ul class="mb-0">
+                <li><strong>Anonymised queries:</strong> Google Search Console omits very rare or sensitive queries from API responses for privacy reasons. As a result, <code># Queries</code> reflects the count of visible (non-anonymised) queries rather than every query searched.</li>
+                <li><strong>Web search scope:</strong> Figures cover standard Google Web Search only (<code>search_type='web'</code>) and exclude Discover, Google News, Image, and Video traffic.</li>
+                <li><strong>API row limits:</strong> Although this report paginates without an artificial row cap, Google's Search Analytics API can cap rows returned for a single month on very large properties (commonly around 50,000 rows per request), which may understate <code># Queries</code> or <code># Pages</code> on high-volume sites.</li>
+                <li><strong>Shared local cache:</strong> Cached responses are shared across reports. If a capped migration report previously cached a truncated <code>['page']</code> file for the same property and month, warm the cache with <code>utilities/cache_warmer.py</code> (uncapped for single dimensions) to refresh full counts.</li>
+            </ul>
+        </div>
+    </section>
+    """
 
     template_loader = FileSystemLoader('resources')
     env = Environment(loader=template_loader)
@@ -80,7 +120,7 @@ def create_summary_report_html(df, report_title, date_range_str, site_url=None):
         report_name=report_title,
         domain_name=site_url if site_url else "Account Summary", # Use site_url if available, else "Account Summary"
         date_range=date_range_str,
-        main_content=f'<div class="table-responsive">{table_html}</div>'
+        main_content=f'{table_styles_html}<div class="table-responsive">{table_html}</div>{accuracy_notes_html}'
     )
 
     return html_output

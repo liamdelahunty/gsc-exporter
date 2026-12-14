@@ -129,6 +129,26 @@ A macro-level dashboard tracking site health and organic visibility over monthly
 ### 3. Historical Trajectory
 * Assess whether SEO strategies are yielding compound growth or if site-wide visibility is in decline.""",
 
+    "monthly_summary_report": """## How to Interpret the Monthly Summary Report
+
+### 1. Core Metrics
+* **Property**: The canonical GSC property URL (sorted by root domain with `sc-domain:` first, then `www.`, then subdomains, ordered by clicks descending).
+* **Total Clicks**: Unfiltered total clicks from Google Web Search results to the property.
+* **Impressions**: Unfiltered total Web Search impressions across all queries and pages.
+* **CTR (Click-Through Rate)**: The percentage of impressions that resulted in a click (`Total Clicks / Impressions`).
+* **Avg. Position**: Average ranking position across organic impressions. Lower numbers (closer to 1) are better.
+* **# Queries**: Count of unique visible (non-anonymised) queries that generated impressions.
+* **# Pages**: Count of unique landing URLs that received Web Search visibility.
+
+### 2. Data Accuracy and Methodology
+To maximise accuracy within Google Search Console API limits, this report fetches headline totals (`[]`), unique queries (`['query']`), and unique pages (`['page']`) via three separate API requests. An explanatory summary of these points is also printed at the bottom of every generated HTML report:
+
+* **Why `# Pages` is typically higher than in other reports**: Reports that pull combined `['query', 'page']` dimensions (such as `page_level_report.py` or `queries_pages_analysis.py`) trigger Google's query privacy threshold across the whole dataset, dropping pages whose traffic came solely from anonymised queries. Fetching `['page']` independently avoids this filtering and gives a more complete page count.
+* **Anonymised queries**: Even with `['query']` fetched separately, Google omits very rare or sensitive queries for privacy reasons. `# Queries` reflects visible (non-anonymised) queries, whereas `Total Clicks` and `Impressions` (fetched without dimensions) include anonymised traffic.
+* **Web search scope**: Figures cover standard Google Web Search (`search_type='web'`) only and exclude Discover, Google News, Image, and Video traffic.
+* **API row limits**: Although the script paginates without an artificial row cap, Google's Search Analytics API can cap rows returned for a single month on very large properties (commonly around 50,000 rows per request), which may understate `# Queries` or `# Pages` on high-volume sites.
+* **Shared local cache**: Cache keys in `core/cache.py` do not include `max_rows`. If a capped migration report previously cached a truncated `['page']` file for the same property and month, warm the cache with `utilities/cache_warmer.py` (which leaves single-dimension fetches uncapped) to refresh full counts.""",
+
     "query_position_analysis": """## How to Interpret the Query Position Analysis Report
 
 Tracks how your keywords are distributed across different ranking groups over time.

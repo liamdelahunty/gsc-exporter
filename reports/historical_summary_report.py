@@ -34,7 +34,25 @@ def create_historical_report(df, report_title, site_url):
     final_columns = ['Month', 'Total Clicks', 'Impressions', 'CTR', 'Avg. Position', '# Queries', '# Pages']
     report_df = report_df[final_columns]
     
-    table_html = report_df.to_html(classes="table table-striped table-hover", index=False, border=0)
+    table_html = report_df.to_html(
+        classes="table table-striped table-hover summary-table",
+        index=False,
+        border=0
+    ).replace('<tr style="text-align: right;">', '<tr>')
+
+    table_styles_html = """
+    <style>
+        .summary-table th,
+        .summary-table td {
+            text-align: left;
+        }
+        .summary-table th:nth-child(n+2),
+        .summary-table td:nth-child(n+2) {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+    """
 
     # --- Chart Generation ---
     chart_labels = json.dumps(df['month'].tolist())
@@ -128,7 +146,7 @@ def create_historical_report(df, report_title, site_url):
         report_name=report_title,
         domain_name=site_url,
         date_range="Historical Trend",
-        main_content=chart_html_content + f'<div class="table-responsive mt-4">{table_html}</div>'
+        main_content=table_styles_html + chart_html_content + f'<div class="table-responsive mt-4">{table_html}</div>'
     )
     
     return html_output

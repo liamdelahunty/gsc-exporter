@@ -430,6 +430,10 @@ def test_monthly_summary_report_account_wide(mock_service, mocker):
     with open(html_path, 'r', encoding='utf-8') as f:
         html = f.read()
     assert 'GSC Monthly Summary' in html
+    assert 'About These Figures: Data Accuracy and Methodology' in html
+    assert 'Anonymised queries' in html
+    assert 'summary-table' in html
+    assert '<tr style="text-align: right;">' not in html
 
 def test_monthly_summary_report_single_site(mock_service, mocker):
     mock_summary_df = pd.DataFrame([{
@@ -463,6 +467,21 @@ def test_monthly_summary_report_single_site(mock_service, mocker):
     with open(html_path, 'r', encoding='utf-8') as f:
         html = f.read()
     assert 'GSC Monthly Summary for https://www.example.co.uk/' in html
+    assert 'About These Figures: Data Accuracy and Methodology' in html
+    assert 'summary-table' in html
+    assert '<tr style="text-align: right;">' not in html
+
+def test_historical_summary_report_table_alignment():
+    from reports.historical_summary_report import create_historical_report
+
+    df = pd.DataFrame([
+        {'month': '2026-08', 'clicks': 1000, 'impressions': 20000, 'ctr': 0.05, 'position': 9.1, 'queries': 400, 'pages': 50},
+        {'month': '2026-09', 'clicks': 1200, 'impressions': 24000, 'ctr': 0.05, 'position': 8.4, 'queries': 450, 'pages': 55},
+    ])
+    html = create_historical_report(df, 'Historical Performance Trend for sc-domain:example.com', 'sc-domain:example.com')
+    assert 'summary-table' in html
+    assert '<tr style="text-align: right;">' not in html
+    assert '.summary-table th:nth-child(n+2)' in html
 
 def test_key_performance_metrics_monthly(mock_service, mocker):
     daily_mock_data = {

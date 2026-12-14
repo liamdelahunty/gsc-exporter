@@ -69,10 +69,6 @@ https://www.hr-inform.co.uk/
 sc-domain:hr-inform.ie
 https://www.hr-inform.ie/
 
-# myviptaxteam.com
-sc-domain:myviptaxteam.com
-https://www.myviptaxteam.com/
-
 # safety-inform.co.uk
 sc-domain:safety-inform.co.uk
 

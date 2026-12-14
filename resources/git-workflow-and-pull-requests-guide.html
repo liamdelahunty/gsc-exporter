@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Workflow and Pull Requests Guide - GSC Exporter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html { height: 100%; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #212529; }
+        h2 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #dee2e6; padding-bottom: 0.35rem; color: #1e3a8a; }
+        h3 { font-size: 1rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #212529; }
+        table { font-size: 0.9rem; }
+        table a { text-decoration: none; font-weight: 500; }
+        table a:hover { text-decoration: underline; }
+        code { font-size: 0.84rem; color: #212529; background-color: #f8f9fa; padding: 0.1rem 0.25rem; border-radius: 2px; }
+        pre { margin: 0; padding: 0.85rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; font-size: 0.84rem; white-space: pre-wrap; word-break: break-word; color: #212529; }
+        pre code { background: transparent; padding: 0; }
+        .code-wrap { margin-bottom: 1rem; }
+        .code-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; font-size: 0.85rem; color: #495057; }
+        .jump-links { font-size: 0.9rem; }
+        .jump-links a { text-decoration: none; }
+        .jump-links a:hover { text-decoration: underline; }
+        .note-box { border-left: 3px solid #1e3a8a; background-color: #f8f9fa; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.9rem; }
+        .warning-box { border-left: 3px solid #b45309; background-color: #fffbeb; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.9rem; }
+        .copy-btn { font-size: 0.78rem; padding: 0.15rem 0.55rem; }
+        .status-recommended { color: #166534; font-weight: 600; }
+        .status-caution { color: #92400e; font-weight: 600; }
+        .status-avoid { color: #991b1b; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="d-flex align-items-baseline">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">GSC Exporter Scripts</a>
+                <span class="text-muted">Git Workflow &amp; Pull Requests</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="reports/index.html">All Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report-output-filenames.html">Output Filenames</a></li>
+                    <li class="nav-item"><a class="nav-link" href="common-scenarios.html">Common Scenarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pb-5 flex-grow-1">
+
+        <p class="small mb-2"><a href="index.html" class="text-decoration-none">&larr; Back to Resources Index</a> | <a href="cloud-shell-automation-guide.html" class="text-decoration-none">Cloud Shell Automation Guide</a></p>
+        <h1 class="h2 mb-2">Git Workflow and Pull Requests Guide</h1>
+        <p class="text-muted mb-3">
+            End-to-end guide for contributing changes from a forked repository, reviewing and merging pull requests as the project owner (upstream), and keeping contributor forks and Google Cloud Shell workspaces cleanly synchronised with <code>upstream/main</code>.
+        </p>
+
+        <p class="jump-links mb-4">
+            <strong>Jump to:</strong>
+            <a href="#roles">1. Repository Roles</a> |
+            <a href="#contributor-pr">2. Contributor: Fork to PR</a> |
+            <a href="#owner-merge">3. Project Owner: Reviewing &amp; Merging</a> |
+            <a href="#post-merge-sync">4. Contributor: Post-Merge Sync &amp; Clean-Up</a> |
+            <a href="#cheat-sheet">5. Quick Reference</a>
+        </p>
+
+        <!-- SECTION 1: REPOSITORY ROLES -->
+        <section id="roles">
+            <h2>1. Repository Roles and Remotes</h2>
+            <p class="small text-muted mb-2">
+                All repositories use <code>main</code> as the default branch. When working across a personal fork and the primary repository (including in Google Cloud Shell), keep the two Git remotes clearly separated:
+            </p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 18%;">Remote Name</th>
+                            <th style="width: 34%;">Repository</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>upstream</code></td>
+                            <td><code>https://github.com/liamdelahunty/gsc-exporter.git</code></td>
+                            <td>Primary project repository (source of truth). Pull requests are opened against <code>upstream/main</code> and reviewed by the project owner.</td>
+                        </tr>
+                        <tr>
+                            <td><code>origin</code></td>
+                            <td><code>https://github.com/&lt;your-username&gt;/gsc-exporter.git</code></td>
+                            <td>Contributor's personal fork on GitHub (for example, <code>liamvictor/gsc-exporter</code>). Push feature work here before raising a Pull Request.</td>
+                        </tr>
+                        <tr>
+                            <td>Local / Cloud Shell</td>
+                            <td><code>~/projects/gsc-exporter</code> (or local clone)</td>
+                            <td>Your working directory where code is edited, tested, committed, and synced with both <code>origin</code> and <code>upstream</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CONTRIBUTOR WORKFLOW -->
+        <section id="contributor-pr">
+            <h2>2. Contributor Workflow: Forking, Developing, and Opening a Pull Request</h2>
+
+            <h3>Step 0: Configure the Upstream Remote (One-Time Setup)</h3>
+            <p class="small text-muted mb-2">After cloning your fork locally or in Google Cloud Shell, register the primary repository as <code>upstream</code> and verify both remotes:</p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Add upstream remote and inspect configuration</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-setup-upstream', this)">Copy</button>
+                </div>
+                <pre id="cmd-setup-upstream">git remote add upstream https://github.com/liamdelahunty/gsc-exporter.git
+git remote -v</pre>
+            </div>
+
+            <h3>Step 1: Start from an Up-to-Date <code>main</code> Branch</h3>
+            <p class="small text-muted mb-2">Before starting new work (or before running scripts in Cloud Shell), fetch the latest upstream commits so your changes start cleanly from the tip of <code>upstream/main</code>:</p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Sync local main with upstream before starting work</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-start-fresh', this)">Copy</button>
+                </div>
+                <pre id="cmd-start-fresh">git checkout main
+git fetch upstream
+git merge --ff-only upstream/main
+git push origin main</pre>
+            </div>
+
+            <h3>Step 2: Create a Branch, Develop, and Test</h3>
+            <p class="small text-muted mb-2">Creating a short-lived feature branch for each piece of work keeps your fork's <code>main</code> branch untouched and avoids force-pushing after a squash merge. Use lowercase hyphenated names where practical:</p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Create a feature branch, run tests, and commit</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-develop-branch', this)">Copy</button>
+                </div>
+                <pre id="cmd-develop-branch">git checkout -b my-feature-name
+
+# After making changes, inspect modified and untracked files
+git status
+
+# Run automated tests before committing
+pytest
+
+# Stage and commit with a clear, descriptive message
+git add &lt;files&gt;
+git commit -m "Describe the change clearly"</pre>
+            </div>
+            <div class="note-box">
+                <strong>Working directly on <code>main</code>?</strong> If you committed directly on your fork's <code>main</code> branch instead of a feature branch, you can still open a Pull Request from <code>origin/main</code>. Just follow <strong>Scenario A</strong> in Section 4 after the PR is merged to realign <code>main</code> cleanly.
+            </div>
+
+            <h3>Step 3: Push to Your Fork and Open a Pull Request</h3>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Push your branch (or main) to origin</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-push-fork', this)">Copy</button>
+                </div>
+                <pre id="cmd-push-fork"># If using a feature branch (recommended)
+git push -u origin my-feature-name
+
+# Or, if working directly on your fork's main branch
+git push origin main</pre>
+            </div>
+            <ol class="small">
+                <li>Open your fork on GitHub (for example, <a href="https://github.com/liamvictor/gsc-exporter" target="_blank">github.com/liamvictor/gsc-exporter</a>).</li>
+                <li>Click <strong>Compare &amp; pull request</strong> (for a newly pushed branch) or <strong>Contribute &gt; Open pull request</strong> (for commits on <code>main</code>).</li>
+                <li>Confirm the base repository is <code>liamdelahunty/gsc-exporter</code> (base: <code>main</code>) and the head repository is your fork and branch.</li>
+                <li>Write a concise title and structured description covering:
+                    <ul>
+                        <li><strong>Summary:</strong> what changed and why.</li>
+                        <li><strong>Key changes:</strong> grouped list of new scripts, utilities, or documentation updates.</li>
+                        <li><strong>Testing &amp; verification:</strong> exact <code>pytest</code> or validation commands run and their results.</li>
+                    </ul>
+                </li>
+                <li>Click <strong>Create pull request</strong>.</li>
+            </ol>
+        </section>
+
+        <!-- SECTION 3: PROJECT OWNER (UPSTREAM) WORKFLOW -->
+        <section id="owner-merge">
+            <h2>3. Project Owner (Upstream) Workflow: Reviewing and Merging Pull Requests</h2>
+            <p class="small text-muted mb-2">
+                Follow these steps when signed in as the primary repository owner (<code>liamdelahunty</code>) to review and accept a contributor's Pull Request safely.
+            </p>
+
+            <h3>Step 1: Review the Pull Request on GitHub</h3>
+            <ol class="small">
+                <li>Navigate to the <strong>Pull requests</strong> tab in <a href="https://github.com/liamdelahunty/gsc-exporter/pulls" target="_blank">liamdelahunty/gsc-exporter</a> and open the incoming PR.</li>
+                <li>Inspect the <strong>Commits</strong> tab to understand the history and verify no unintended temporary files, credentials (<code>config/token.json</code>, <code>config/client_secret.json</code>), or cached outputs are included.</li>
+                <li>Inspect the <strong>Files changed</strong> tab for code quality, British English conventions, and adherence to project CLI/naming standards.</li>
+                <li>Check the mergeability box at the bottom of the <strong>Conversation</strong> tab to confirm GitHub reports <em>"This branch has no conflicts with the base branch"</em>.</li>
+            </ol>
+
+            <h3>Optional: Test the PR Locally Before Merging</h3>
+            <p class="small text-muted mb-2">For larger code changes, fetch and test the PR branch locally before clicking merge:</p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Fetch and test PR #&lt;number&gt; locally without merging</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-owner-test-pr', this)">Copy</button>
+                </div>
+                <pre id="cmd-owner-test-pr"># Fetch the pull request into a temporary local branch (replace 34 with the PR number)
+git fetch origin pull/34/head:pr-34
+git checkout pr-34
+
+# Run the test suite
+pytest
+
+# Switch back to main and delete the temporary review branch when finished
+git checkout main
+git branch -D pr-34</pre>
+            </div>
+
+            <h3>Step 2: Choose the Right Merge Strategy</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 24%;">GitHub Merge Option</th>
+                            <th style="width: 18%;">Status</th>
+                            <th>When to Use and Effect on History</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Squash and merge</strong></td>
+                            <td><span class="status-recommended">Recommended Default</span></td>
+                            <td>Combines all PR commits into a single, descriptive commit on <code>upstream/main</code>. Keeps main history tidy and linear. Ideal for multi-commit features and iterative fixes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rebase and merge</strong></td>
+                            <td><span class="status-caution">Use Selectively</span></td>
+                            <td>Replays each individual commit linearly onto <code>upstream/main</code> without a merge commit. Good when the PR already consists of a few distinct, well-crafted commits you want preserved separately.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Create a merge commit</strong></td>
+                            <td><span class="status-avoid">Avoid</span></td>
+                            <td>Creates a two-parent merge bubble in commit history, making <code>git log</code> harder to read and complicating future rebases for contributors.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Step 3: Confirm the Merge and Update Owner's Local Clone</h3>
+            <ol class="small">
+                <li>Select <strong>Squash and merge</strong> from the merge button dropdown.</li>
+                <li>Verify the final commit title (GitHub appends the PR number automatically, e.g. <code>(#34)</code>) and tidy the commit description if needed.</li>
+                <li>Click <strong>Confirm squash and merge</strong>.</li>
+                <li>If the PR came from a branch inside <code>liamdelahunty/gsc-exporter</code> (rather than a fork), click <strong>Delete branch</strong> on GitHub.</li>
+                <li>Update any local clones owned by <code>liamdelahunty</code>:</li>
+            </ol>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Pull the newly merged changes into the owner's local clone</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-owner-pull', this)">Copy</button>
+                </div>
+                <pre id="cmd-owner-pull">git checkout main
+git pull --ff-only origin main</pre>
+            </div>
+        </section>
+
+        <!-- SECTION 4: POST-MERGE SYNC AND CLEAN-UP -->
+        <section id="post-merge-sync">
+            <h2>4. Contributor Workflow: Post-Merge Sync and Clean-Up</h2>
+            <p class="small text-muted mb-2">
+                Once the project owner merges your Pull Request, sync your local machine (and Google Cloud Shell workspace) as well as your GitHub fork so <code>main</code>, <code>origin/main</code>, and <code>upstream/main</code> point to the exact same commit.
+            </p>
+
+            <h3>Scenario A: Your PR Was Opened from <code>origin/main</code> and Squash-Merged</h3>
+            <p class="small text-muted mb-2">
+                Because <strong>Squash and merge</strong> creates one new commit SHA on <code>upstream/main</code>, your fork's old commits now have different SHAs even though their content is identical. If <strong>all</strong> of your local commits were included in the merged PR, reset cleanly to <code>upstream/main</code>:
+            </p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Hard-align local main and fork origin/main after a squash merge</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-post-squash-reset', this)">Copy</button>
+                </div>
+                <pre id="cmd-post-squash-reset"># 1. Confirm you have no uncommitted edits you want to keep
+git status
+
+# 2. Fetch the merged upstream commit and align local main exactly
+git fetch upstream
+git checkout main
+git reset --hard upstream/main
+
+# 3. Update your GitHub fork safely (safer than --force)
+git push origin main --force-with-lease</pre>
+            </div>
+            <div class="warning-box">
+                <strong>Have extra unmerged local commits?</strong> Do <strong>not</strong> run <code>git reset --hard</code> if you made new local commits after opening the PR. Instead, replay only your unmerged work on top of <code>upstream/main</code> using rebase:
+                <div class="code-wrap mt-2 mb-0">
+                    <div class="code-header">
+                        <span>Rebase unmerged local commits onto upstream/main</span>
+                        <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-post-squash-rebase', this)">Copy</button>
+                    </div>
+                    <pre id="cmd-post-squash-rebase">git fetch upstream
+git rebase upstream/main
+git push origin main --force-with-lease</pre>
+                </div>
+            </div>
+
+            <h3>Scenario B: Your PR Was Opened from a Feature Branch (Cleanest Workflow)</h3>
+            <p class="small text-muted mb-2">
+                If you kept your fork's <code>main</code> branch untouched and submitted your PR from a feature branch, syncing requires no reset and no force-push:
+            </p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Fast-forward main and delete the merged feature branch</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-post-branch-sync', this)">Copy</button>
+                </div>
+                <pre id="cmd-post-branch-sync"># 1. Fast-forward main to match upstream/main
+git checkout main
+git fetch upstream
+git merge --ff-only upstream/main
+git push origin main
+
+# 2. Delete the local and remote feature branch
+# Use -d for normal/rebased merges, or -D if upstream used Squash and Merge
+git branch -D my-feature-name
+git push origin --delete my-feature-name</pre>
+            </div>
+
+            <h3>Scenario C: Quick Sync via GitHub Web UI</h3>
+            <ol class="small">
+                <li>Go to your fork on GitHub (for example, <a href="https://github.com/liamvictor/gsc-exporter" target="_blank">github.com/liamvictor/gsc-exporter</a>).</li>
+                <li>Open the <strong>Sync fork</strong> dropdown menu.</li>
+                <li>If your fork is simply behind <code>upstream/main</code>, click <strong>Update branch</strong> (fast-forward).</li>
+                <li>If your fork shows both <em>ahead and behind</em> immediately after a squash merge (and you have no extra unmerged commits on GitHub), choose <strong>Discard commits</strong> so GitHub resets <code>origin/main</code> cleanly to <code>upstream/main</code> without creating a merge commit.</li>
+                <li>Then bring your local clone or Cloud Shell workspace into line with <code>git fetch origin &amp;&amp; git reset --hard origin/main</code> (or <code>git pull --ff-only</code> if fast-forwardable).</li>
+            </ol>
+
+            <h3>Step 4: Clean Up Stale Branches, Temporary Files, and Verify Alignment</h3>
+            <p class="small text-muted mb-2">
+                Keep your Cloud Shell or local repository tidy by removing temporary files (such as draft PR notes or scratch HTML files), pruning deleted remote branches, and confirming all three refs align:
+            </p>
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span>Prune stale refs and verify clean alignment</span>
+                    <button type="button" class="btn btn-outline-secondary copy-btn" onclick="copyBlock('cmd-cleanup-verify', this)">Copy</button>
+                </div>
+                <pre id="cmd-cleanup-verify"># List local branches and remove stale ones
+git branch -vv
+git branch -d &lt;merged-branch&gt;        # safe delete for regular merges
+git branch -D &lt;squash-merged-branch&gt; # required after Squash and Merge
+
+# Prune remote-tracking branches removed on GitHub
+git fetch --prune origin
+git fetch --prune upstream
+
+# Verify working tree and commit alignment
+git status
+git log --oneline --decorate -n 3</pre>
+            </div>
+            <div class="note-box">
+                <strong>Expected output:</strong> <code>git status</code> reports <em>"nothing to commit, working tree clean"</em>, and the top line of <code>git log --oneline --decorate -n 3</code> displays <code>(HEAD -&gt; main, upstream/main, origin/main)</code> on the exact same commit hash.
+            </div>
+        </section>
+
+        <!-- SECTION 5: QUICK REFERENCE -->
+        <section id="cheat-sheet">
+            <h2>5. Quick Reference and Common Gotchas</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-top">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 30%;">Situation</th>
+                            <th>Recommended Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git branch -d</code> says a branch is <em>"not fully merged"</em> even though its PR was merged</td>
+                            <td>Expected after <strong>Squash and merge</strong>, because the squashed commit on <code>upstream/main</code> has a new SHA. Confirm the code is in <code>main</code> via <code>git log --oneline -n 5</code>, then delete with <code>git branch -D &lt;branch&gt;</code>.</td>
+                        </tr>
+                        <tr>
+                            <td>Why use <code>--force-with-lease</code> instead of <code>--force</code>?</td>
+                            <td><code>--force-with-lease</code> refuses to push if someone else (or another machine) pushed commits to your fork since your last fetch, preventing accidental loss of remote work.</td>
+                        </tr>
+                        <tr>
+                            <td>Switching between a laptop and Google Cloud Shell</td>
+                            <td>Always run <code>git status</code> and <code>git fetch upstream &amp;&amp; git pull --ff-only</code> before editing or running reporting scripts so both environments stay in step.</td>
+                        </tr>
+                        <tr>
+                            <td>Accidentally committed a temporary file or typo in the last commit</td>
+                            <td>Before pushing (or before the PR is merged), fix it locally and run <code>git commit --amend</code>, then push with <code>git push origin &lt;branch&gt; --force-with-lease</code>.</td>
+                        </tr>
+                        <tr>
+                            <td>Keeping sensitive credentials out of PRs</td>
+                            <td>Never commit <code>config/token.json</code>, <code>config/client_secret.json</code>, <code>cache/</code>, or <code>output/</code> files. Always check <code>git status</code> and <code>git diff --stat</code> before pushing.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-auto bg-light border-top py-3">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0"><a href="index.html">Resources</a> | <a href="reports/index.html">All Reports</a> | <a href="cloud-shell-automation-guide.html">Cloud Shell Automation Guide</a> | <a href="https://github.com/liamdelahunty/gsc-exporter" target="_blank">gsc-exporter</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function flashCopied(btn) {
+            if (!btn) return;
+            const original = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = original; }, 1500);
+        }
+
+        function copyBlock(elementId, btn) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = (el.innerText || el.textContent).trim();
+            navigator.clipboard.writeText(text).then(() => flashCopied(btn));
+        }
+    </script>
+</body>
+</html>

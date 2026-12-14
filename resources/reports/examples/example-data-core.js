@@ -73,43 +73,49 @@ window.EXAMPLE_REPORTS_CORE = {
         script: "reports/monthly_summary_report.py",
         title: "GSC Monthly Summary for sc-domain:example.com",
         subtitle: "Period: 2026-11-01 to 2026-11-30",
-        kpis: [
-            { label: "Total Clicks", value: "48,920" },
-            { label: "Total Impressions", value: "1,425,600" },
-            { label: "CTR", value: "3.43%" },
-            { label: "Average Position", value: "12.40" }
-        ],
         tables: [{
             title: "Property Summary",
-            columns: ["Site", "Clicks", "Impressions", "CTR", "Average Position", "Unique Queries", "Unique Pages"],
+            columns: ["Property", "Total Clicks", "Impressions", "CTR", "Avg. Position", "# Queries", "# Pages"],
             rightAlign: [1, 2, 3, 4, 5, 6],
             rows: [
                 ["sc-domain:example.com", "48,920", "1,425,600", "3.43%", "12.40", "18,450", "2,310"]
             ]
-        }]
+        }],
+        notes: {
+            title: "About These Figures: Data Accuracy and Methodology",
+            intro: "Headline totals, # Queries, and # Pages are fetched via separate Google Search Console API requests to maximise accuracy:",
+            items: [
+                { label: "Total Clicks, Impressions, CTR, and Avg. Position", text: "Unfiltered property-level Google Web Search totals (no dimensions), including traffic from anonymised queries." },
+                { label: "# Queries and # Pages", text: "Fetched via separate single-dimension requests (['query'] and ['page']). Fetching ['page'] independently avoids query privacy filtering, so # Pages is often higher and more complete than in ['query', 'page'] reports." },
+                { label: "Limitations", text: "# Queries counts visible (non-anonymised) queries only; figures cover Web Search only; very large properties may hit Google's per-request API row cap (~50,000 rows); warm the cache with cache_warmer.py to avoid reusing capped cache files." }
+            ]
+        }
     },
     "monthly-summary-account-wide": {
         script: "reports/monthly_summary_report.py --account-wide",
         title: "GSC Monthly Summary (Account-Wide)",
         subtitle: "Period: 2026-11-01 to 2026-11-30 across all accessible GSC properties",
-        kpis: [
-            { label: "Properties Included", value: "5" },
-            { label: "Combined Clicks", value: "184,350" },
-            { label: "Combined Impressions", value: "5,920,400" },
-            { label: "Portfolio CTR", value: "3.11%" }
-        ],
         tables: [{
             title: "Account-Wide Performance Breakdown",
-            columns: ["Site", "Clicks", "Impressions", "CTR", "Average Position"],
-            rightAlign: [1, 2, 3, 4],
+            columns: ["Property", "Total Clicks", "Impressions", "CTR", "Avg. Position", "# Queries", "# Pages"],
+            rightAlign: [1, 2, 3, 4, 5, 6],
             rows: [
-                ["sc-domain:example-news.co.uk", "72,410", "2,180,000", "3.32%", "10.85"],
-                ["https://www.example.com/", "48,920", "1,425,600", "3.43%", "12.40"],
-                ["https://library.example.com/", "34,120", "1,295,000", "2.63%", "14.22"],
-                ["sc-domain:advice-example.org", "19,640", "688,800", "2.85%", "13.70"],
-                ["https://app.example.com/", "9,260", "331,000", "2.80%", "9.45"]
+                ["sc-domain:example-news.co.uk", "72,410", "2,180,000", "3.32%", "10.85", "29,140", "4,820"],
+                ["https://www.example.com/", "48,920", "1,425,600", "3.43%", "12.40", "18,450", "2,310"],
+                ["https://library.example.com/", "34,120", "1,295,000", "2.63%", "14.22", "15,290", "3,940"],
+                ["sc-domain:advice-example.org", "19,640", "688,800", "2.85%", "13.70", "8,710", "1,180"],
+                ["https://app.example.com/", "9,260", "331,000", "2.80%", "9.45", "3,120", "415"]
             ]
-        }]
+        }],
+        notes: {
+            title: "About These Figures: Data Accuracy and Methodology",
+            intro: "Headline totals, # Queries, and # Pages are fetched via separate Google Search Console API requests to maximise accuracy:",
+            items: [
+                { label: "Total Clicks, Impressions, CTR, and Avg. Position", text: "Unfiltered property-level Google Web Search totals (no dimensions), including traffic from anonymised queries." },
+                { label: "# Queries and # Pages", text: "Fetched via separate single-dimension requests (['query'] and ['page']). Fetching ['page'] independently avoids query privacy filtering, so # Pages is often higher and more complete than in ['query', 'page'] reports." },
+                { label: "Limitations", text: "# Queries counts visible (non-anonymised) queries only; figures cover Web Search only; very large properties may hit Google's per-request API row cap (~50,000 rows); warm the cache with cache_warmer.py to avoid reusing capped cache files." }
+            ]
+        }
     },
 
     // 3. Historical Summary Report
